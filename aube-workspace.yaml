@@ -8,21 +8,30 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 overrides:
-  minimatch: ">=10.2.3"
+  minimatch: ">=11.0.8"
+  glob: ">=14.0.6"
   jest-environment-jsdom: "30.5.1"
   jest-mock: "30.4.1"
   brace-expansion: ">=5.0.12"
   source-map-js: ">=1.2.2"
   # jsdom 30 pulls undici 8.x
-  undici: ">=8.10.2"
+  undici: ">=8.12.2"
+  cross-spawn: ">=7.1.1"
+  ws: ">=8.23.0"
 # Security bumps younger than the cooling window (remove once aged in).
 minimumReleaseAgeExclude:
   - brace-expansion
+  - cross-spawn
+  - glob
   - minimatch
   - sharp
   - source-map-js
   - undici
-# puppeteer resolution can select a chromium-bidi release without trusted-publisher
-# evidence; narrow exclude after inspecting the tarball (see aube trust-policy docs).
+  - ws
+# chromium-bidi moved from GitHub Actions OIDC (trusted publisher) to
+# chrome-devtools-npm@google.com with registry signatures only. aube does not
+# count those as trust evidence, so Chrome-for-Testing version lines (157+)
+# fail trustPolicy=no-downgrade. Bare name: Chrome-style prereleases keep
+# changing and cannot be matched with a durable semver range. Reviewed 2026-12.
 trustPolicyExclude:
-  - chromium-bidi@157.0.8090-0
+  - chromium-bidi
