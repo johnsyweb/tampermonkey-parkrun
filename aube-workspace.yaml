@@ -22,7 +22,10 @@ minimumReleaseAgeExclude:
   - sharp
   - source-map-js
   - undici
-# puppeteer resolution can select a chromium-bidi release without trusted-publisher
-# evidence; narrow exclude after inspecting the tarball (see aube trust-policy docs).
+# chromium-bidi moved from GitHub Actions OIDC (trusted publisher) to
+# chrome-devtools-npm@google.com with registry signatures only. aube does not
+# count those as trust evidence, so Chrome-for-Testing version lines (157+)
+# fail trustPolicy=no-downgrade. Bare name: Chrome-style prereleases keep
+# changing and cannot be matched with a durable semver range. Reviewed 2026-12.
 trustPolicyExclude:
-  - chromium-bidi@157.0.8090-0
+  - chromium-bidi
