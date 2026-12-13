@@ -8,20 +8,26 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 overrides:
-  minimatch: ">=10.2.3"
+  minimatch: ">=11.0.8"
+  glob: ">=14.0.6"
   jest-environment-jsdom: "30.5.1"
   jest-mock: "30.4.1"
   brace-expansion: ">=5.0.12"
   source-map-js: ">=1.2.2"
   # jsdom 30 pulls undici 8.x
-  undici: ">=8.10.2"
+  undici: ">=8.12.2"
+  cross-spawn: ">=7.1.1"
+  ws: ">=8.23.0"
 # Security bumps younger than the cooling window (remove once aged in).
 minimumReleaseAgeExclude:
   - brace-expansion
+  - cross-spawn
+  - glob
   - minimatch
   - sharp
   - source-map-js
   - undici
+  - ws
 # chromium-bidi moved from GitHub Actions OIDC (trusted publisher) to
 # chrome-devtools-npm@google.com with registry signatures only. aube does not
 # count those as trust evidence, so Chrome-for-Testing version lines (157+)
