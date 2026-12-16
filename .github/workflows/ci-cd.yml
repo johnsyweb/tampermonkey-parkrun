@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Get aube store path
@@ -80,7 +80,7 @@ jobs:
       - name: Rebase on latest main
         run: git fetch origin main && git rebase origin/main
       - name: Set up mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Get aube store path
@@ -122,7 +122,7 @@ jobs:
         # Best-effort: required-check rulesets reject GITHUB_TOKEN pushes to main.
         # Deploy uses the artifact above so Pages still ships bumped @version.
         continue-on-error: true
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: 'chore: update userscript versions [skip ci]'
           file_pattern: '*.user.js src/*.user.js'
@@ -151,7 +151,7 @@ jobs:
           name: versioned-userscripts
           path: .
       - name: Set up mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Get aube store path
