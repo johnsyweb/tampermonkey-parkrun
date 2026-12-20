@@ -39,7 +39,7 @@
       property="og:title"
       content="{{ page.title | default: 'parkrun Userscripts' | escape }}"
     />
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
     {% if page.date %}
     <meta property="og:type" content="article" />
     {% else %}
