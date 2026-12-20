@@ -96,7 +96,7 @@ Push to `main` runs GitHub Actions CI/CD: audit, tests and lint, builds userscri
 [microsite]: https://www.johnsy.com/tampermonkey-parkrun/
 [mise]: https://mise.jdx.dev/
 [docker]: https://docs.docker.com/get-docker/
-[glyptodont]: https://github.com/johnsyweb/glyptodont-docker
+[glyptodont]: https://github.com/johnsyweb/glyptodont
 [renovate]: https://docs.renovatebot.com/
 [renovate-config]: https://github.com/johnsyweb/renovate-config
 [tampermonkey]: https://www.tampermonkey.net/
