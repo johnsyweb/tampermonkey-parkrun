@@ -54,7 +54,7 @@ Common commands:
 
 `mise` tasks: `bootstrap`, `setup`, `update`, `update-deps`, `build`, `server`, `test`, `screenshots`, `preview`, `docs-check`, `cibuild`.
 
-Source lives in `src/`. Default build uses Babel; opt-in esbuild bundling is configured in `scripts/userscript-build.config.js`. Each userscript must have a microsite description sidecar at `src/{slug}.description.md` (required by CI).
+Source lives in `src/`. Default build uses Babel; opt-in esbuild bundling is configured in `scripts/userscript-build.config.js`. Each userscript must have a microsite description sidecar at `src/{slug}.description.md` (required by CI). Keep each script's `@description` header between 120 and 160 characters: it becomes the page's meta description, and search engines flag shorter ones.
 
 Screenshots are committed under `docs/images/` (parkrun blocks automated capture from GitHub Actions). Regenerate with `mise run screenshots -- <script-name>` or `--force` for all. `docs:build`, `docs:serve`, and CI use committed images only.
 
