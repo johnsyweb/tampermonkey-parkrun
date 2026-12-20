@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Event Results Navigation
-// @description  Adds a sticky bar to step between previous and next event results at the same location, with keyboard shortcuts
+// @description  Adds a sticky bar to step between previous and next event results at the same parkrun location, with [ and ] keyboard shortcuts. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/event-results-navigation.user.js
 // @grant        none
