@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Cancellation Impact
-// @description  Analyzes the impact of cancelled parkrun events on nearby alternatives
+// @description  Analyses the impact of cancelled parkrun events on nearby alternatives within about 50 km, with a map and table. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/parkrun-cancellation-impact.user.js
 // @grant        GM_xmlhttpRequest
