@@ -18,12 +18,15 @@ overrides:
   undici: ">=8.12.2"
   cross-spawn: ">=7.1.1"
   ws: ">=8.23.0"
-# Security bumps younger than the cooling window (remove once aged in).
+# Security bumps younger than the cooling window, plus the new transitive
+# dependencies of glob and minimatch (remove once aged in).
 minimumReleaseAgeExclude:
+  - "@isaacs/nonrecursive-glob-match"
   - brace-expansion
   - cross-spawn
   - glob
   - minimatch
+  - path-scurry
   - sharp
   - source-map-js
   - undici
