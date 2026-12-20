@@ -31,7 +31,7 @@ Maintained. Userscript versions are bumped automatically on `main` by CI (`scrip
 
 This project uses [mise][mise] for tools and [aube][aube] for packages (`aube-lock.yaml`, paranoid mode — [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)). The Jekyll microsite under `docs/` still uses Bundler.
 
-Prerequisites: [mise][mise].
+Prerequisites: [mise][mise], and [Docker][docker] for the TODO check (`./script/todos`).
 
 ```bash
 mise run bootstrap   # install tools, frozen npm tree, and docs gems
@@ -39,7 +39,7 @@ mise run setup       # bootstrap and build generated scripts
 mise tasks           # list available tasks
 ```
 
-Pinned tools in `mise.toml`: Ruby 3.4.7 (Jekyll), Node 22, aube 1.41.0.
+Tool versions (Ruby for Jekyll, Node and aube) are pinned in `mise.toml`.
 
 Common commands:
 
@@ -50,6 +50,7 @@ Common commands:
 | Run a script | `aube run build:scripts` |
 | Run tests | `aube test` |
 | Check page metadata (og:url matches canonical; description length) | `aube run docs:metadata` |
+| Fail on overdue TODOs (older than 7 days, via [glyptodont][glyptodont]) | `./script/todos` |
 | Full local CI | `mise run cibuild` |
 | One-off CLI tool | `aubx <pkg>` |
 
@@ -94,6 +95,8 @@ Push to `main` runs GitHub Actions CI/CD: audit, tests and lint, builds userscri
 [aube]: https://aube.jdx.dev/
 [microsite]: https://www.johnsy.com/tampermonkey-parkrun/
 [mise]: https://mise.jdx.dev/
+[docker]: https://docs.docker.com/get-docker/
+[glyptodont]: https://github.com/johnsyweb/glyptodont-docker
 [renovate]: https://docs.renovatebot.com/
 [renovate-config]: https://github.com/johnsyweb/renovate-config
 [tampermonkey]: https://www.tampermonkey.net/

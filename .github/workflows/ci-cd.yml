@@ -16,6 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # glyptodont dates TODOs with git blame, which needs full history.
+          fetch-depth: 0
       - name: Set up mise
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
@@ -34,6 +37,8 @@ jobs:
         run: aube ci
       - name: Audit dependencies
         run: ./script/audit
+      - name: Check for overdue TODOs
+        run: ./script/todos
       - name: Check userscript metadata
         run: aube run check:userscripts
       - name: Run tests
