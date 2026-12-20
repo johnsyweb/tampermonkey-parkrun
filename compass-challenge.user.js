@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Compass Challenge
-// @description  Visualizes your progress on the compass challenge (North, South, East, West parkruns)
+// @description  Visualises a parkrunner's progress on the compass challenge: finish at events with North, South, East and West in their names. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/compass-challenge.user.js
 // @grant        none

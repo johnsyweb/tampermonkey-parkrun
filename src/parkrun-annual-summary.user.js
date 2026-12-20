@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Annual Summary
-// @description  Adds an annual participation summary (totals, averages, min/max) to parkrun event history pages
+// @description  Adds an annual participation summary (totals, averages, minimums and maximums) to parkrun event history pages. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/parkrun-annual-summary.user.js
 // @grant        GM_xmlhttpRequest

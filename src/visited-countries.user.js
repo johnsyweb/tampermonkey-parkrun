@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Countries Visited
-// @description  Shows country flag emojis next to parkrunner name for all countries they have completed parkruns in
+// @description  Shows a flag emoji for every country a parkrunner has completed a parkrun in, beside each result and their name. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/visited-countries.user.js
 // @grant        none
