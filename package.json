@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A script or scripts for messing with parkrun results pages",
   "main": "index.js",
-  "packageManager": "aube@2.7.0",
+  "packageManager": "aube@2.13.0",
   "scripts": {
     "test": "jest",
     "lint": "eslint .",
