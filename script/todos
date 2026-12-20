@@ -7,7 +7,17 @@ cd "$(dirname "$0")/.."
 max_age_days=7
 glyptodont_image="johnsyweb/glyptodont:v0.3.0@sha256:b203e24e909bafd3f00f4c00bfb0858e6f622ad1ffc49edb20a7a010e345c0f4"
 
-# Marker ages come from git blame, so this needs full history (fetch-depth: 0 in CI).
+# Marker ages come from git blame; a shallow clone makes every line look as new
+# as the tip commit, so the age check would silently pass.
+require_full_history() {
+  if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+    echo "script/todos needs full git history; run 'git fetch --unshallow' (fetch-depth: 0 in CI)." >&2
+    exit 1
+  fi
+}
+
+require_full_history
+
 docker run --rm \
   --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
