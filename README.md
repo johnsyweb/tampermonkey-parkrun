@@ -31,7 +31,7 @@ Maintained. Userscript versions are bumped automatically on `main` by CI (`scrip
 
 This project uses [mise][mise] for tools and [aube][aube] for packages (`aube-lock.yaml`, paranoid mode — [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)). The Jekyll microsite under `docs/` still uses Bundler.
 
-Prerequisites: [mise][mise], and [Docker][docker] for the TODO check (`./script/todos`).
+Prerequisites: [mise][mise], and [Docker][docker] for the overdue-marker check (`./script/todos`).
 
 ```bash
 mise run bootstrap   # install tools, frozen npm tree, and docs gems
