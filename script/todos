@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+# Keep in step with minimumReleaseAge (7 days) in aube-workspace.yaml.
+max_age_days=7
+glyptodont_image="johnsyweb/glyptodont:v0.3.0@sha256:b203e24e909bafd3f00f4c00bfb0858e6f622ad1ffc49edb20a7a010e345c0f4"
+
+# Marker ages come from git blame, so this needs full history (fetch-depth: 0 in CI).
+docker run --rm \
+  --platform linux/amd64 \
+  --user "$(id -u):$(id -g)" \
+  --volume "$PWD:/src" \
+  "$glyptodont_image" \
+  --directory /src \
+  --max-age "$max_age_days"

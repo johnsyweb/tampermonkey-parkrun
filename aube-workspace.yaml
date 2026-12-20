@@ -19,7 +19,9 @@ overrides:
   cross-spawn: ">=7.1.1"
   ws: ">=8.23.0"
 # Security bumps younger than the cooling window, plus the new transitive
-# dependencies of glob and minimatch (remove once aged in).
+# dependencies of glob and minimatch. script/todos fails the build once this
+# marker is older than minimumReleaseAge, so prune the aged-in entries then.
+# TODO: remove the exemptions that have aged in
 minimumReleaseAgeExclude:
   - "@isaacs/nonrecursive-glob-match"
   - brace-expansion
