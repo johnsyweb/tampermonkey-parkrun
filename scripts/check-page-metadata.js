@@ -27,20 +27,20 @@ function findMetadataProblems(html) {
   const canonical = extractAttribute(html, /<link\s+rel="canonical"\s+href="([^"]*)"/);
   const ogUrl = extractAttribute(html, /<meta\s+property="og:url"\s+content="([^"]*)"/);
   const description = extractAttribute(html, /<meta\s+name="description"\s+content="([^"]*)"/);
-  const problems = { errors: [], warnings: [] };
+  const errors = [];
 
   if (isRedirectStub(html) || (!canonical && !ogUrl && !description)) {
-    return problems;
+    return errors;
   }
   if (ogUrl !== canonical) {
-    problems.errors.push(`og:url ${ogUrl} does not match canonical ${canonical}`);
+    errors.push(`og:url ${ogUrl} does not match canonical ${canonical}`);
   }
   if (description.length < DESCRIPTION_MIN || description.length > DESCRIPTION_MAX) {
-    problems.warnings.push(
+    errors.push(
       `description is ${description.length} characters (want ${DESCRIPTION_MIN}-${DESCRIPTION_MAX})`
     );
   }
-  return problems;
+  return errors;
 }
 
 function listHtmlFiles(directory) {
@@ -54,19 +54,16 @@ function listHtmlFiles(directory) {
 }
 
 function checkSite(siteDirectory) {
-  const result = { errors: [], warnings: [] };
-  for (const file of listHtmlFiles(siteDirectory)) {
+  return listHtmlFiles(siteDirectory).flatMap((file) => {
     const relative = path.relative(siteDirectory, file);
-    const { errors, warnings } = findMetadataProblems(fs.readFileSync(file, 'utf8'));
-    result.errors.push(...errors.map((message) => `${relative}: ${message}`));
-    result.warnings.push(...warnings.map((message) => `${relative}: ${message}`));
-  }
-  return result;
+    return findMetadataProblems(fs.readFileSync(file, 'utf8')).map(
+      (message) => `${relative}: ${message}`
+    );
+  });
 }
 
 function main(siteDirectory) {
-  const { errors, warnings } = checkSite(siteDirectory);
-  warnings.forEach((message) => console.warn(`warning: ${message}`));
+  const errors = checkSite(siteDirectory);
   errors.forEach((message) => console.error(`error: ${message}`));
   return errors.length === 0 ? 0 : 1;
 }
