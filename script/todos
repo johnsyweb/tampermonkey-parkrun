@@ -3,9 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Keep in step with minimumReleaseAge (7 days) in aube-workspace.yaml.
-max_age_days=7
-glyptodont_image="johnsyweb/glyptodont:v0.3.0@sha256:b203e24e909bafd3f00f4c00bfb0858e6f622ad1ffc49edb20a7a010e345c0f4"
+glyptodont_image="johnsyweb/glyptodont:1.2.1@sha256:02e1d6d6d91db70ddec0380cea301ac6601882a92e5d3960ab163fb175480e8f"
 
 # Marker ages come from git blame; a shallow clone makes every line look as new
 # as the tip commit, so the age check would silently pass.
@@ -19,9 +17,7 @@ require_full_history() {
 require_full_history
 
 docker run --rm \
-  --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
   --volume "$PWD:/src" \
   "$glyptodont_image" \
-  --directory /src \
-  --max-age "$max_age_days"
+  --directory /src

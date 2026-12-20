@@ -1,0 +1,5 @@
+---
+# Keep in step with minimumReleaseAge (7 days) in aube-workspace.yaml.
+max_age_in_days: 7
+documentation_files:
+  - README.md
