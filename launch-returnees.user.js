@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Launch Returnees
-// @description  Identifies and displays participants who attended both the launch event and the latest event
+// @description  Lists the parkrunners who were at both a parkrun's launch event and the results you are viewing. A free userscript for parkrun results pages.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/launch-returnees.user.js
 // @grant        none
