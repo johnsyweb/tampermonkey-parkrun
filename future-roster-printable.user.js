@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Future Roster Printable View
-// @description  Printable Future Roster table with editable cells for run director clarifications
+// @description  Prints a parkrun Future Roster with editable cells for custom task labels and run director clarifications. Runs in your browser; nothing is sent anywhere.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/future-roster-printable.user.js
 // @grant        none
