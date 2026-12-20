@@ -25,7 +25,7 @@ Maintained by [Pete Johns (@johnsyweb)](https://github.com/johnsyweb). Contribut
 
 ## Development status
 
-Maintained. Userscript versions are bumped automatically on `main` by CI (`scripts/update-version.js`). The package version is `1.0.0`. Dependency updates are owned by [Mend Renovate][renovate] via [johnsyweb/renovate-config][renovate-config] (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)).
+Maintained. Userscript versions are bumped automatically on `main` by CI (`scripts/update-version.js`). The package version is `1.0.0`. Dependency updates are owned by [Mend Renovate][renovate] via [johnsyweb/renovate-config][renovate-config] (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). The aube version pinned in `mise.toml` and in `package.json` (`packageManager`) is bumped together in a single `renovate/aube` PR, so the two cannot drift apart.
 
 ## Local development
 
