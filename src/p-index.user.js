@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun p-index display
-// @description  The parkrun p-index is an unofficial statistic that measures the number of different parkrun events a person has completed a specific number of times. To achieve a p-index of 10, you must have completed at least 10 different parkrun events 10 times each. This script calculates the p-index for a parkrunner and displays it on their results page.
+// @description  Calculates a parkrunner's p-index: the largest n for which they have completed n different parkrun events at least n times each. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/p-index.user.js
 // @grant        none
