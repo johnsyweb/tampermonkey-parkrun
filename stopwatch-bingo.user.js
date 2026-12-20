@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Stopwatch Bingo
-// @description  Visualizes your progress on the stopwatch bingo challenge (collecting seconds 00-59)
+// @description  Visualises a parkrunner's progress on the stopwatch bingo challenge: collect every finish-time second from 00 to 59. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/stopwatch-bingo.user.js
 // @grant        none

@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Charts
-// @description  Displays charts on parkrun pages: finishers per minute on results pages and event history on event history pages
+// @description  Adds a finishers-per-minute chart to parkrun results pages and a finishers and volunteers chart to event history pages. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/parkrun-charts.user.js
 // @grant        none

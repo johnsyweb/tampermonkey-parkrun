@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Next Milestone Estimate
-// @description  Estimates when a parkrunner will reach their next milestone. Assumes participation at every available parkrun (regular, junior, or volunteer) on Saturdays or Sundays. Special events are excluded from calculations.
+// @description  Estimates when a parkrunner will reach their next milestone, assuming they attend every available parkrun on their chosen day. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/next-milestone.user.js
 // @grant        none

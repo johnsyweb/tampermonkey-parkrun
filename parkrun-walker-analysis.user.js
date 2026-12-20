@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Walker Analysis
-// @description  Highlight and summarize walkers (>=10:00/km) and compare with faster participants on parkrun results pages.
+// @description  Summarises parkrun finishers at walking pace (10:00 per km or slower) against faster participants on dated results pages. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/parkrun-walker-analysis.user.js
 // @grant        none

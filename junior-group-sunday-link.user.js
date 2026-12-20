@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         junior parkrun Group Sunday Link
-// @description  Adds a link to the consolidated club report for the most recent Sunday on junior parkrun group pages
+// @description  Adds a link to the consolidated club report for the most recent Sunday on junior parkrun group pages. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/junior-group-sunday-link.user.js
 // @grant        none

@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Wilson index display
-// @description  The "Wilson index" in parkrun is the highest consecutive event number completed, starting from #1. This script calculates and displays a parkrunner's Wilson index on their results page.
+// @description  Calculates a parkrunner's Wilson index: the highest consecutive parkrun event number completed, starting from event #1. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/w-index.user.js
 // @grant        none

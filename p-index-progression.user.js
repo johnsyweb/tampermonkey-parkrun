@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun p-index progression
-// @description  Charts p-index progression over finishes with next-step planning details for p-index challenge analysis.
+// @description  Charts how a parkrunner's p-index grew across their finishes, with a plan for the fewest finishes needed for the next p-index. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/p-index-progression.user.js
 // @grant        none
