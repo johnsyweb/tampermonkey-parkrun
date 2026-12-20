@@ -49,6 +49,7 @@ Common commands:
 | Within-range bumps | `mise run update-deps` |
 | Run a script | `aube run build:scripts` |
 | Run tests | `aube test` |
+| Check page metadata (og:url matches canonical; description length) | `aube run docs:metadata` |
 | Full local CI | `mise run cibuild` |
 | One-off CLI tool | `aubx <pkg>` |
 
