@@ -11,6 +11,7 @@ overrides:
   jest-environment-jsdom: 30.5.1
   jest-mock: 30.4.1
   minimatch: '>=11.0.8'
+  parse5@>=7.0.0 <8.1.1: '>=8.1.1'
   source-map-js: '>=1.2.2'
   undici: '>=8.12.2'
   ws: '>=8.23.0'
@@ -2001,10 +2002,6 @@ packages:
     resolution: {integrity: sha512-AnfC1ATldl49/cvZdLPDjBfrRNwbDO05aibiOtzQu3qtlbJtomNLhF30HEtn/7iBz50dlMECqATo3fG0LrdEgw==}
     engines: {node: '>=14'}
 
-  entities@6.0.1:
-    resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
-    engines: {node: '>=0.12'}
-
   entities@9.0.0:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
@@ -2624,9 +2621,6 @@ packages:
 
   parse5-parser-stream@8.1.1:
     resolution: {integrity: sha512-hMcVbbUJcQmP8rURWUdYrT1flRiBiBVjq/RYGguJpDUgIXSqdYKlE0CxthmdMWoSlBAuL5bUBa73g0pttSy7Hw==}
-
-  parse5@7.3.0:
-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
 
   parse5@8.1.1:
     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
@@ -3352,19 +3346,9 @@ snapshots:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-async-generators@7.8.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-bigint@7.8.3(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
-      '@babel/helper-plugin-utils': 7.29.17
-
-  '@babel/plugin-syntax-bigint@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-class-properties@7.12.13(@babel/core@7.29.19(supports-color@8.1.1))':
@@ -3372,19 +3356,9 @@ snapshots:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-class-properties@7.12.13(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-class-static-block@7.14.5(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
-      '@babel/helper-plugin-utils': 7.29.17
-
-  '@babel/plugin-syntax-class-static-block@7.14.5(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-import-attributes@7.29.7(@babel/core@7.29.19(supports-color@8.1.1))':
@@ -3392,29 +3366,14 @@ snapshots:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-import-attributes@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-import-meta@7.10.4(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-import-meta@7.10.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-json-strings@7.8.3(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
-      '@babel/helper-plugin-utils': 7.29.17
-
-  '@babel/plugin-syntax-json-strings@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.19(supports-color@8.1.1))':
@@ -3427,19 +3386,9 @@ snapshots:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-logical-assignment-operators@7.10.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-nullish-coalescing-operator@7.8.3(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
-      '@babel/helper-plugin-utils': 7.29.17
-
-  '@babel/plugin-syntax-nullish-coalescing-operator@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-numeric-separator@7.10.4(@babel/core@7.29.19(supports-color@8.1.1))':
@@ -3447,19 +3396,9 @@ snapshots:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-numeric-separator@7.10.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-object-rest-spread@7.8.3(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
-      '@babel/helper-plugin-utils': 7.29.17
-
-  '@babel/plugin-syntax-object-rest-spread@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-optional-catch-binding@7.8.3(@babel/core@7.29.19(supports-color@8.1.1))':
@@ -3467,19 +3406,9 @@ snapshots:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-optional-catch-binding@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-optional-chaining@7.8.3(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
-      '@babel/helper-plugin-utils': 7.29.17
-
-  '@babel/plugin-syntax-optional-chaining@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-private-property-in-object@7.14.5(@babel/core@7.29.19(supports-color@8.1.1))':
@@ -3487,19 +3416,9 @@ snapshots:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-private-property-in-object@7.14.5(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-
   '@babel/plugin-syntax-top-level-await@7.14.5(@babel/core@7.29.19(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
-      '@babel/helper-plugin-utils': 7.29.17
-
-  '@babel/plugin-syntax-top-level-await@7.14.5(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.19(supports-color@8.1.1))':
@@ -4600,7 +4519,7 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
       '@types/tough-cookie': 4.0.5
-      parse5: 7.3.0
+      parse5: 8.1.1
 
   '@types/jsesc@3.0.3': {}
 
@@ -4853,21 +4772,21 @@ snapshots:
   babel-preset-current-node-syntax@1.2.0(@babel/core@8.1.7):
     dependencies:
       '@babel/core': 8.1.7
-      '@babel/plugin-syntax-async-generators': 7.8.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-bigint': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-class-properties': 7.12.13(@babel/core@8.1.7)
-      '@babel/plugin-syntax-class-static-block': 7.14.5(@babel/core@8.1.7)
-      '@babel/plugin-syntax-import-attributes': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-syntax-import-meta': 7.10.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-json-strings': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-logical-assignment-operators': 7.10.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-numeric-separator': 7.10.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-object-rest-spread': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-optional-catch-binding': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-private-property-in-object': 7.14.5(@babel/core@8.1.7)
-      '@babel/plugin-syntax-top-level-await': 7.14.5(@babel/core@8.1.7)
+      '@babel/plugin-syntax-async-generators': 7.8.4(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-bigint': 7.8.3(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-class-properties': 7.12.13(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-class-static-block': 7.14.5(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-import-attributes': 7.29.7(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-import-meta': 7.10.4(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-json-strings': 7.8.3(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-logical-assignment-operators': 7.10.4(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-numeric-separator': 7.10.4(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-object-rest-spread': 7.8.3(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-optional-catch-binding': 7.8.3(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-private-property-in-object': 7.14.5(@babel/core@7.29.19(supports-color@8.1.1))
+      '@babel/plugin-syntax-top-level-await': 7.14.5(@babel/core@7.29.19(supports-color@8.1.1))
 
   babel-preset-jest@30.5.0(@babel/core@7.29.19(supports-color@8.1.1)):
     dependencies:
@@ -5029,8 +4948,6 @@ snapshots:
   emoji-regex@8.0.0: {}
 
   empathic@2.1.0: {}
-
-  entities@6.0.1: {}
 
   entities@9.0.0: {}
 
@@ -5698,7 +5615,7 @@ snapshots:
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
       is-potential-custom-element-name: 1.0.1
       nwsapi: 2.2.28
-      parse5: 7.3.0
+      parse5: 8.1.1
       rrweb-cssom: 0.8.0
       saxes: 6.0.0
       symbol-tree: 3.2.4
@@ -5862,10 +5779,6 @@ snapshots:
   parse5-parser-stream@8.1.1:
     dependencies:
       parse5: 8.1.1
-
-  parse5@7.3.0:
-    dependencies:
-      entities: 6.0.1
 
   parse5@8.1.1:
     dependencies:
