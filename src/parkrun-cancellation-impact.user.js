@@ -343,6 +343,413 @@ function isInvalidHistoryData(data) {
   return !data || data.title === WAF_TITLE;
 }
 
+const NOTIFY_NEIGHBOURS_HASH = '#notify-neighbours';
+const CONTACT_LINK_SELECTOR = '#footerStats > div > p > a';
+const MAILTO_PREFIX = 'mailto:';
+
+function isNotifyNeighboursRequested(hash) {
+  return hash === NOTIFY_NEIGHBOURS_HASH;
+}
+
+function emailFromMailtoHref(href) {
+  if (!href || !href.startsWith(MAILTO_PREFIX)) return null;
+  return decodeURIComponent(href.slice(MAILTO_PREFIX.length).split('?')[0]) || null;
+}
+
+const HUMAN_CHECK_PATTERN = /confirm you are human/i;
+
+function isBlockedDocument(doc) {
+  const heading = doc.querySelector('h1')?.textContent.trim() ?? '';
+  return (
+    heading === WAF_TITLE ||
+    HUMAN_CHECK_PATTERN.test(heading) ||
+    HUMAN_CHECK_PATTERN.test(doc.title)
+  );
+}
+
+function parseContactPage(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  if (isBlockedDocument(doc)) return { blocked: true, email: null };
+
+  const links = Array.from(doc.querySelectorAll(CONTACT_LINK_SELECTOR));
+  const emails = links.map((link) => emailFromMailtoHref(link.getAttribute('href')));
+  return { blocked: false, email: emails.find(Boolean) ?? null };
+}
+
+const CONTACT_EMAIL_DOMAIN = 'parkrun.com';
+
+function guessContactEmail(eventName) {
+  return `${eventName.replace(/[^a-z0-9]/gi, '')}@${CONTACT_EMAIL_DOMAIN}`;
+}
+
+function quoteDisplayName(name) {
+  return `"${name.replace(/[\\"]/g, '\\$&')}"`;
+}
+
+function formatContactEntry({ name, distance, email }) {
+  const displayName = quoteDisplayName(`${name} (${Number(distance).toFixed(1)}km)`);
+  return `${displayName} <${email ?? 'email unavailable'}>`;
+}
+
+function joinContactEntries(contacts) {
+  return contacts.map(formatContactEntry).join('\n');
+}
+
+function knownAddresses(contacts) {
+  return contacts.map((contact) => contact.email).filter(Boolean);
+}
+
+function joinContactAddresses(contacts) {
+  return knownAddresses(contacts).join(', ');
+}
+
+function buildMailtoLink(addresses) {
+  if (addresses.length === 0) return null;
+  return `mailto:?bcc=${addresses.map(encodeURIComponent).join(',')}`;
+}
+
+const CONTACT_CACHE_PREFIX = 'parkrun_contact_';
+const CONTACT_RETRY_DELAY_MS = 1000;
+const CONTACT_FETCH_PAUSE_MS = 100;
+const RETRYABLE_OUTCOMES = new Set(['blocked', 'failed']);
+
+function createContactCache(storage, ttlMs, now = Date.now) {
+  const keyFor = (eventName) => `${CONTACT_CACHE_PREFIX}${eventName}`;
+
+  return {
+    get(eventName) {
+      try {
+        const { email, timestamp } = JSON.parse(storage.getItem(keyFor(eventName)));
+        return now() - timestamp < ttlMs ? email : null;
+      } catch {
+        return null;
+      }
+    },
+    set(eventName, email) {
+      try {
+        storage.setItem(keyFor(eventName), JSON.stringify({ email, timestamp: now() }));
+      } catch (error) {
+        console.warn(`Failed to cache contact for ${eventName}:`, error);
+      }
+    },
+    clear() {
+      const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index));
+      const contactKeys = keys.filter((key) => key.startsWith(CONTACT_CACHE_PREFIX));
+      contactKeys.forEach((key) => storage.removeItem(key));
+      return contactKeys.length;
+    },
+  };
+}
+
+async function fetchContactPage(url, fetchFn) {
+  const response = await fetchFn(url);
+  const html = await response.text();
+  if (!response.ok && !parseContactPage(html).blocked) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return html;
+}
+
+async function attemptContactFetch(url, fetchPage) {
+  try {
+    const { blocked, email } = parseContactPage(await fetchPage(url));
+    if (blocked) return { outcome: 'blocked' };
+    return email ? { outcome: 'found', email } : { outcome: 'missing' };
+  } catch (error) {
+    console.error(`Failed to fetch ${url}:`, error);
+    return { outcome: 'failed' };
+  }
+}
+
+function contactFromAttempt(attempt, { eventName, cache }) {
+  if (attempt.outcome === 'found') {
+    cache.set(eventName, attempt.email);
+    return { email: attempt.email, source: 'scraped' };
+  }
+  if (attempt.outcome === 'blocked') {
+    return { email: guessContactEmail(eventName), source: 'guessed' };
+  }
+  return { email: null, source: 'unavailable' };
+}
+
+async function resolveNeighbourContact({ eventName, origin, fetchPage, cache, wait }) {
+  const cachedEmail = cache.get(eventName);
+  if (cachedEmail) return { email: cachedEmail, source: 'scraped' };
+
+  const url = `${origin}/${eventName}/results/eventhistory/`;
+  let attempt = await attemptContactFetch(url, fetchPage);
+  if (RETRYABLE_OUTCOMES.has(attempt.outcome)) {
+    await wait(CONTACT_RETRY_DELAY_MS);
+    attempt = await attemptContactFetch(url, fetchPage);
+  }
+  return contactFromAttempt(attempt, { eventName, cache });
+}
+
+const PLURAL_RULES = new Intl.PluralRules('en-AU');
+
+function pluralise(count, singular, plural) {
+  return `${count} ${PLURAL_RULES.select(count) === 'one' ? singular : plural}`;
+}
+
+function countBySource(contacts, source) {
+  return contacts.filter((contact) => contact.source === source).length;
+}
+
+function describeContactOutcome(contacts, total, stopped) {
+  const found = countBySource(contacts, 'scraped');
+  const guessed = countBySource(contacts, 'guessed');
+  const unavailable = countBySource(contacts, 'unavailable');
+  const tally = `${pluralise(found, 'email', 'emails')} found, ${guessed} guessed, ${unavailable} unavailable`;
+  const heading = stopped
+    ? `Partial list (stopped at ${contacts.length} of ${total} neighbours)`
+    : pluralise(contacts.length, 'neighbour', 'neighbours');
+  return `${heading}: ${tally}`;
+}
+
+function styleContactButton(button, styles, enabled) {
+  button.style.padding = '8px 14px';
+  button.style.marginRight = '8px';
+  button.style.border = 'none';
+  button.style.borderRadius = '4px';
+  button.style.fontSize = '14px';
+  button.style.fontWeight = '600';
+  button.style.textDecoration = 'none';
+  button.style.display = 'inline-block';
+  button.style.color = '#1c1b2a';
+  button.style.backgroundColor = enabled ? styles.lineColor : styles.gridColor;
+  button.style.cursor = enabled ? 'pointer' : 'not-allowed';
+}
+
+function createContactButton(doc, styles, label, enabled) {
+  const button = doc.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.disabled = !enabled;
+  styleContactButton(button, styles, enabled);
+  return button;
+}
+
+function setContactButtonEnabled(button, styles, enabled) {
+  button.disabled = !enabled;
+  styleContactButton(button, styles, enabled);
+}
+
+function createComposeLink(doc, styles) {
+  const link = doc.createElement('a');
+  link.textContent = 'Compose email (Bcc)';
+  link.setAttribute('aria-disabled', 'true');
+  styleContactButton(link, styles, false);
+  return link;
+}
+
+function enableComposeLink(link, styles, addresses) {
+  const href = buildMailtoLink(addresses);
+  if (!href) return;
+  link.setAttribute('href', href);
+  link.removeAttribute('aria-disabled');
+  styleContactButton(link, styles, true);
+}
+
+const CONTACT_SOURCE_KEY = [
+  { source: 'scraped', label: "Read from the event's page" },
+  {
+    source: 'guessed',
+    label: "Guessed from the event's web address name (parkrun blocked its page)",
+  },
+  { source: 'unavailable', label: 'No address found' },
+];
+
+function contactSourceColour(source, styles) {
+  const colours = {
+    scraped: styles.successColor,
+    guessed: styles.barColor,
+    unavailable: styles.alertColor,
+  };
+  return colours[source];
+}
+
+function createContactKey(doc, styles) {
+  const key = doc.createElement('div');
+  key.setAttribute('role', 'group');
+  key.setAttribute('aria-label', 'Key');
+  key.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0;font-size:13px;';
+  CONTACT_SOURCE_KEY.forEach(({ source, label }) => {
+    const entry = doc.createElement('span');
+    entry.dataset.source = source;
+    entry.style.color = styles.subtleTextColor;
+    const swatch = doc.createElement('span');
+    swatch.setAttribute('aria-hidden', 'true');
+    swatch.style.cssText = `display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;vertical-align:middle;background-color:${contactSourceColour(source, styles)};`;
+    entry.appendChild(swatch);
+    entry.appendChild(doc.createTextNode(label));
+    key.appendChild(entry);
+  });
+  return key;
+}
+
+function contactEntryItem(doc, styles, contact, pageUrlFor) {
+  const colour = contactSourceColour(contact.source, styles);
+  const item = doc.createElement('li');
+  item.dataset.source = contact.source;
+  item.style.cssText = `margin:4px 0;padding:2px 8px;border-left:4px solid ${colour};background-color:${colour}22;`;
+  item.appendChild(doc.createTextNode(formatContactEntry(contact)));
+  if (contact.source === 'guessed') {
+    item.appendChild(doc.createTextNode(' (guessed: parkrun blocked its page)'));
+  }
+  if (contact.source === 'unavailable') {
+    const link = doc.createElement('a');
+    link.href = pageUrlFor(contact);
+    link.textContent = 'check its page';
+    link.style.color = styles.lineColor;
+    item.appendChild(doc.createTextNode(' ('));
+    item.appendChild(link);
+    item.appendChild(doc.createTextNode(')'));
+  }
+  return item;
+}
+
+function createContactPanel({ doc, styles, pageUrlFor, copyText, onStop, onClearCache }) {
+  const element = doc.createElement('div');
+  element.className = 'parkrun-notify-neighbours';
+  element.style.cssText = `width:100%;max-width:1200px;margin:20px auto;padding:20px;box-sizing:border-box;text-align:left;border-radius:8px;background-color:${styles.backgroundColor};color:${styles.textColor};`;
+
+  const heading = doc.createElement('h3');
+  heading.textContent = 'Neighbouring parkruns to notify';
+  heading.style.color = styles.barColor;
+  element.appendChild(heading);
+
+  const status = doc.createElement('p');
+  status.setAttribute('role', 'status');
+  status.style.color = styles.subtleTextColor;
+  element.appendChild(status);
+
+  const controls = doc.createElement('div');
+  const stopButton = createContactButton(doc, styles, 'Stop', true);
+  const copyListButton = createContactButton(doc, styles, 'Copy list', false);
+  const copyAddressesButton = createContactButton(doc, styles, 'Copy addresses only', false);
+  const composeLink = createComposeLink(doc, styles);
+  const clearCacheButton = createContactButton(doc, styles, 'Clear cache and recheck', false);
+  [stopButton, copyListButton, copyAddressesButton, composeLink, clearCacheButton].forEach(
+    (control) => controls.appendChild(control)
+  );
+  element.appendChild(controls);
+  element.appendChild(createContactKey(doc, styles));
+
+  const list = doc.createElement('ul');
+  list.style.listStyle = 'none';
+  list.style.padding = '0';
+  list.style.fontFamily = 'monospace';
+  element.appendChild(list);
+
+  let total = 0;
+  const copy = (text, successMessage) =>
+    copyText(text).then(
+      () => {
+        status.textContent = successMessage;
+      },
+      (error) => {
+        console.error('Failed to copy to the clipboard:', error);
+        status.textContent = 'Could not copy to the clipboard.';
+      }
+    );
+
+  stopButton.addEventListener('click', onStop);
+  clearCacheButton.addEventListener('click', onClearCache);
+
+  return {
+    element,
+    update(contact, done, expected) {
+      total = expected;
+      status.textContent = `Checked ${done}/${expected} neighbours (latest: ${contact.name})`;
+      list.appendChild(contactEntryItem(doc, styles, contact, pageUrlFor));
+    },
+    finish(contacts, { stopped }) {
+      stopButton.remove();
+      status.textContent = describeContactOutcome(contacts, total, stopped);
+      const addresses = knownAddresses(contacts);
+      setContactButtonEnabled(copyListButton, styles, contacts.length > 0);
+      setContactButtonEnabled(copyAddressesButton, styles, addresses.length > 0);
+      setContactButtonEnabled(clearCacheButton, styles, true);
+      enableComposeLink(composeLink, styles, addresses);
+      copyListButton.addEventListener('click', () =>
+        copy(joinContactEntries(contacts), 'Copied the list.')
+      );
+      copyAddressesButton.addEventListener('click', () =>
+        copy(
+          joinContactAddresses(contacts),
+          `Copied ${pluralise(addresses.length, 'address', 'addresses')}.`
+        )
+      );
+    },
+  };
+}
+
+async function collectNeighbourContacts({ neighbours, resolve, onContact, shouldStop, wait }) {
+  const contacts = [];
+  for (const neighbour of neighbours) {
+    if (shouldStop()) break;
+    const { eventname, EventShortName } = neighbour.properties;
+    const resolved = await resolve(eventname);
+    const contact = {
+      eventName: eventname,
+      name: EventShortName || eventname,
+      distance: neighbour.distance,
+      ...resolved,
+    };
+    contacts.push(contact);
+    onContact(contact, contacts.length, neighbours.length);
+    await wait(CONTACT_FETCH_PAUSE_MS);
+  }
+  return contacts;
+}
+
+async function runNeighbourContacts({
+  doc,
+  styles,
+  neighbours,
+  origin,
+  fetchPage,
+  storage,
+  ttlMs,
+  copyText,
+  wait,
+  insertPanel,
+}) {
+  const cache = createContactCache(storage, ttlMs);
+
+  const run = async () => {
+    let stopRequested = false;
+    const panel = createContactPanel({
+      doc,
+      styles,
+      pageUrlFor: (contact) => `${origin}/${contact.eventName}/results/eventhistory/`,
+      copyText,
+      onStop: () => {
+        stopRequested = true;
+      },
+      onClearCache: () => {
+        panel.element.remove();
+        cache.clear();
+        run();
+      },
+    });
+    insertPanel(panel.element);
+
+    const contacts = await collectNeighbourContacts({
+      neighbours,
+      resolve: (eventName) =>
+        resolveNeighbourContact({ eventName, origin, fetchPage, cache, wait }),
+      onContact: panel.update,
+      shouldStop: () => stopRequested,
+      wait,
+    });
+    panel.finish(contacts, { stopped: stopRequested && contacts.length < neighbours.length });
+    return contacts;
+  };
+
+  return run();
+}
+
 (function () {
   'use strict';
 
@@ -1031,14 +1438,16 @@ function isInvalidHistoryData(data) {
         }
       });
 
-      // Check if this was a global cancellation (no parkruns ran)
+      // Check whether any nearby parkrun ran on this date
       const eventsHeld = results.filter((r) => r.eventOnDate).length;
 
       if (eventsHeld >= 1) {
         resultsByDate[dateKey] = results;
         validCancellationDates.push(targetDate);
       } else {
-        console.log(`Skipping ${dateKey}: 0/${results.length} parkruns ran (global cancellation)`);
+        console.log(
+          `Skipping ${dateKey}: 0/${results.length} parkruns ran (regional or global closure)`
+        );
       }
     });
 
@@ -1050,7 +1459,7 @@ function isInvalidHistoryData(data) {
 
     if (validCancellationDates.length === 0) {
       progressUI.updateStatus(
-        'No valid cancellation dates found - all detected dates had global cancellations'
+        'No valid cancellation dates found - no nearby parkruns held events on any detected date'
       );
       progressUI.stop.textContent = 'Close';
       progressUI.stop.style.backgroundColor = STYLES.alertColor;
@@ -1064,9 +1473,9 @@ function isInvalidHistoryData(data) {
       noDataMsg.style.textAlign = 'center';
       noDataMsg.innerHTML = `
         <h3 style="color: ${STYLES.alertColor}; margin: 0 0 10px 0;">⚠ No Valid Analysis Dates</h3>
-        <p style="margin: 0 0 8px 0;">All detected cancellation dates appear to be part of global cancellation periods (e.g., COVID-19).</p>
+        <p style="margin: 0 0 8px 0;">No nearby parkruns held events on any detected cancellation date, so there is nothing to compare.</p>
         <p style="margin: 0; color: ${STYLES.subtleTextColor}; font-size: 13px;">
-          No nearby parkruns held events on these dates, indicating system-wide cancellations rather than single-event cancellations.
+          This suggests a regional or global closure (e.g. floods or COVID-19) rather than a single-event cancellation.
         </p>
       `;
       container.appendChild(noDataMsg);
@@ -2722,6 +3131,22 @@ function isInvalidHistoryData(data) {
     resultsContainer.appendChild(resultsSection);
   }
 
+  function showNeighbourContacts() {
+    const eventInfo = getCurrentEventInfo();
+    return runNeighbourContacts({
+      doc: document,
+      styles: STYLES,
+      neighbours: findNearbyParkruns(eventInfo, state.allParkruns),
+      origin: eventInfo.url,
+      fetchPage: (url) => fetchContactPage(url, fetch),
+      storage: localStorage,
+      ttlMs: CACHE_DURATION_MS,
+      copyText: (text) => navigator.clipboard.writeText(text),
+      wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+      insertPanel: (element) => insertAfterFirst('h1', element),
+    });
+  }
+
   async function init() {
     const resultsTable = document.querySelector('.Results-table');
     const pageUrl = window.location.href;
@@ -2732,6 +3157,10 @@ function isInvalidHistoryData(data) {
     }
 
     state.allParkruns = await fetchAllParkruns();
+    if (isNotifyNeighboursRequested(window.location.hash)) {
+      showNeighbourContacts();
+      return;
+    }
     renderCancellationAnalysis();
   }
 
@@ -2740,19 +3169,33 @@ function isInvalidHistoryData(data) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    buildMailtoLink,
     calculateBaseline,
     calculateBearing,
     calculateDistance,
+    collectNeighbourContacts,
+    contactSourceColour,
+    createContactCache,
+    fetchContactPage,
+    createContactPanel,
     detectAllEventGaps,
     detectEventGap,
     filterEventsByDateRange,
+    formatContactEntry,
     getBaselineEventsBefore,
     getCancellationSaturdays,
     getMostRecentCancellationDate,
     getNotHeldLabel,
+    guessContactEmail,
     isFinishersMaxUpToEvent,
     isInvalidHistoryData,
+    isNotifyNeighboursRequested,
+    joinContactAddresses,
+    joinContactEntries,
+    parseContactPage,
     parseDateString,
+    resolveNeighbourContact,
+    runNeighbourContacts,
     toLocalDateString,
   };
 }

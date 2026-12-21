@@ -40,13 +40,14 @@
 // DO NOT EDIT - generated from src/ by scripts/build-scripts.js
 
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u && null != _n.return) { var r = _n.return(); if (Object(r) !== r) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var r, e, o = "function" == typeof Symbol ? Symbol : {}, n = o.iterator || "@@iterator", a = o.toStringTag || "@@toStringTag"; function i(o, n, a, i) { var u = n && n.prototype instanceof Generator ? n : Generator, f = Object.create(u.prototype); return _regeneratorDefine2(f, "_invoke", function (t, o, n) { var a, i, u, f = 0, p = n || [], y = !1, G = { p: 0, n: 0, v: r, a: l, f: l.bind(r, 4), d: function d(t, e) { return a = t, i = 0, u = r, G.n = e, c; } }; function l(t, o) { for (i = t, u = o, e = 0; !y && f && !n && e < p.length; e++) { var n, a = p[e], l = G.p, F = a[2]; t > 3 ? (n = F === o) && (u = a[(i = a[4]) ? 5 : (i = 3, 3)], a[4] = a[5] = r) : a[0] <= l && ((n = t < 2 && l < a[1]) ? (i = 0, G.v = o, G.n = a[1]) : l < F && (n = t < 3 || a[0] > o || o > F) && (a[4] = t, a[5] = o, G.n = F, i = 0)); } if (n || t > 1) return c; throw y = !0, o; } return function (n, p, F) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && l(p, F), i = p, u = F; (e = i < 2 ? r : u) || !y;) { a || (i ? (i > 1 && (G.n = i < 3 ? -1 : u), l(i, u)) : G.v = u); try { if (f = 2, a) { if (i || (n = "next"), e = a[n]) { if (!(e = e.call(a, u))) throw TypeError("iterator result is not an object"); if (!e.done) return e; u = e.value, i < 2 && (i = 0); } else 1 === i && (e = a.return) && e.call(a), i < 2 && (u = TypeError("The iterator does not provide a '" + n + "' method"), i = 1); a = r; } else if ((e = (y = G.n < 0) ? u : t.call(o, G)) !== c) break; } catch (t) { a = r, i = 1, u = t; } finally { f = 1; } } return { value: e, done: y }; }; }(o, a, i), !0), f; } var c = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} e = Object.getPrototypeOf; var u = [][n] ? e(e([][n]())) : (_regeneratorDefine2(e = {}, n, function () { return this; }), e), f = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(u); function p(r) { return Object.setPrototypeOf ? Object.setPrototypeOf(r, GeneratorFunctionPrototype) : (r.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(r, a, "GeneratorFunction")), r.prototype = Object.create(f), r; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(f, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, a, "GeneratorFunction"), _regeneratorDefine2(f), _regeneratorDefine2(f, a, "Generator"), _regeneratorDefine2(f, n, function () { return this; }), _regeneratorDefine2(f, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: p }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(r) { for (var t = 1; t < arguments.length; t++) { var o = null != arguments[t] ? arguments[t] : {}; t % 2 ? ownKeys(Object(o), !0).forEach(function (t) { _defineProperty(r, t, o[t]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(o)) : ownKeys(Object(o)).forEach(function (e) { Object.defineProperty(r, e, Object.getOwnPropertyDescriptor(o, e)); }); } return r; }
 function _defineProperty(r, t, o) { return (t = _toPropertyKey(t)) in r ? Object.defineProperty(r, t, { value: o, enumerable: !0, configurable: !0, writable: !0 }) : r[t] = o, r; }
 function _toPropertyKey(r) { var o = _toPrimitive(r, "string"); return "symbol" == _typeof(o) ? o : o + ""; }
-function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
@@ -341,6 +342,570 @@ var WAF_TITLE = 'JavaScript is disabled';
 function isInvalidHistoryData(data) {
   return !data || data.title === WAF_TITLE;
 }
+var NOTIFY_NEIGHBOURS_HASH = '#notify-neighbours';
+var CONTACT_LINK_SELECTOR = '#footerStats > div > p > a';
+var MAILTO_PREFIX = 'mailto:';
+function isNotifyNeighboursRequested(hash) {
+  return hash === NOTIFY_NEIGHBOURS_HASH;
+}
+function emailFromMailtoHref(href) {
+  if (!href || !href.startsWith(MAILTO_PREFIX)) return null;
+  return decodeURIComponent(href.slice(MAILTO_PREFIX.length).split('?')[0]) || null;
+}
+var HUMAN_CHECK_PATTERN = /confirm you are human/i;
+function isBlockedDocument(doc) {
+  var _doc$querySelector$te, _doc$querySelector;
+  var heading = (_doc$querySelector$te = (_doc$querySelector = doc.querySelector('h1')) === null || _doc$querySelector === void 0 ? void 0 : _doc$querySelector.textContent.trim()) !== null && _doc$querySelector$te !== void 0 ? _doc$querySelector$te : '';
+  return heading === WAF_TITLE || HUMAN_CHECK_PATTERN.test(heading) || HUMAN_CHECK_PATTERN.test(doc.title);
+}
+function parseContactPage(html) {
+  var _emails$find;
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  if (isBlockedDocument(doc)) return {
+    blocked: true,
+    email: null
+  };
+  var links = Array.from(doc.querySelectorAll(CONTACT_LINK_SELECTOR));
+  var emails = links.map(function (link) {
+    return emailFromMailtoHref(link.getAttribute('href'));
+  });
+  return {
+    blocked: false,
+    email: (_emails$find = emails.find(Boolean)) !== null && _emails$find !== void 0 ? _emails$find : null
+  };
+}
+var CONTACT_EMAIL_DOMAIN = 'parkrun.com';
+function guessContactEmail(eventName) {
+  return "".concat(eventName.replace(/[^a-z0-9]/gi, ''), "@").concat(CONTACT_EMAIL_DOMAIN);
+}
+function quoteDisplayName(name) {
+  return "\"".concat(name.replace(/[\\"]/g, '\\$&'), "\"");
+}
+function formatContactEntry(_ref) {
+  var name = _ref.name,
+    distance = _ref.distance,
+    email = _ref.email;
+  var displayName = quoteDisplayName("".concat(name, " (").concat(Number(distance).toFixed(1), "km)"));
+  return "".concat(displayName, " <").concat(email !== null && email !== void 0 ? email : 'email unavailable', ">");
+}
+function joinContactEntries(contacts) {
+  return contacts.map(formatContactEntry).join('\n');
+}
+function knownAddresses(contacts) {
+  return contacts.map(function (contact) {
+    return contact.email;
+  }).filter(Boolean);
+}
+function joinContactAddresses(contacts) {
+  return knownAddresses(contacts).join(', ');
+}
+function buildMailtoLink(addresses) {
+  if (addresses.length === 0) return null;
+  return "mailto:?bcc=".concat(addresses.map(encodeURIComponent).join(','));
+}
+var CONTACT_CACHE_PREFIX = 'parkrun_contact_';
+var CONTACT_RETRY_DELAY_MS = 1000;
+var CONTACT_FETCH_PAUSE_MS = 100;
+var RETRYABLE_OUTCOMES = new Set(['blocked', 'failed']);
+function createContactCache(storage, ttlMs) {
+  var now = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : Date.now;
+  var keyFor = function keyFor(eventName) {
+    return "".concat(CONTACT_CACHE_PREFIX).concat(eventName);
+  };
+  return {
+    get: function get(eventName) {
+      try {
+        var _JSON$parse = JSON.parse(storage.getItem(keyFor(eventName))),
+          email = _JSON$parse.email,
+          timestamp = _JSON$parse.timestamp;
+        return now() - timestamp < ttlMs ? email : null;
+      } catch (_unused) {
+        return null;
+      }
+    },
+    set: function set(eventName, email) {
+      try {
+        storage.setItem(keyFor(eventName), JSON.stringify({
+          email: email,
+          timestamp: now()
+        }));
+      } catch (error) {
+        console.warn("Failed to cache contact for ".concat(eventName, ":"), error);
+      }
+    },
+    clear: function clear() {
+      var keys = Array.from({
+        length: storage.length
+      }, function (_, index) {
+        return storage.key(index);
+      });
+      var contactKeys = keys.filter(function (key) {
+        return key.startsWith(CONTACT_CACHE_PREFIX);
+      });
+      contactKeys.forEach(function (key) {
+        return storage.removeItem(key);
+      });
+      return contactKeys.length;
+    }
+  };
+}
+function fetchContactPage(_x, _x2) {
+  return _fetchContactPage.apply(this, arguments);
+}
+function _fetchContactPage() {
+  _fetchContactPage = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(url, fetchFn) {
+    var response, html;
+    return _regenerator().w(function (_context0) {
+      while (1) switch (_context0.n) {
+        case 0:
+          _context0.n = 1;
+          return fetchFn(url);
+        case 1:
+          response = _context0.v;
+          _context0.n = 2;
+          return response.text();
+        case 2:
+          html = _context0.v;
+          if (!(!response.ok && !parseContactPage(html).blocked)) {
+            _context0.n = 3;
+            break;
+          }
+          throw new Error("HTTP ".concat(response.status));
+        case 3:
+          return _context0.a(2, html);
+      }
+    }, _callee0);
+  }));
+  return _fetchContactPage.apply(this, arguments);
+}
+function attemptContactFetch(_x3, _x4) {
+  return _attemptContactFetch.apply(this, arguments);
+}
+function _attemptContactFetch() {
+  _attemptContactFetch = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1(url, fetchPage) {
+    var _parseContactPage, blocked, email, _t9, _t0;
+    return _regenerator().w(function (_context1) {
+      while (1) switch (_context1.p = _context1.n) {
+        case 0:
+          _context1.p = 0;
+          _t9 = parseContactPage;
+          _context1.n = 1;
+          return fetchPage(url);
+        case 1:
+          _parseContactPage = _t9(_context1.v);
+          blocked = _parseContactPage.blocked;
+          email = _parseContactPage.email;
+          if (!blocked) {
+            _context1.n = 2;
+            break;
+          }
+          return _context1.a(2, {
+            outcome: 'blocked'
+          });
+        case 2:
+          return _context1.a(2, email ? {
+            outcome: 'found',
+            email: email
+          } : {
+            outcome: 'missing'
+          });
+        case 3:
+          _context1.p = 3;
+          _t0 = _context1.v;
+          console.error("Failed to fetch ".concat(url, ":"), _t0);
+          return _context1.a(2, {
+            outcome: 'failed'
+          });
+      }
+    }, _callee1, null, [[0, 3]]);
+  }));
+  return _attemptContactFetch.apply(this, arguments);
+}
+function contactFromAttempt(attempt, _ref2) {
+  var eventName = _ref2.eventName,
+    cache = _ref2.cache;
+  if (attempt.outcome === 'found') {
+    cache.set(eventName, attempt.email);
+    return {
+      email: attempt.email,
+      source: 'scraped'
+    };
+  }
+  if (attempt.outcome === 'blocked') {
+    return {
+      email: guessContactEmail(eventName),
+      source: 'guessed'
+    };
+  }
+  return {
+    email: null,
+    source: 'unavailable'
+  };
+}
+function resolveNeighbourContact(_x5) {
+  return _resolveNeighbourContact.apply(this, arguments);
+}
+function _resolveNeighbourContact() {
+  _resolveNeighbourContact = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(_ref3) {
+    var eventName, origin, fetchPage, cache, wait, cachedEmail, url, attempt;
+    return _regenerator().w(function (_context10) {
+      while (1) switch (_context10.n) {
+        case 0:
+          eventName = _ref3.eventName, origin = _ref3.origin, fetchPage = _ref3.fetchPage, cache = _ref3.cache, wait = _ref3.wait;
+          cachedEmail = cache.get(eventName);
+          if (!cachedEmail) {
+            _context10.n = 1;
+            break;
+          }
+          return _context10.a(2, {
+            email: cachedEmail,
+            source: 'scraped'
+          });
+        case 1:
+          url = "".concat(origin, "/").concat(eventName, "/results/eventhistory/");
+          _context10.n = 2;
+          return attemptContactFetch(url, fetchPage);
+        case 2:
+          attempt = _context10.v;
+          if (!RETRYABLE_OUTCOMES.has(attempt.outcome)) {
+            _context10.n = 5;
+            break;
+          }
+          _context10.n = 3;
+          return wait(CONTACT_RETRY_DELAY_MS);
+        case 3:
+          _context10.n = 4;
+          return attemptContactFetch(url, fetchPage);
+        case 4:
+          attempt = _context10.v;
+        case 5:
+          return _context10.a(2, contactFromAttempt(attempt, {
+            eventName: eventName,
+            cache: cache
+          }));
+      }
+    }, _callee10);
+  }));
+  return _resolveNeighbourContact.apply(this, arguments);
+}
+var PLURAL_RULES = new Intl.PluralRules('en-AU');
+function pluralise(count, singular, plural) {
+  return "".concat(count, " ").concat(PLURAL_RULES.select(count) === 'one' ? singular : plural);
+}
+function countBySource(contacts, source) {
+  return contacts.filter(function (contact) {
+    return contact.source === source;
+  }).length;
+}
+function describeContactOutcome(contacts, total, stopped) {
+  var found = countBySource(contacts, 'scraped');
+  var guessed = countBySource(contacts, 'guessed');
+  var unavailable = countBySource(contacts, 'unavailable');
+  var tally = "".concat(pluralise(found, 'email', 'emails'), " found, ").concat(guessed, " guessed, ").concat(unavailable, " unavailable");
+  var heading = stopped ? "Partial list (stopped at ".concat(contacts.length, " of ").concat(total, " neighbours)") : pluralise(contacts.length, 'neighbour', 'neighbours');
+  return "".concat(heading, ": ").concat(tally);
+}
+function styleContactButton(button, styles, enabled) {
+  button.style.padding = '8px 14px';
+  button.style.marginRight = '8px';
+  button.style.border = 'none';
+  button.style.borderRadius = '4px';
+  button.style.fontSize = '14px';
+  button.style.fontWeight = '600';
+  button.style.textDecoration = 'none';
+  button.style.display = 'inline-block';
+  button.style.color = '#1c1b2a';
+  button.style.backgroundColor = enabled ? styles.lineColor : styles.gridColor;
+  button.style.cursor = enabled ? 'pointer' : 'not-allowed';
+}
+function createContactButton(doc, styles, label, enabled) {
+  var button = doc.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.disabled = !enabled;
+  styleContactButton(button, styles, enabled);
+  return button;
+}
+function setContactButtonEnabled(button, styles, enabled) {
+  button.disabled = !enabled;
+  styleContactButton(button, styles, enabled);
+}
+function createComposeLink(doc, styles) {
+  var link = doc.createElement('a');
+  link.textContent = 'Compose email (Bcc)';
+  link.setAttribute('aria-disabled', 'true');
+  styleContactButton(link, styles, false);
+  return link;
+}
+function enableComposeLink(link, styles, addresses) {
+  var href = buildMailtoLink(addresses);
+  if (!href) return;
+  link.setAttribute('href', href);
+  link.removeAttribute('aria-disabled');
+  styleContactButton(link, styles, true);
+}
+var CONTACT_SOURCE_KEY = [{
+  source: 'scraped',
+  label: "Read from the event's page"
+}, {
+  source: 'guessed',
+  label: "Guessed from the event's web address name (parkrun blocked its page)"
+}, {
+  source: 'unavailable',
+  label: 'No address found'
+}];
+function contactSourceColour(source, styles) {
+  var colours = {
+    scraped: styles.successColor,
+    guessed: styles.barColor,
+    unavailable: styles.alertColor
+  };
+  return colours[source];
+}
+function createContactKey(doc, styles) {
+  var key = doc.createElement('div');
+  key.setAttribute('role', 'group');
+  key.setAttribute('aria-label', 'Key');
+  key.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0;font-size:13px;';
+  CONTACT_SOURCE_KEY.forEach(function (_ref4) {
+    var source = _ref4.source,
+      label = _ref4.label;
+    var entry = doc.createElement('span');
+    entry.dataset.source = source;
+    entry.style.color = styles.subtleTextColor;
+    var swatch = doc.createElement('span');
+    swatch.setAttribute('aria-hidden', 'true');
+    swatch.style.cssText = "display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;vertical-align:middle;background-color:".concat(contactSourceColour(source, styles), ";");
+    entry.appendChild(swatch);
+    entry.appendChild(doc.createTextNode(label));
+    key.appendChild(entry);
+  });
+  return key;
+}
+function contactEntryItem(doc, styles, contact, pageUrlFor) {
+  var colour = contactSourceColour(contact.source, styles);
+  var item = doc.createElement('li');
+  item.dataset.source = contact.source;
+  item.style.cssText = "margin:4px 0;padding:2px 8px;border-left:4px solid ".concat(colour, ";background-color:").concat(colour, "22;");
+  item.appendChild(doc.createTextNode(formatContactEntry(contact)));
+  if (contact.source === 'guessed') {
+    item.appendChild(doc.createTextNode(' (guessed: parkrun blocked its page)'));
+  }
+  if (contact.source === 'unavailable') {
+    var link = doc.createElement('a');
+    link.href = pageUrlFor(contact);
+    link.textContent = 'check its page';
+    link.style.color = styles.lineColor;
+    item.appendChild(doc.createTextNode(' ('));
+    item.appendChild(link);
+    item.appendChild(doc.createTextNode(')'));
+  }
+  return item;
+}
+function createContactPanel(_ref5) {
+  var doc = _ref5.doc,
+    styles = _ref5.styles,
+    pageUrlFor = _ref5.pageUrlFor,
+    copyText = _ref5.copyText,
+    onStop = _ref5.onStop,
+    onClearCache = _ref5.onClearCache;
+  var element = doc.createElement('div');
+  element.className = 'parkrun-notify-neighbours';
+  element.style.cssText = "width:100%;max-width:1200px;margin:20px auto;padding:20px;box-sizing:border-box;text-align:left;border-radius:8px;background-color:".concat(styles.backgroundColor, ";color:").concat(styles.textColor, ";");
+  var heading = doc.createElement('h3');
+  heading.textContent = 'Neighbouring parkruns to notify';
+  heading.style.color = styles.barColor;
+  element.appendChild(heading);
+  var status = doc.createElement('p');
+  status.setAttribute('role', 'status');
+  status.style.color = styles.subtleTextColor;
+  element.appendChild(status);
+  var controls = doc.createElement('div');
+  var stopButton = createContactButton(doc, styles, 'Stop', true);
+  var copyListButton = createContactButton(doc, styles, 'Copy list', false);
+  var copyAddressesButton = createContactButton(doc, styles, 'Copy addresses only', false);
+  var composeLink = createComposeLink(doc, styles);
+  var clearCacheButton = createContactButton(doc, styles, 'Clear cache and recheck', false);
+  [stopButton, copyListButton, copyAddressesButton, composeLink, clearCacheButton].forEach(function (control) {
+    return controls.appendChild(control);
+  });
+  element.appendChild(controls);
+  element.appendChild(createContactKey(doc, styles));
+  var list = doc.createElement('ul');
+  list.style.listStyle = 'none';
+  list.style.padding = '0';
+  list.style.fontFamily = 'monospace';
+  element.appendChild(list);
+  var total = 0;
+  var copy = function copy(text, successMessage) {
+    return copyText(text).then(function () {
+      status.textContent = successMessage;
+    }, function (error) {
+      console.error('Failed to copy to the clipboard:', error);
+      status.textContent = 'Could not copy to the clipboard.';
+    });
+  };
+  stopButton.addEventListener('click', onStop);
+  clearCacheButton.addEventListener('click', onClearCache);
+  return {
+    element: element,
+    update: function update(contact, done, expected) {
+      total = expected;
+      status.textContent = "Checked ".concat(done, "/").concat(expected, " neighbours (latest: ").concat(contact.name, ")");
+      list.appendChild(contactEntryItem(doc, styles, contact, pageUrlFor));
+    },
+    finish: function finish(contacts, _ref6) {
+      var stopped = _ref6.stopped;
+      stopButton.remove();
+      status.textContent = describeContactOutcome(contacts, total, stopped);
+      var addresses = knownAddresses(contacts);
+      setContactButtonEnabled(copyListButton, styles, contacts.length > 0);
+      setContactButtonEnabled(copyAddressesButton, styles, addresses.length > 0);
+      setContactButtonEnabled(clearCacheButton, styles, true);
+      enableComposeLink(composeLink, styles, addresses);
+      copyListButton.addEventListener('click', function () {
+        return copy(joinContactEntries(contacts), 'Copied the list.');
+      });
+      copyAddressesButton.addEventListener('click', function () {
+        return copy(joinContactAddresses(contacts), "Copied ".concat(pluralise(addresses.length, 'address', 'addresses'), "."));
+      });
+    }
+  };
+}
+function collectNeighbourContacts(_x6) {
+  return _collectNeighbourContacts.apply(this, arguments);
+}
+function _collectNeighbourContacts() {
+  _collectNeighbourContacts = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11(_ref7) {
+    var neighbours, resolve, onContact, shouldStop, wait, contacts, _iterator, _step, neighbour, _neighbour$properties, eventname, EventShortName, resolved, contact, _t1;
+    return _regenerator().w(function (_context11) {
+      while (1) switch (_context11.p = _context11.n) {
+        case 0:
+          neighbours = _ref7.neighbours, resolve = _ref7.resolve, onContact = _ref7.onContact, shouldStop = _ref7.shouldStop, wait = _ref7.wait;
+          contacts = [];
+          _iterator = _createForOfIteratorHelper(neighbours);
+          _context11.p = 1;
+          _iterator.s();
+        case 2:
+          if ((_step = _iterator.n()).done) {
+            _context11.n = 6;
+            break;
+          }
+          neighbour = _step.value;
+          if (!shouldStop()) {
+            _context11.n = 3;
+            break;
+          }
+          return _context11.a(3, 6);
+        case 3:
+          _neighbour$properties = neighbour.properties, eventname = _neighbour$properties.eventname, EventShortName = _neighbour$properties.EventShortName;
+          _context11.n = 4;
+          return resolve(eventname);
+        case 4:
+          resolved = _context11.v;
+          contact = _objectSpread({
+            eventName: eventname,
+            name: EventShortName || eventname,
+            distance: neighbour.distance
+          }, resolved);
+          contacts.push(contact);
+          onContact(contact, contacts.length, neighbours.length);
+          _context11.n = 5;
+          return wait(CONTACT_FETCH_PAUSE_MS);
+        case 5:
+          _context11.n = 2;
+          break;
+        case 6:
+          _context11.n = 8;
+          break;
+        case 7:
+          _context11.p = 7;
+          _t1 = _context11.v;
+          _iterator.e(_t1);
+        case 8:
+          _context11.p = 8;
+          _iterator.f();
+          return _context11.f(8);
+        case 9:
+          return _context11.a(2, contacts);
+      }
+    }, _callee11, null, [[1, 7, 8, 9]]);
+  }));
+  return _collectNeighbourContacts.apply(this, arguments);
+}
+function runNeighbourContacts(_x7) {
+  return _runNeighbourContacts.apply(this, arguments);
+}
+function _runNeighbourContacts() {
+  _runNeighbourContacts = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(_ref8) {
+    var doc, styles, neighbours, origin, fetchPage, storage, ttlMs, copyText, wait, insertPanel, cache, _run;
+    return _regenerator().w(function (_context13) {
+      while (1) switch (_context13.n) {
+        case 0:
+          doc = _ref8.doc, styles = _ref8.styles, neighbours = _ref8.neighbours, origin = _ref8.origin, fetchPage = _ref8.fetchPage, storage = _ref8.storage, ttlMs = _ref8.ttlMs, copyText = _ref8.copyText, wait = _ref8.wait, insertPanel = _ref8.insertPanel;
+          cache = createContactCache(storage, ttlMs);
+          _run = /*#__PURE__*/function () {
+            var _run2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12() {
+              var stopRequested, panel, contacts;
+              return _regenerator().w(function (_context12) {
+                while (1) switch (_context12.n) {
+                  case 0:
+                    stopRequested = false;
+                    panel = createContactPanel({
+                      doc: doc,
+                      styles: styles,
+                      pageUrlFor: function pageUrlFor(contact) {
+                        return "".concat(origin, "/").concat(contact.eventName, "/results/eventhistory/");
+                      },
+                      copyText: copyText,
+                      onStop: function onStop() {
+                        stopRequested = true;
+                      },
+                      onClearCache: function onClearCache() {
+                        panel.element.remove();
+                        cache.clear();
+                        _run();
+                      }
+                    });
+                    insertPanel(panel.element);
+                    _context12.n = 1;
+                    return collectNeighbourContacts({
+                      neighbours: neighbours,
+                      resolve: function resolve(eventName) {
+                        return resolveNeighbourContact({
+                          eventName: eventName,
+                          origin: origin,
+                          fetchPage: fetchPage,
+                          cache: cache,
+                          wait: wait
+                        });
+                      },
+                      onContact: panel.update,
+                      shouldStop: function shouldStop() {
+                        return stopRequested;
+                      },
+                      wait: wait
+                    });
+                  case 1:
+                    contacts = _context12.v;
+                    panel.finish(contacts, {
+                      stopped: stopRequested && contacts.length < neighbours.length
+                    });
+                    return _context12.a(2, contacts);
+                }
+              }, _callee12);
+            }));
+            function run() {
+              return _run2.apply(this, arguments);
+            }
+            return run;
+          }();
+          return _context13.a(2, _run());
+      }
+    }, _callee13);
+  }));
+  return _runNeighbourContacts.apply(this, arguments);
+}
 (function () {
   'use strict';
 
@@ -387,7 +952,7 @@ function isInvalidHistoryData(data) {
   }
   function _fetchAllParkruns() {
     _fetchAllParkruns = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
-      var CACHE_KEY, _data$events, cached, _JSON$parse, _data, timestamp, age, response, data, features, _t3, _t4;
+      var CACHE_KEY, _data$events, cached, _JSON$parse2, _data, timestamp, age, response, data, features, _t3, _t4;
       return _regenerator().w(function (_context3) {
         while (1) switch (_context3.p = _context3.n) {
           case 0:
@@ -399,7 +964,7 @@ function isInvalidHistoryData(data) {
               break;
             }
             _context3.p = 2;
-            _JSON$parse = JSON.parse(cached), _data = _JSON$parse.data, timestamp = _JSON$parse.timestamp;
+            _JSON$parse2 = JSON.parse(cached), _data = _JSON$parse2.data, timestamp = _JSON$parse2.timestamp;
             age = Date.now() - timestamp;
             if (!(age < CACHE_DURATION_MS)) {
               _context3.n = 3;
@@ -561,12 +1126,12 @@ function isInvalidHistoryData(data) {
     }
     return null;
   }
-  function fetchEventHistory(_x, _x2) {
+  function fetchEventHistory(_x8, _x9) {
     return _fetchEventHistory.apply(this, arguments);
   }
   function _fetchEventHistory() {
     _fetchEventHistory = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(eventName, domain) {
-      var CACHE_KEY, _doc$querySelector$te, _doc$querySelector, cached, _JSON$parse2, data, timestamp, age, url, response, html, parser, doc, title, eventNumbers, dates, rawDates, finishers, volunteers, rows, historyData, _t5, _t6;
+      var CACHE_KEY, _doc$querySelector$te2, _doc$querySelector2, cached, _JSON$parse3, data, timestamp, age, url, response, html, parser, doc, title, eventNumbers, dates, rawDates, finishers, volunteers, rows, historyData, _t5, _t6;
       return _regenerator().w(function (_context4) {
         while (1) switch (_context4.p = _context4.n) {
           case 0:
@@ -578,7 +1143,7 @@ function isInvalidHistoryData(data) {
               break;
             }
             _context4.p = 2;
-            _JSON$parse2 = JSON.parse(cached), data = _JSON$parse2.data, timestamp = _JSON$parse2.timestamp;
+            _JSON$parse3 = JSON.parse(cached), data = _JSON$parse3.data, timestamp = _JSON$parse3.timestamp;
             if (!isInvalidHistoryData(data)) {
               _context4.n = 3;
               break;
@@ -621,7 +1186,7 @@ function isInvalidHistoryData(data) {
             html = _context4.v;
             parser = new DOMParser();
             doc = parser.parseFromString(html, 'text/html');
-            title = (_doc$querySelector$te = (_doc$querySelector = doc.querySelector('h1')) === null || _doc$querySelector === void 0 ? void 0 : _doc$querySelector.textContent.trim()) !== null && _doc$querySelector$te !== void 0 ? _doc$querySelector$te : eventName;
+            title = (_doc$querySelector$te2 = (_doc$querySelector2 = doc.querySelector('h1')) === null || _doc$querySelector2 === void 0 ? void 0 : _doc$querySelector2.textContent.trim()) !== null && _doc$querySelector$te2 !== void 0 ? _doc$querySelector$te2 : eventName;
             eventNumbers = [];
             dates = [];
             rawDates = [];
@@ -925,7 +1490,7 @@ function isInvalidHistoryData(data) {
     }));
     return _renderCancellationAnalysis.apply(this, arguments);
   }
-  function startBackgroundAnalysis(_x3, _x4, _x5) {
+  function startBackgroundAnalysis(_x0, _x1, _x10) {
     return _startBackgroundAnalysis.apply(this, arguments);
   }
   function _startBackgroundAnalysis() {
@@ -1075,7 +1640,7 @@ function isInvalidHistoryData(data) {
                 }
               });
 
-              // Check if this was a global cancellation (no parkruns ran)
+              // Check whether any nearby parkrun ran on this date
               var eventsHeld = results.filter(function (r) {
                 return r.eventOnDate;
               }).length;
@@ -1083,7 +1648,7 @@ function isInvalidHistoryData(data) {
                 resultsByDate[dateKey] = results;
                 validCancellationDates.push(targetDate);
               } else {
-                console.log("Skipping ".concat(dateKey, ": 0/").concat(results.length, " parkruns ran (global cancellation)"));
+                console.log("Skipping ".concat(dateKey, ": 0/").concat(results.length, " parkruns ran (regional or global closure)"));
               }
             });
 
@@ -1094,7 +1659,7 @@ function isInvalidHistoryData(data) {
               _context6.n = 9;
               break;
             }
-            progressUI.updateStatus('No valid cancellation dates found - all detected dates had global cancellations');
+            progressUI.updateStatus('No valid cancellation dates found - no nearby parkruns held events on any detected date');
             progressUI.stop.textContent = 'Close';
             progressUI.stop.style.backgroundColor = STYLES.alertColor;
             noDataMsg = document.createElement('div');
@@ -1104,7 +1669,7 @@ function isInvalidHistoryData(data) {
             noDataMsg.style.marginTop = '15px';
             noDataMsg.style.color = STYLES.textColor;
             noDataMsg.style.textAlign = 'center';
-            noDataMsg.innerHTML = "\n        <h3 style=\"color: ".concat(STYLES.alertColor, "; margin: 0 0 10px 0;\">\u26A0 No Valid Analysis Dates</h3>\n        <p style=\"margin: 0 0 8px 0;\">All detected cancellation dates appear to be part of global cancellation periods (e.g., COVID-19).</p>\n        <p style=\"margin: 0; color: ").concat(STYLES.subtleTextColor, "; font-size: 13px;\">\n          No nearby parkruns held events on these dates, indicating system-wide cancellations rather than single-event cancellations.\n        </p>\n      ");
+            noDataMsg.innerHTML = "\n        <h3 style=\"color: ".concat(STYLES.alertColor, "; margin: 0 0 10px 0;\">\u26A0 No Valid Analysis Dates</h3>\n        <p style=\"margin: 0 0 8px 0;\">No nearby parkruns held events on any detected cancellation date, so there is nothing to compare.</p>\n        <p style=\"margin: 0; color: ").concat(STYLES.subtleTextColor, "; font-size: 13px;\">\n          This suggests a regional or global closure (e.g. floods or COVID-19) rather than a single-event cancellation.\n        </p>\n      ");
             container.appendChild(noDataMsg);
             progressUI.stop.addEventListener('click', function () {
               progressUI.hide();
@@ -1338,7 +1903,7 @@ function isInvalidHistoryData(data) {
     });
     return sorted;
   }
-  function buildHtmlReport(_x6, _x7) {
+  function buildHtmlReport(_x11, _x12) {
     return _buildHtmlReport.apply(this, arguments);
   }
   function _buildHtmlReport() {
@@ -1392,7 +1957,7 @@ function isInvalidHistoryData(data) {
     }));
     return _buildHtmlReport.apply(this, arguments);
   }
-  function generateReportBlob(_x8, _x9) {
+  function generateReportBlob(_x13, _x14) {
     return _generateReportBlob.apply(this, arguments);
   }
   function _generateReportBlob() {
@@ -1761,7 +2326,7 @@ function isInvalidHistoryData(data) {
       return p.properties.eventname === ((_state$currentEvent = state.currentEvent) === null || _state$currentEvent === void 0 ? void 0 : _state$currentEvent.eventName);
     });
     if (resultsHeld.length > 0 && centreParkrun && typeof L !== 'undefined') {
-      var _ref, _state$currentEvent$t, _state$currentEvent2, _state$currentEvent3;
+      var _ref9, _state$currentEvent$t, _state$currentEvent2, _state$currentEvent3;
       /* eslint-disable no-undef */
       var _centreParkrun$geomet = _slicedToArray(centreParkrun.geometry.coordinates, 2),
         centreLon = _centreParkrun$geomet[0],
@@ -1828,7 +2393,7 @@ function isInvalidHistoryData(data) {
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
-      var centreTitle = (_ref = (_state$currentEvent$t = (_state$currentEvent2 = state.currentEvent) === null || _state$currentEvent2 === void 0 ? void 0 : _state$currentEvent2.title) !== null && _state$currentEvent$t !== void 0 ? _state$currentEvent$t : (_state$currentEvent3 = state.currentEvent) === null || _state$currentEvent3 === void 0 ? void 0 : _state$currentEvent3.eventName) !== null && _ref !== void 0 ? _ref : 'Cancelled event';
+      var centreTitle = (_ref9 = (_state$currentEvent$t = (_state$currentEvent2 = state.currentEvent) === null || _state$currentEvent2 === void 0 ? void 0 : _state$currentEvent2.title) !== null && _state$currentEvent$t !== void 0 ? _state$currentEvent$t : (_state$currentEvent3 = state.currentEvent) === null || _state$currentEvent3 === void 0 ? void 0 : _state$currentEvent3.eventName) !== null && _ref9 !== void 0 ? _ref9 : 'Cancelled event';
       L.marker([centreLat, centreLon], {
         icon: L.divIcon({
           className: 'impact-map-centre-marker',
@@ -1881,12 +2446,12 @@ function isInvalidHistoryData(data) {
       }
       var bounds = [[centreLat, centreLon], [centreLat, centreLon]];
       var mapStatePoints = [];
-      mapPoints.forEach(function (_ref2) {
-        var result = _ref2.result,
-          lat = _ref2.lat,
-          lon = _ref2.lon,
-          pct = _ref2.pct,
-          isStable = _ref2.isStable;
+      mapPoints.forEach(function (_ref0) {
+        var result = _ref0.result,
+          lat = _ref0.lat,
+          lon = _ref0.lon,
+          pct = _ref0.pct,
+          isStable = _ref0.isStable;
         var radius = isStable ? STABLE_RADIUS : MIN_RADIUS + (MAX_RADIUS - MIN_RADIUS) * Math.min(1, Math.abs(pct) / PCT_FOR_MAX);
         var fill = isStable ? STYLES.subtleTextColor : pct > 0 ? STYLES.successColor : STYLES.alertColor;
         bounds[0][0] = Math.min(bounds[0][0], lat);
@@ -2636,6 +3201,31 @@ function isInvalidHistoryData(data) {
     resultsSection.appendChild(downloadContainer);
     resultsContainer.appendChild(resultsSection);
   }
+  function showNeighbourContacts() {
+    var eventInfo = getCurrentEventInfo();
+    return runNeighbourContacts({
+      doc: document,
+      styles: STYLES,
+      neighbours: findNearbyParkruns(eventInfo, state.allParkruns),
+      origin: eventInfo.url,
+      fetchPage: function fetchPage(url) {
+        return fetchContactPage(url, fetch);
+      },
+      storage: localStorage,
+      ttlMs: CACHE_DURATION_MS,
+      copyText: function copyText(text) {
+        return navigator.clipboard.writeText(text);
+      },
+      wait: function wait(ms) {
+        return new Promise(function (resolve) {
+          return setTimeout(resolve, ms);
+        });
+      },
+      insertPanel: function insertPanel(element) {
+        return insertAfterFirst('h1', element);
+      }
+    });
+  }
   function init() {
     return _init.apply(this, arguments);
   }
@@ -2659,8 +3249,15 @@ function isInvalidHistoryData(data) {
             return fetchAllParkruns();
           case 2:
             _t8.allParkruns = _context9.v;
-            renderCancellationAnalysis();
+            if (!isNotifyNeighboursRequested(window.location.hash)) {
+              _context9.n = 3;
+              break;
+            }
+            showNeighbourContacts();
+            return _context9.a(2);
           case 3:
+            renderCancellationAnalysis();
+          case 4:
             return _context9.a(2);
         }
       }, _callee9);
@@ -2671,19 +3268,33 @@ function isInvalidHistoryData(data) {
 })();
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    buildMailtoLink: buildMailtoLink,
     calculateBaseline: calculateBaseline,
     calculateBearing: calculateBearing,
     calculateDistance: calculateDistance,
+    collectNeighbourContacts: collectNeighbourContacts,
+    contactSourceColour: contactSourceColour,
+    createContactCache: createContactCache,
+    fetchContactPage: fetchContactPage,
+    createContactPanel: createContactPanel,
     detectAllEventGaps: detectAllEventGaps,
     detectEventGap: detectEventGap,
     filterEventsByDateRange: filterEventsByDateRange,
+    formatContactEntry: formatContactEntry,
     getBaselineEventsBefore: getBaselineEventsBefore,
     getCancellationSaturdays: getCancellationSaturdays,
     getMostRecentCancellationDate: getMostRecentCancellationDate,
     getNotHeldLabel: getNotHeldLabel,
+    guessContactEmail: guessContactEmail,
     isFinishersMaxUpToEvent: isFinishersMaxUpToEvent,
     isInvalidHistoryData: isInvalidHistoryData,
+    isNotifyNeighboursRequested: isNotifyNeighboursRequested,
+    joinContactAddresses: joinContactAddresses,
+    joinContactEntries: joinContactEntries,
+    parseContactPage: parseContactPage,
     parseDateString: parseDateString,
+    resolveNeighbourContact: resolveNeighbourContact,
+    runNeighbourContacts: runNeighbourContacts,
     toLocalDateString: toLocalDateString
   };
 }
