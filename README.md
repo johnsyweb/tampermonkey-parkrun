@@ -102,3 +102,7 @@ Push to `main` runs GitHub Actions CI/CD: audit, tests and lint, builds userscri
 [tampermonkey]: https://www.tampermonkey.net/
 [userscripts]: https://apps.apple.com/app/userscripts/id1463298887
 [violentmonkey]: https://violentmonkey.github.io/
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
