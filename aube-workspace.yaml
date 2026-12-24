@@ -8,6 +8,8 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 overrides:
+  # babel-jest must share the project Babel 8 core; a nested Babel 7 copy cannot traverse StructDeclaration.
+  "@babel/core": "^8.0.5"
   "parse5@>=7.0.0 <8.1.1": ">=8.1.1"
   minimatch: ">=11.0.8"
   glob: ">=14.0.6"
