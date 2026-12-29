@@ -5,7 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { findStaleScreenshots } = require('../scripts/find-stale-screenshots.js');
+const { findStaleScreenshots, gitEnvironment } = require('../scripts/find-stale-screenshots.js');
 
 function git(root, args) {
   childProcess.execFileSync(
@@ -22,7 +22,7 @@ function git(root, args) {
       'core.hooksPath=/dev/null',
       ...args,
     ],
-    { cwd: root, stdio: 'ignore' }
+    { cwd: root, stdio: 'ignore', env: gitEnvironment() }
   );
 }
 
