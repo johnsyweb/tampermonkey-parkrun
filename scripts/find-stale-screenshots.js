@@ -4,10 +4,24 @@ const childProcess = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
+// Git hooks export GIT_DIR and GIT_INDEX_FILE, which would override cwd.
+function gitEnvironment() {
+  const localVariables = childProcess
+    .execFileSync('git', ['rev-parse', '--local-env-vars'], { encoding: 'utf8' })
+    .split('\n')
+    .filter(Boolean);
+  return Object.fromEntries(
+    Object.entries(process.env).filter(([name]) => !localVariables.includes(name))
+  );
+}
+
+const environment = gitEnvironment();
+
 function runGit(root, args) {
   return childProcess.spawnSync('git', args, {
     cwd: root,
     encoding: 'utf8',
+    env: environment,
   });
 }
 
@@ -93,4 +107,4 @@ if (require.main === module) {
   process.stdout.write(findStaleScreenshots().join('\n'));
 }
 
-module.exports = { findStaleScreenshots };
+module.exports = { findStaleScreenshots, gitEnvironment };
