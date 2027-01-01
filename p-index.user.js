@@ -617,9 +617,15 @@
             if (responsive.isMobile || pIndexElement.hidden) {
               return;
             }
+            pIndexElement.style.width = "max-content";
+            pIndexElement.style.height = "auto";
+            pIndexElement.style.aspectRatio = "auto";
             const rect = pIndexElement.getBoundingClientRect();
             const maxDimension = Math.max(rect.width, rect.height);
+            pIndexElement.style.aspectRatio = responsive.container.aspectRatio;
             if (!maxDimension) {
+              pIndexElement.style.width = responsive.container.width;
+              pIndexElement.style.height = "";
               return;
             }
             pIndexElement.style.width = maxDimension + "px";
