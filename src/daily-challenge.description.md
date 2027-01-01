@@ -7,3 +7,13 @@ A weekday counts when the parkrunner has a recorded finish on that day. Saturday
 Junior parkrun finishes are included when they appear on the all-results table. Junior parkrun is for eligible 4–14 year olds only. Volunteer-only days, Freedom parkruns, and (not)parkruns do not count.
 
 This is a lifetime collection: the seven weekdays can come from different weeks and years. Results are read oldest-first. The **first** finish for each weekday is kept.
+
+## What you see
+
+A Monday–Sunday strip with a progress summary (days completed, finishes so far, and a completion date when finished). Missing days are marked Needed.
+
+A short note explains how the remaining weekdays are usually collected, including junior parkrun eligibility.
+
+Open a completed day for a popup of the first finishes for that weekday. The popup length follows the number of full Daily weeks, and extra finishes are counted as “and N more”.
+
+**Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava.

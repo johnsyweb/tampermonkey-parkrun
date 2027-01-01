@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Daily Challenge
-// @description  Calculates unofficial Daily Challenge progress from all-results finishes: a 5k or junior parkrun on every weekday of the week.
+// @description  Visualises unofficial Daily Challenge progress: a 5k or junior finish on every weekday, with a week strip, popups and image download.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/daily-challenge.user.js
 // @grant        none
@@ -29,6 +29,7 @@
 // @match        *://www.parkrun.sg/parkrunner/*/all*
 // @match        *://www.parkrun.us/parkrunner/*/all*
 // @namespace    http://tampermonkey.net/
+// @require      https://html2canvas.hertzen.com/dist/html2canvas.min.js
 // @run-at       document-end
 // @supportURL   https://github.com/johnsyweb/tampermonkey-parkrun/issues/
 // @tag          parkrun
@@ -53,6 +54,10 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
 
   var WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var JS_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var HINT = 'Monday to Friday usually come from Christmas Day, New Year’s Day, and national special days. Sunday can come from junior parkrun or a Sunday 5k. Junior parkrun finishes are for eligible 4–14 year olds only.';
+  var COMPLETED_COLOUR = '#FFA300';
+  var MISSING_COLOUR = '#008080';
+  var PANEL_COLOUR = '#2b223d';
   function parseDateDdMmYyyy(dateStr) {
     var _dateStr$split$map = dateStr.split('/').map(function (value) {
         return parseInt(value, 10);
@@ -130,10 +135,271 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       totalFinishes: finishes.length
     };
   }
+  function popupFinishesForDay(finishes, fullWeeks) {
+    var limit = Math.max(fullWeeks, 1);
+    return {
+      shown: finishes.slice(0, limit),
+      remaining: Math.max(0, finishes.length - limit)
+    };
+  }
+  function isMobileViewport() {
+    return window.innerWidth < 768;
+  }
+  function createDailyContainer(data) {
+    var mobile = isMobileViewport();
+    var container = document.createElement('div');
+    container.className = 'parkrun-daily-container';
+    container.id = 'daily-challenge-display';
+    container.style.width = '100%';
+    container.style.maxWidth = '800px';
+    container.style.margin = mobile ? '10px auto' : '20px auto';
+    container.style.padding = mobile ? '10px' : '20px';
+    container.style.backgroundColor = PANEL_COLOUR;
+    container.style.borderRadius = '8px';
+    container.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+    container.style.color = '#e0e0e0';
+    container.style.textAlign = 'center';
+    container.appendChild(createHeading(mobile));
+    container.appendChild(createStats(data, mobile));
+    container.appendChild(createHint(mobile));
+    container.appendChild(createWeekStrip(data, mobile));
+    addDownloadButton(container, mobile);
+    return container;
+  }
+  function createHeading(mobile) {
+    var heading = document.createElement('h3');
+    heading.textContent = 'Daily Challenge';
+    heading.style.marginBottom = mobile ? '10px' : '15px';
+    heading.style.color = COMPLETED_COLOUR;
+    heading.style.fontSize = mobile ? '1.1em' : '1.3em';
+    return heading;
+  }
+  function createStats(data, mobile) {
+    var stats = document.createElement('div');
+    var completed = document.createElement('div');
+    completed.style.fontSize = mobile ? '1em' : '1.2em';
+    completed.style.marginBottom = '8px';
+    var completedStrong = document.createElement('strong');
+    completedStrong.textContent = "".concat(data.completedCount, " of 7");
+    completed.appendChild(completedStrong);
+    completed.appendChild(document.createTextNode(' days completed'));
+    stats.appendChild(completed);
+    var finishes = document.createElement('div');
+    finishes.style.fontSize = mobile ? '0.9em' : '1em';
+    finishes.textContent = "After ".concat(data.totalFinishes, " finishes");
+    stats.appendChild(finishes);
+    if (data.dateOfCompletion) {
+      var completedOn = document.createElement('div');
+      completedOn.style.fontSize = mobile ? '0.9em' : '1em';
+      completedOn.style.marginTop = '8px';
+      completedOn.textContent = "Challenge completed on ".concat(data.dateOfCompletion);
+      stats.appendChild(completedOn);
+    }
+    return stats;
+  }
+  function createHint(mobile) {
+    var hint = document.createElement('p');
+    hint.textContent = HINT;
+    hint.style.fontSize = mobile ? '0.85em' : '0.9em';
+    hint.style.color = '#cccccc';
+    hint.style.margin = '12px 0 0';
+    hint.style.lineHeight = '1.4';
+    return hint;
+  }
+  function createWeekStrip(data, mobile) {
+    var strip = document.createElement('div');
+    strip.style.display = 'grid';
+    strip.style.gridTemplateColumns = mobile ? '1fr' : 'repeat(7, 1fr)';
+    strip.style.gap = mobile ? '8px' : '10px';
+    strip.style.marginTop = mobile ? '10px' : '20px';
+    WEEKDAYS.forEach(function (weekday) {
+      strip.appendChild(createDayCell(weekday, data, mobile));
+    });
+    return strip;
+  }
+  function createDayCell(weekday, data, mobile) {
+    var day = data.days[weekday];
+    var completed = Boolean(day.first);
+    var cell = document.createElement(completed ? 'button' : 'div');
+    cell.style.border = '1px solid #666';
+    cell.style.borderRadius = '4px';
+    cell.style.backgroundColor = completed ? COMPLETED_COLOUR : MISSING_COLOUR;
+    cell.style.color = '#fff';
+    cell.style.padding = mobile ? '8px' : '10px';
+    cell.style.textAlign = 'left';
+    cell.style.minHeight = mobile ? 'auto' : '110px';
+    cell.style.font = 'inherit';
+    var name = document.createElement('div');
+    name.textContent = weekday;
+    name.style.fontWeight = 'bold';
+    name.style.marginBottom = '6px';
+    cell.appendChild(name);
+    if (!completed) {
+      var needed = document.createElement('div');
+      needed.textContent = 'Needed';
+      cell.appendChild(needed);
+      return cell;
+    }
+    var eventName = document.createElement('div');
+    eventName.textContent = day.first.eventName;
+    eventName.style.fontSize = mobile ? '0.9em' : '0.8em';
+    cell.appendChild(eventName);
+    var date = document.createElement('div');
+    date.textContent = day.first.date;
+    date.style.fontSize = mobile ? '0.85em' : '0.75em';
+    cell.appendChild(date);
+    cell.type = 'button';
+    cell.style.cursor = 'pointer';
+    cell.setAttribute('aria-label', "".concat(weekday, ", first finish ").concat(day.first.eventName, " on ").concat(day.first.date));
+    cell.addEventListener('click', function () {
+      openDayPopup(weekday, day.finishes, data.fullWeeks, cell);
+    });
+    return cell;
+  }
+  function openDayPopup(weekday, finishes, fullWeeks, trigger) {
+    closeDayPopup();
+    var overlay = document.createElement('div');
+    overlay.id = 'daily-challenge-overlay';
+    overlay.style.position = 'fixed';
+    overlay.style.inset = '0';
+    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+    overlay.style.zIndex = '999';
+    var popup = document.createElement('div');
+    popup.id = 'daily-challenge-popup';
+    popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-modal', 'true');
+    popup.setAttribute('aria-labelledby', 'daily-challenge-popup-title');
+    popup.style.position = 'fixed';
+    popup.style.top = '50%';
+    popup.style.left = '50%';
+    popup.style.transform = 'translate(-50%, -50%)';
+    popup.style.backgroundColor = PANEL_COLOUR;
+    popup.style.color = '#fff';
+    popup.style.padding = '20px';
+    popup.style.borderRadius = '8px';
+    popup.style.zIndex = '1000';
+    popup.style.maxWidth = '90%';
+    popup.style.maxHeight = '80%';
+    popup.style.overflowY = 'auto';
+    popup.style.minWidth = '240px';
+    var title = document.createElement('h4');
+    title.id = 'daily-challenge-popup-title';
+    title.textContent = weekday;
+    title.style.margin = '0 0 10px';
+    title.style.color = COMPLETED_COLOUR;
+    popup.appendChild(title);
+    var popupFinishes = popupFinishesForDay(finishes, fullWeeks);
+    popupFinishes.shown.forEach(function (finish) {
+      popup.appendChild(createPopupFinish(finish));
+    });
+    if (popupFinishes.remaining > 0) {
+      var more = document.createElement('p');
+      more.textContent = "and ".concat(popupFinishes.remaining, " more");
+      more.style.margin = '10px 0 0';
+      popup.appendChild(more);
+    }
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = 'Close';
+    closeBtn.style.marginTop = '15px';
+    closeBtn.style.padding = '6px 12px';
+    closeBtn.style.backgroundColor = COMPLETED_COLOUR;
+    closeBtn.style.color = PANEL_COLOUR;
+    closeBtn.style.border = 'none';
+    closeBtn.style.borderRadius = '4px';
+    closeBtn.style.cursor = 'pointer';
+    closeBtn.style.fontWeight = 'bold';
+    popup.appendChild(closeBtn);
+    function close() {
+      closeDayPopup();
+      trigger.focus();
+    }
+    overlay.addEventListener('click', close);
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+      }
+    });
+    popup.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+      }
+    });
+    document.body.appendChild(overlay);
+    document.body.appendChild(popup);
+    closeBtn.focus();
+  }
+  function createPopupFinish(finish) {
+    var entry = document.createElement('div');
+    entry.style.marginBottom = '10px';
+    var eventName = document.createElement('strong');
+    eventName.textContent = finish.eventName;
+    var date = document.createElement('div');
+    date.textContent = finish.date;
+    date.style.fontSize = '0.9em';
+    entry.appendChild(eventName);
+    entry.appendChild(date);
+    return entry;
+  }
+  function closeDayPopup() {
+    var _document$getElementB, _document$getElementB2;
+    (_document$getElementB = document.getElementById('daily-challenge-overlay')) === null || _document$getElementB === void 0 || _document$getElementB.remove();
+    (_document$getElementB2 = document.getElementById('daily-challenge-popup')) === null || _document$getElementB2 === void 0 || _document$getElementB2.remove();
+  }
+  function addDownloadButton(container, mobile) {
+    var btnContainer = document.createElement('div');
+    btnContainer.style.marginTop = mobile ? '10px' : '15px';
+    btnContainer.id = 'daily-download-btn-container';
+    var downloadBtn = document.createElement('button');
+    downloadBtn.type = 'button';
+    downloadBtn.textContent = 'Save as Image';
+    downloadBtn.style.padding = mobile ? '6px 12px' : '8px 15px';
+    downloadBtn.style.backgroundColor = COMPLETED_COLOUR;
+    downloadBtn.style.color = PANEL_COLOUR;
+    downloadBtn.style.border = 'none';
+    downloadBtn.style.borderRadius = '4px';
+    downloadBtn.style.cursor = 'pointer';
+    downloadBtn.style.fontWeight = 'bold';
+    downloadBtn.style.fontSize = mobile ? '0.9em' : '1em';
+    downloadBtn.addEventListener('click', function () {
+      downloadBtn.style.display = 'none';
+      html2canvas(container, {
+        backgroundColor: PANEL_COLOUR,
+        scale: 2,
+        logging: false,
+        allowTaint: true,
+        useCORS: true
+      }).then(function (canvas) {
+        downloadBtn.style.display = 'block';
+        var link = document.createElement('a');
+        var timestamp = new Date().toISOString().split('T')[0];
+        var parkrunnerId = window.location.pathname.split('/')[2] || 'parkrunner';
+        link.download = "daily-challenge-".concat(parkrunnerId, "-").concat(timestamp, ".png");
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    });
+    btnContainer.appendChild(downloadBtn);
+    container.appendChild(btnContainer);
+  }
+  function insertAfterTitle(element) {
+    var pageTitle = document.querySelector('h2');
+    if (pageTitle && pageTitle.parentNode) {
+      if (pageTitle.nextSibling) {
+        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
+      } else {
+        pageTitle.parentNode.appendChild(element);
+      }
+    }
+  }
   function initDailyChallenge() {
     var resultsTable = findResultsTable();
     if (!resultsTable) return;
-    calculateDailyChallenge(extractFinishes(resultsTable));
+    var data = calculateDailyChallenge(extractFinishes(resultsTable));
+    insertAfterTitle(createDailyContainer(data));
   }
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
@@ -142,6 +408,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       findResultsTable: findResultsTable,
       initDailyChallenge: initDailyChallenge,
       parseDateDdMmYyyy: parseDateDdMmYyyy,
+      popupFinishesForDay: popupFinishesForDay,
       weekdayNameFromDate: weekdayNameFromDate
     };
   } else {

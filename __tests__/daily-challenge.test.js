@@ -2,7 +2,9 @@ const {
   calculateDailyChallenge,
   extractFinishes,
   findResultsTable,
+  initDailyChallenge,
   parseDateDdMmYyyy,
+  popupFinishesForDay,
   weekdayNameFromDate,
 } = require('../src/daily-challenge.user');
 
@@ -128,5 +130,88 @@ describe('daily challenge', () => {
     expect(data.completedCount).toBe(7);
     expect(data.dateOfCompletion).toBe('25/12/2026');
     expect(data.totalFinishes).toBe(7);
+  });
+
+  test('popupFinishesForDay shows the first finish while Daily is incomplete', () => {
+    const finishes = [
+      { eventName: 'Sandon Point', date: '13/07/2013' },
+      { eventName: 'Sandon Point', date: '20/07/2013' },
+    ];
+
+    expect(popupFinishesForDay(finishes, 0)).toEqual({
+      shown: [{ eventName: 'Sandon Point', date: '13/07/2013' }],
+      remaining: 1,
+    });
+  });
+
+  test('popupFinishesForDay shows the first full-week finishes and the remainder', () => {
+    const finishes = [
+      { eventName: 'Westerfolds juniors', date: '02/09/2018' },
+      { eventName: 'Westerfolds juniors', date: '09/09/2018' },
+      { eventName: 'Westerfolds juniors', date: '23/09/2018' },
+    ];
+
+    expect(popupFinishesForDay(finishes, 1)).toEqual({
+      shown: [{ eventName: 'Westerfolds juniors', date: '02/09/2018' }],
+      remaining: 2,
+    });
+  });
+
+  test('initDailyChallenge renders progress, missing days, and a keyboard popup', () => {
+    document.body.innerHTML = `
+      <h2>Nikki MCCARTHY HICKS (A469249)</h2>
+      <table id="results"><tbody><tr><td>summary</td></tr></tbody></table>
+      <table id="results">
+        <tbody>
+          <tr><td>North Wollongong</td><td>01/01/2027</td></tr>
+          <tr><td>Sandon Point</td><td>25/12/2022</td></tr>
+          <tr><td>North Wollongong</td><td>25/12/2025</td></tr>
+          <tr><td>Sandon Point</td><td>25/12/2019</td></tr>
+          <tr><td>North Wollongong</td><td>25/12/2018</td></tr>
+          <tr><td>North Wollongong</td><td>25/12/2017</td></tr>
+          <tr><td>Sandon Point</td><td>13/07/2013</td></tr>
+          <tr><td>Sandon Point</td><td>01/01/2024</td></tr>
+        </tbody>
+      </table>
+    `;
+
+    initDailyChallenge();
+
+    const panel = document.querySelector('.parkrun-daily-container');
+    expect(panel).not.toBeNull();
+    expect(panel.textContent).toContain('7 of 7');
+    expect(panel.textContent).toContain('After 8 finishes');
+    expect(panel.textContent).toContain('Challenge completed on 01/01/2027');
+    expect(panel.textContent).toContain('eligible 4–14 year olds only');
+
+    const monday = panel.querySelector('button[aria-label^="Monday"]');
+    monday.click();
+
+    const popup = document.getElementById('daily-challenge-popup');
+    expect(popup.getAttribute('role')).toBe('dialog');
+    expect(popup.textContent).toContain('North Wollongong');
+    expect(popup.textContent).toContain('25/12/2017');
+    expect(popup.textContent).toContain('and 1 more');
+
+    popup.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(document.getElementById('daily-challenge-popup')).toBeNull();
+  });
+
+  test('initDailyChallenge marks missing weekdays as Needed', () => {
+    document.body.innerHTML = `
+      <h2>Anne JOHNS (A4100252)</h2>
+      <table id="results">
+        <tbody>
+          <tr><td>Bedworth</td><td>23/12/2017</td></tr>
+        </tbody>
+      </table>
+    `;
+
+    initDailyChallenge();
+
+    const panel = document.querySelector('.parkrun-daily-container');
+    expect(panel.textContent).toContain('1 of 7');
+    expect(panel.textContent).toContain('Needed');
+    expect(panel.querySelectorAll('button[aria-label]')).toHaveLength(1);
   });
 });
