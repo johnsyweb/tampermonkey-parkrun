@@ -9,3 +9,5 @@ The p-index is the largest whole number _n_ such that you have completed at leas
 The p-index value plus the contributing events (finish counts and the date/event-number window that established each contribution).
 
 **Save as Image** downloads the display.
+
+When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.

@@ -9,3 +9,5 @@ A short plan summarises finishes since the last increase, the longest gap, and a
 When the current p-index is below 3, a note explains that early values can shift quickly.
 
 **Save chart image** downloads the chart.
+
+When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.

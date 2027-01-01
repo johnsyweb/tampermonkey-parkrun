@@ -38,519 +38,681 @@
 // ==/UserScript==
 // DO NOT EDIT - generated from src/ by scripts/build-scripts.js
 
-(function () {
-  'use strict';
-
-  var STYLES = {
-    backgroundColor: '#2b223d',
-    clockBorderColor: '#FFA300',
-    clockFaceColor: '#333',
-    completedColor: '#FFA300',
-    textColor: '#e0e0e0',
-    subtleTextColor: '#cccccc'
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = (cb, mod) => function __require() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
   };
-  function findResultsTable() {
-    var tables = document.querySelectorAll('#results');
-    return tables[tables.length - 1];
-  }
-  function extractFinishTimes(table) {
-    var seconds = {};
-    var timeData = {};
-    var collectedCount = 0;
-    var totalParkruns = 0;
-    var firstCompleteEvent = null;
-    var dateOfCompletion = null;
-    var rows = table.querySelectorAll('tr');
-    // First collect all results since they're in reverse order
-    var allResults = [];
-    rows.forEach(function (row) {
-      var cells = row.querySelectorAll('td');
-      if (cells.length < 5) return;
-      var eventName = cells[0].textContent.trim();
-      var date = cells[1].textContent.trim();
-      var eventNumber = cells[2].textContent.trim();
-      var time = cells[4].textContent.trim();
-      if (!time || !eventNumber || !date || !eventName) return;
-      var event = "".concat(eventName, " # ").concat(eventNumber);
 
-      // Parse seconds from time (either MM:SS or HH:MM:SS format)
-      var secondValue;
-      var hourMatch = time.match(/(\d+):(\d+):(\d+)/);
-      if (hourMatch) {
-        secondValue = parseInt(hourMatch[3], 10);
-      } else {
-        var minuteMatch = time.match(/(\d+):(\d+)/);
-        if (!minuteMatch) return;
-        secondValue = parseInt(minuteMatch[2], 10);
+  // lib/panel-host.js
+  var require_panel_host = __commonJS({
+    "lib/panel-host.js"(exports, module) {
+      var HOST_ID = "parkrun-panel-host";
+      var HOUSE_BACKGROUND = "#2b223d";
+      var HOUSE_ACCENT = "#FFA300";
+      var HOUSE_TEXT = "#e0e0e0";
+      function findInsertionPoint() {
+        const heading = document.querySelector("h2");
+        if (!heading) {
+          return null;
+        }
+        let sibling = heading.nextElementSibling;
+        while (sibling) {
+          if (sibling.tagName === "H3") {
+            return sibling;
+          }
+          sibling = sibling.nextElementSibling;
+        }
+        return heading;
       }
-      allResults.push({
-        secondValue: secondValue,
-        date: date,
-        event: event,
-        time: time
-      });
-    });
-
-    // Process in chronological order (reverse the array)
-    var reversedResults = allResults.reverse();
-    for (var i = 0; i < reversedResults.length; i++) {
-      var result = reversedResults[i];
-      var secondValue = result.secondValue,
-        date = result.date,
-        event = result.event,
-        time = result.time;
-      totalParkruns++;
-
-      // Only store if we haven't seen this second yet
-      if (!(secondValue in seconds)) {
-        seconds[secondValue] = {
-          date: date,
-          event: event,
-          time: time
-        };
-        collectedCount++;
-
-        // Check if we've completed the bingo
-        if (collectedCount === 60 && !dateOfCompletion) {
-          dateOfCompletion = date;
-          firstCompleteEvent = event;
-          timeData[secondValue] = [{
-            date: date,
-            event: event,
-            time: time
-          }];
-          break;
+      function findResultsInsertionPoint() {
+        return document.querySelector(".Results-header .statistics-card-grid") || document.querySelector(".Results-header h3") || document.querySelector("h1");
+      }
+      function findEventHistoryInsertionPoint() {
+        return document.querySelector(".Results-header h1") || document.querySelector("h1") || document.querySelector("h1, h2, h3");
+      }
+      function isSingleEventResultsPath(pathname) {
+        return /\/results\/(?:\d{4}-\d{2}-\d{2}|\d+)\/?$/.test(pathname);
+      }
+      function isEventHistoryPath(pathname) {
+        return /\/results\/eventhistory\/?$/.test(pathname);
+      }
+      function attachPanel(element, { id, label, insertionPoint, storageKey }) {
+        if (!element || !insertionPoint || !insertionPoint.parentNode) {
+          return;
+        }
+        element.id = id;
+        element.dataset.parkrunPanel = id;
+        element.dataset.parkrunPanelLabel = label;
+        element.dataset.parkrunPanelStorage = storageKey;
+        if (!element.parentNode) {
+          insertionPoint.parentNode.insertBefore(element, insertionPoint.nextSibling);
+        }
+        refreshPanelHost(insertionPoint, storageKey);
+      }
+      function refreshPanelHost(insertionPoint, storageKey) {
+        const panels = markedPanels(storageKey);
+        if (!panels.length) {
+          return;
+        }
+        const host = ensureHost(insertionPoint, storageKey);
+        panels.forEach((panel) => host.appendChild(panel));
+        host.style.maxWidth = widestMaxWidth(panels);
+        renderHost(host, panels, storageKey);
+      }
+      function markedPanels(storageKey) {
+        return [...document.querySelectorAll("[data-parkrun-panel]")].filter((panel) => panel.dataset.parkrunPanelStorage === storageKey).sort(
+          (left, right) => left.dataset.parkrunPanelLabel.localeCompare(right.dataset.parkrunPanelLabel, void 0, {
+            sensitivity: "base"
+          })
+        );
+      }
+      function ensureHost(insertionPoint, storageKey) {
+        const existing = document.getElementById(HOST_ID);
+        if (existing) {
+          return existing;
+        }
+        const host = document.createElement("div");
+        host.id = HOST_ID;
+        host.dataset.parkrunPanelStorage = storageKey;
+        host.style.width = "100%";
+        host.style.marginLeft = "auto";
+        host.style.marginRight = "auto";
+        insertionPoint.parentNode.insertBefore(host, insertionPoint.nextSibling);
+        return host;
+      }
+      function widestMaxWidth(panels) {
+        const widths = panels.map((panel) => panel.style.maxWidth).filter((value) => value.endsWith("px")).map((value) => Number.parseInt(value, 10));
+        return widths.length ? `${Math.max(...widths)}px` : "none";
+      }
+      function renderHost(host, panels, storageKey) {
+        const selectedId = selectedPanelId(panels, storageKey);
+        syncTabList(host, panels, selectedId, storageKey);
+        panels.forEach((panel) => {
+          const selected = panel.id === selectedId;
+          setPanelVisible(panel, selected);
+          if (panels.length > 1) {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `${panel.id}-tab`);
+          } else {
+            panel.removeAttribute("role");
+            panel.removeAttribute("aria-labelledby");
+          }
+          if (selected) {
+            showPanel(panel);
+          }
+        });
+      }
+      function syncTabList(host, panels, selectedId, storageKey) {
+        const existing = host.querySelector('[role="tablist"]');
+        const currentIds = existing ? [...existing.querySelectorAll('[role="tab"]')].map((tab) => tab.getAttribute("aria-controls")) : [];
+        const nextIds = panels.map((panel) => panel.id);
+        const sameTabs = panels.length > 1 && currentIds.length === nextIds.length && currentIds.every((id, index) => id === nextIds[index]);
+        if (panels.length < 2) {
+          existing == null ? void 0 : existing.remove();
+          return;
+        }
+        if (!sameTabs) {
+          existing == null ? void 0 : existing.remove();
+          host.insertBefore(createTabList(panels, selectedId, storageKey), host.firstChild);
+          return;
+        }
+        [...existing.querySelectorAll('[role="tab"]')].forEach((tab) => {
+          const selected = tab.getAttribute("aria-controls") === selectedId;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          styleTab(tab, selected);
+        });
+      }
+      function selectedPanelId(panels, storageKey) {
+        const storedId = localStorage.getItem(storageKey);
+        return panels.some((panel) => panel.id === storedId) ? storedId : panels[0].id;
+      }
+      function createTabList(panels, selectedId, storageKey) {
+        const tabList = document.createElement("div");
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute("aria-label", "Installed parkrun panels");
+        tabList.style.display = "flex";
+        tabList.style.flexWrap = "wrap";
+        tabList.style.gap = "8px";
+        tabList.style.justifyContent = "center";
+        tabList.style.margin = "12px auto";
+        panels.forEach((panel) => {
+          tabList.appendChild(createTab(panel, panel.id === selectedId, panels, storageKey));
+        });
+        tabList.addEventListener("keydown", (event) => {
+          onTabKey(event, tabList, panels, storageKey);
+        });
+        return tabList;
+      }
+      function createTab(panel, selected, panels, storageKey) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.id = `${panel.id}-tab`;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+        tab.textContent = panel.dataset.parkrunPanelLabel;
+        styleTab(tab, selected);
+        tab.addEventListener("click", () => {
+          var _a;
+          selectPanel(panels, panel.id, storageKey);
+          (_a = document.getElementById(tab.id)) == null ? void 0 : _a.focus();
+        });
+        tab.addEventListener("focus", () => {
+          tab.style.outline = `2px solid ${HOUSE_ACCENT}`;
+          tab.style.outlineOffset = "2px";
+        });
+        tab.addEventListener("blur", () => {
+          tab.style.outline = "none";
+        });
+        return tab;
+      }
+      function styleTab(tab, selected) {
+        tab.style.backgroundColor = selected ? HOUSE_ACCENT : HOUSE_BACKGROUND;
+        tab.style.color = selected ? HOUSE_BACKGROUND : HOUSE_TEXT;
+        tab.style.border = `1px solid ${HOUSE_ACCENT}`;
+        tab.style.borderRadius = "4px";
+        tab.style.padding = "6px 12px";
+        tab.style.cursor = "pointer";
+        tab.style.fontWeight = "bold";
+      }
+      function onTabKey(event, tabList, panels, storageKey) {
+        var _a;
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+        const currentIndex = tabs.indexOf(event.target);
+        if (currentIndex < 0) {
+          return;
+        }
+        const nextIndex = nextTabIndex(event.key, currentIndex, tabs.length);
+        if (nextIndex === null) {
+          return;
+        }
+        event.preventDefault();
+        selectPanel(panels, panels[nextIndex].id, storageKey);
+        (_a = document.getElementById(`${panels[nextIndex].id}-tab`)) == null ? void 0 : _a.focus();
+      }
+      function nextTabIndex(key, currentIndex, count) {
+        if (key === "ArrowRight") {
+          return (currentIndex + 1) % count;
+        }
+        if (key === "ArrowLeft") {
+          return (currentIndex - 1 + count) % count;
+        }
+        if (key === "Home") {
+          return 0;
+        }
+        if (key === "End") {
+          return count - 1;
+        }
+        return null;
+      }
+      function selectPanel(panels, panelId, storageKey) {
+        localStorage.setItem(storageKey, panelId);
+        const host = document.getElementById(HOST_ID);
+        if (host) {
+          renderHost(host, panels, storageKey);
         }
       }
-
-      // Store all occurrences for tooltip data
-      if (!timeData[secondValue]) {
-        timeData[secondValue] = [];
+      function setPanelVisible(panel, visible) {
+        if (visible) {
+          panel.hidden = false;
+          panel.removeAttribute("aria-hidden");
+          panel.style.display = panel.dataset.parkrunPanelDisplay || "";
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(panel.dataset, "parkrunPanelDisplay")) {
+          panel.dataset.parkrunPanelDisplay = panel.style.display;
+        }
+        panel.hidden = true;
+        panel.setAttribute("aria-hidden", "true");
+        panel.style.display = "none";
       }
-      timeData[secondValue].push({
-        date: date,
-        event: event,
-        time: time
-      });
-    }
-    return {
-      seconds: seconds,
-      timeData: timeData,
-      collectedCount: collectedCount,
-      totalParkruns: totalParkruns,
-      dateOfCompletion: dateOfCompletion,
-      firstCompleteEvent: firstCompleteEvent
-    };
-  }
-  function createClockContainer(title) {
-    var container = document.createElement('div');
-    if (!container.id) container.id = 'stopwatchBingoContainer';
-    container.className = 'parkrun-bingo-container';
-    container.style.width = '100%';
-    container.style.maxWidth = '800px';
-    container.style.margin = '20px auto';
-    container.style.padding = window.innerWidth < 768 ? '10px' : '20px';
-    container.style.backgroundColor = STYLES.backgroundColor;
-    container.style.borderRadius = '8px';
-    container.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-    container.style.textAlign = 'center';
-    var heading = document.createElement('h3');
-    heading.textContent = title;
-    heading.style.marginBottom = '15px';
-    heading.style.color = STYLES.clockBorderColor;
-    heading.style.fontSize = window.innerWidth < 768 ? '1.1em' : '1.3em';
-    container.appendChild(heading);
-    return container;
-  }
-  function createBingoClock(data) {
-    var container = createClockContainer('Stopwatch Bingo Challenge');
-
-    // Calculate responsive clock size (smaller on mobile)
-    var isMobile = window.innerWidth < 768;
-
-    // Add stats
-    var statsContainer = document.createElement('div');
-    statsContainer.style.marginBottom = isMobile ? '10px' : '20px';
-    statsContainer.style.color = STYLES.textColor;
-    var statsFontSize = isMobile ? '1em' : '1.2em';
-    var completionFontSize = isMobile ? '0.95em' : '1.1em';
-    var statsText = "<div style=\"font-size: ".concat(statsFontSize, "; margin-bottom: 10px;\"><strong>").concat(data.collectedCount, " of 60</strong> seconds collected</div>");
-    statsText += "<div style=\"font-size: ".concat(isMobile ? '0.9em' : '1em', ";\">After ").concat(data.totalParkruns, " parkruns</div>");
-    if (data.dateOfCompletion) {
-      statsText += "<div style=\"margin-top: 10px; font-size: ".concat(completionFontSize, ";\">\uD83C\uDFC6 Bingo completed on ").concat(data.dateOfCompletion, " (").concat(data.firstCompleteEvent, ")</div>");
-    }
-    statsContainer.innerHTML = statsText;
-    container.appendChild(statsContainer);
-
-    // Calculate responsive clock size (smaller on mobile)
-    var baseSize = isMobile ? Math.min(320, window.innerWidth - 40) : 500;
-    var scale = baseSize / 500; // Scale factor for all dimensions
-
-    // Create clock face
-    var clockContainer = document.createElement('div');
-    clockContainer.style.position = 'relative';
-    clockContainer.style.width = "".concat(baseSize, "px");
-    clockContainer.style.height = "".concat(baseSize, "px");
-    clockContainer.style.margin = '0 auto';
-    clockContainer.style.borderRadius = '50%';
-    clockContainer.style.border = "".concat(Math.round(10 * scale), "px solid ").concat(STYLES.clockBorderColor);
-    clockContainer.style.backgroundColor = STYLES.clockFaceColor;
-    clockContainer.style.boxSizing = 'content-box';
-
-    // Determine maximum frequency to scale segment lengths
-    var maxOccurrences = 1;
-    for (var i = 0; i < 60; i++) {
-      var occ = data.timeData[i] ? data.timeData[i].length : 0;
-      if (occ > maxOccurrences) maxOccurrences = occ;
-    }
-
-    // Add the second segments first (so they're at the bottom layer)
-    var _loop = function _loop(_i) {
-      var hasSecond = _i in data.seconds;
-      if (!hasSecond) return 1; // continue
-      // Only render segments for collected seconds
-
-      var occurrences = data.timeData[_i] ? data.timeData[_i].length : 0;
-
-      // Calculate angles for this segment (0 seconds at top, moving clockwise)
-      var startAngle = ((_i - 0.4) / 60 * 360 - 90) * (Math.PI / 180);
-      var endAngle = ((_i + 0.4) / 60 * 360 - 90) * (Math.PI / 180);
-
-      // Create a segment using SVG path
-      var segment = document.createElement('div');
-      segment.style.position = 'absolute';
-      segment.style.top = '0';
-      segment.style.left = '0';
-      segment.style.width = '100%';
-      segment.style.height = '100%';
-      segment.style.pointerEvents = 'none'; // Make it non-blocking for clicks
-
-      // Base radii (scaled for responsive sizing)
-      var maxRadius = 220 * scale; // Leave space for indices
-      var innerHoleRadius = 50 * scale; // Matches the visual centre (100px diameter)
-      var centerX = baseSize / 2;
-      var centerY = baseSize / 2;
-
-      // Create SVG element for the segment
-      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('width', '100%');
-      svg.setAttribute('height', '100%');
-      svg.style.position = 'absolute';
-      svg.style.top = '0';
-      svg.style.left = '0';
-      svg.style.zIndex = '1'; // Lower z-index to keep below indices
-
-      // Create the path for the pie slice
-      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-
-      // Calculate the points for the path as a ring sector clearing the centre
-      // Vary the outer radius proportional to the number of occurrences
-      var ringSpan = maxRadius - innerHoleRadius;
-      var outerRadius = innerHoleRadius + Math.max(0, Math.round(occurrences / maxOccurrences * ringSpan));
-      var innerStartX = centerX + innerHoleRadius * Math.cos(startAngle);
-      var innerStartY = centerY + innerHoleRadius * Math.sin(startAngle);
-      var outerStartX = centerX + outerRadius * Math.cos(startAngle);
-      var outerStartY = centerY + outerRadius * Math.sin(startAngle);
-      var outerEndX = centerX + outerRadius * Math.cos(endAngle);
-      var outerEndY = centerY + outerRadius * Math.sin(endAngle);
-      var innerEndX = centerX + innerHoleRadius * Math.cos(endAngle);
-      var innerEndY = centerY + innerHoleRadius * Math.sin(endAngle);
-
-      // Path goes from inner arc start to outer arc, around, then back along inner arc to close
-      var pathData = ["M ".concat(innerStartX, ",").concat(innerStartY), "L ".concat(outerStartX, ",").concat(outerStartY), "A ".concat(outerRadius, ",").concat(outerRadius, " 0 0,1 ").concat(outerEndX, ",").concat(outerEndY), "L ".concat(innerEndX, ",").concat(innerEndY), "A ".concat(innerHoleRadius, ",").concat(innerHoleRadius, " 0 0,0 ").concat(innerStartX, ",").concat(innerStartY), 'Z'].join(' ');
-      path.setAttribute('d', pathData);
-      path.setAttribute('fill', STYLES.completedColor);
-      path.setAttribute('opacity', '1');
-
-      // Update title to show tooltip on hover
-      path.setAttribute('title', "".concat(_i.toString().padStart(2, '0'), " Seconds - ").concat(occurrences, " ").concat(occurrences === 1 ? 'Time' : 'Times'));
-
-      // Add click handler directly to the path for interaction
-      path.style.cursor = 'pointer';
-      path.style.pointerEvents = 'auto'; // Make path clickable
-
-      path.addEventListener('click', function () {
-        showSecondDetails(_i, data.timeData[_i]);
-      });
-      svg.appendChild(path);
-      segment.appendChild(svg);
-      clockContainer.appendChild(segment);
-    };
-    for (var _i = 0; _i < 60; _i++) {
-      if (_loop(_i)) continue;
-    }
-
-    // Add stopwatch indices (markers at 5-second intervals) OVER the segments
-    var indexSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    indexSvg.setAttribute('width', '100%');
-    indexSvg.setAttribute('height', '100%');
-    indexSvg.style.position = 'absolute';
-    indexSvg.style.top = '0';
-    indexSvg.style.left = '0';
-    indexSvg.style.pointerEvents = 'none';
-    indexSvg.style.zIndex = '2'; // Higher z-index to keep above segments
-
-    // Create indices at 5-second intervals (0, 5, 10, etc.)
-    for (var _i2 = 0; _i2 < 60; _i2 += 5) {
-      // Calculate angle for this index
-      var angle = _i2 / 60 * 360 - 90; // -90 to start at top
-      var radians = angle * (Math.PI / 180);
-
-      // Calculate position (outer edge of the clock)
-      var indexOuterRadius = 245 * scale; // Just inside the border
-      var indexInnerRadius = (_i2 % 15 === 0 ? 210 : 225) * scale; // Longer marks for 0, 15, 30, 45
-
-      var centerX = baseSize / 2;
-      var centerY = baseSize / 2;
-
-      // Create line for index mark
-      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', centerX + indexInnerRadius * Math.cos(radians));
-      line.setAttribute('y1', centerY + indexInnerRadius * Math.sin(radians));
-      line.setAttribute('x2', centerX + indexOuterRadius * Math.cos(radians));
-      line.setAttribute('y2', centerY + indexOuterRadius * Math.sin(radians));
-      line.setAttribute('stroke', STYLES.textColor);
-      line.setAttribute('stroke-width', (_i2 % 15 === 0 ? 3 : 2) * scale);
-      indexSvg.appendChild(line);
-
-      // Add numerical label for all 5-second intervals
-      var textRadius = indexInnerRadius - (_i2 % 15 === 0 ? 25 : 20) * scale;
-      var textX = centerX + textRadius * Math.cos(radians);
-      var textY = centerY + textRadius * Math.sin(radians);
-      var text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      text.setAttribute('x', textX);
-      text.setAttribute('y', textY);
-      text.setAttribute('fill', STYLES.textColor);
-      text.setAttribute('font-size', "".concat((_i2 % 15 === 0 ? 16 : 14) * scale, "px"));
-      text.setAttribute('font-weight', 'bold');
-      text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('dominant-baseline', 'middle');
-      text.textContent = _i2.toString();
-      indexSvg.appendChild(text);
-    }
-    clockContainer.appendChild(indexSvg);
-    var clockCenter = document.createElement('div');
-    clockCenter.style.position = 'absolute';
-    clockCenter.style.top = '50%';
-    clockCenter.style.left = '50%';
-    clockCenter.style.transform = 'translate(-50%, -50%)';
-    clockCenter.style.width = "".concat(100 * scale, "px");
-    clockCenter.style.height = "".concat(100 * scale, "px");
-    clockCenter.style.borderRadius = '50%';
-    clockCenter.style.backgroundColor = STYLES.clockBorderColor;
-    clockCenter.style.display = 'flex';
-    clockCenter.style.justifyContent = 'center';
-    clockCenter.style.alignItems = 'center';
-    clockCenter.style.color = STYLES.backgroundColor;
-    clockCenter.style.fontWeight = 'bold';
-    clockCenter.style.fontSize = "".concat(20 * scale, "px"); // Larger font for better readability
-    clockCenter.style.zIndex = '3'; // Ensure it's on top
-    clockCenter.textContent = "".concat(Math.round(data.collectedCount / 60 * 100), "%");
-    clockContainer.appendChild(clockCenter);
-    container.appendChild(clockContainer);
-    addDownloadButton(container);
-
-    // Add explanation
-    var explanation = document.createElement('div');
-    explanation.style.marginTop = isMobile ? '10px' : '20px';
-    explanation.style.color = STYLES.subtleTextColor;
-    explanation.style.fontSize = isMobile ? '0.8em' : '0.9em';
-    explanation.style.padding = isMobile ? '0 5px' : '0';
-    explanation.innerHTML = "Stopwatch Bingo: collect finish times with every second from 00-59.<br>Orange segments show seconds you've collected. Segment length indicates frequency.<br>Click on any segment to see details.";
-    container.appendChild(explanation);
-    return container;
-  }
-  function addDownloadButton(container) {
-    var isMobile = window.innerWidth < 768;
-    var btnContainer = document.createElement('div');
-    btnContainer.style.marginTop = isMobile ? '10px' : '15px';
-    btnContainer.id = 'bingo-download-btn-container';
-    var downloadBtn = document.createElement('button');
-    downloadBtn.textContent = '💾 Save as Image';
-    downloadBtn.style.padding = isMobile ? '6px 12px' : '8px 15px';
-    downloadBtn.style.backgroundColor = STYLES.clockBorderColor;
-    downloadBtn.style.color = STYLES.backgroundColor;
-    downloadBtn.style.border = 'none';
-    downloadBtn.style.borderRadius = '4px';
-    downloadBtn.style.cursor = 'pointer';
-    downloadBtn.style.fontWeight = 'bold';
-    downloadBtn.style.fontSize = isMobile ? '0.9em' : '1em';
-
-    // Add hover effect
-    downloadBtn.addEventListener('mouseover', function () {
-      this.style.backgroundColor = '#e59200';
-    });
-    downloadBtn.addEventListener('mouseout', function () {
-      this.style.backgroundColor = STYLES.clockBorderColor;
-    });
-
-    // Download handler
-    downloadBtn.addEventListener('click', function () {
-      // Hide the download button temporarily for the screenshot
-      downloadBtn.style.display = 'none';
-      html2canvas(container, {
-        backgroundColor: STYLES.backgroundColor,
-        scale: 2,
-        // Higher resolution
-        logging: false,
-        allowTaint: true,
-        useCORS: true
-      }).then(function (canvas) {
-        // Show the button again
-        downloadBtn.style.display = 'block';
-        var link = document.createElement('a');
-        var timestamp = new Date().toISOString().split('T')[0];
-        var pageUrl = window.location.pathname.split('/');
-        var parkrunnerId = pageUrl[2] || 'parkrunner';
-        link.download = "stopwatch-bingo-".concat(parkrunnerId, "-").concat(timestamp, ".png");
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      });
-    });
-    btnContainer.appendChild(downloadBtn);
-    container.appendChild(btnContainer);
-  }
-  function showSecondDetails(second, times) {
-    // Remove any existing details pop-up
-    var existingPopup = document.getElementById('second-details-popup');
-    if (existingPopup) {
-      existingPopup.remove();
-    }
-
-    // Create popup
-    var popup = document.createElement('div');
-    popup.id = 'second-details-popup';
-    popup.style.position = 'fixed';
-    popup.style.top = '50%';
-    popup.style.left = '50%';
-    popup.style.transform = 'translate(-50%, -50%)';
-    popup.style.width = '400px';
-    popup.style.maxHeight = '500px';
-    popup.style.overflowY = 'auto';
-    popup.style.backgroundColor = STYLES.backgroundColor;
-    popup.style.borderRadius = '8px';
-    popup.style.padding = '20px';
-    popup.style.boxShadow = '0 0 20px rgba(0, 0, 0, 0.5)';
-    popup.style.zIndex = '1000';
-    popup.style.color = STYLES.textColor;
-
-    // Add close button
-    var closeBtn = document.createElement('div');
-    closeBtn.textContent = '✕';
-    closeBtn.style.position = 'absolute';
-    closeBtn.style.top = '10px';
-    closeBtn.style.right = '15px';
-    closeBtn.style.fontSize = '20px';
-    closeBtn.style.cursor = 'pointer';
-    closeBtn.addEventListener('click', function () {
-      return popup.remove();
-    });
-    popup.appendChild(closeBtn);
-
-    // Add title
-    var title = document.createElement('h3');
-    title.textContent = "".concat(second.toString().padStart(2, '0'), " Seconds - ").concat(times.length, " Times");
-    title.style.marginBottom = '15px';
-    title.style.color = STYLES.clockBorderColor;
-    popup.appendChild(title);
-
-    // Create table of occurrences
-    var table = document.createElement('table');
-    table.style.width = '100%';
-    table.style.borderCollapse = 'collapse';
-    table.style.marginTop = '10px';
-
-    // Add table header
-    var thead = document.createElement('thead');
-    var headers = [{
-      title: 'Date',
-      align: 'left'
-    }, {
-      title: 'Event',
-      align: 'left'
-    }, {
-      title: 'Time',
-      align: 'left'
-    }];
-    var headerRow = document.createElement('tr');
-    headers.forEach(function (header) {
-      var th = document.createElement('th');
-      th.textContent = header.title;
-      th.style.textAlign = header.align;
-      th.style.padding = '8px';
-      th.style.borderBottom = '1px solid #555';
-      headerRow.appendChild(th);
-    });
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-
-    // Add table body
-    var tbody = document.createElement('tbody');
-    times.forEach(function (time, index) {
-      var row = document.createElement('tr');
-      row.style.backgroundColor = index === 0 ? 'rgba(255, 163, 0, 0.2)' : 'transparent';
-      var cells = [{
-        content: time.date
-      }, {
-        content: time.event
-      }, {
-        content: time.time
-      }].map(function (cell) {
-        return "<td style=\"padding: 8px; border-bottom: 1px solid #444;\">".concat(cell.content, "</td>");
-      }).join('');
-      row.innerHTML = cells;
-      tbody.appendChild(row);
-    });
-    table.appendChild(tbody);
-    popup.appendChild(table);
-    document.body.appendChild(popup);
-
-    // Add backdrop and close on click
-    var backdrop = document.createElement('div');
-    backdrop.style.position = 'fixed';
-    backdrop.style.top = '0';
-    backdrop.style.left = '0';
-    backdrop.style.width = '100%';
-    backdrop.style.height = '100%';
-    backdrop.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
-    backdrop.style.zIndex = '999';
-    backdrop.addEventListener('click', function () {
-      popup.remove();
-      backdrop.remove();
-    });
-    document.body.appendChild(backdrop);
-  }
-  function insertAfterTitle(element) {
-    var pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
+      function showPanel(panel) {
+        panel.querySelectorAll("canvas").forEach((canvas) => {
+          var _a, _b;
+          const chart = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas);
+          chart == null ? void 0 : chart.resize();
+          chart == null ? void 0 : chart.update("none");
+        });
+        panel.dispatchEvent(new Event("parkrun-panel-shown"));
       }
+      module.exports = {
+        attachPanel,
+        findEventHistoryInsertionPoint,
+        findInsertionPoint,
+        findResultsInsertionPoint,
+        isEventHistoryPath,
+        isSingleEventResultsPath
+      };
     }
-  }
-  function initStopwatchBingo() {
-    var resultsTable = document.querySelector('#results');
-    if (!resultsTable) {
-      console.log('Results table not found');
-      return;
-    }
+  });
 
-    // Extract name from the page title
-    var pageTitle = document.querySelector('h2');
-    if (!pageTitle) return;
-    var table = findResultsTable();
-    var data = extractFinishTimes(table);
-    var clockContainer = createBingoClock(data);
-    insertAfterTitle(clockContainer);
-  }
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-      findResultsTable: findResultsTable,
-      extractFinishTimes: extractFinishTimes
-    };
-  } else {
-    initStopwatchBingo();
-  }
+  // src/stopwatch-bingo.user.js
+  var require_stopwatch_bingo_user = __commonJS({
+    "src/stopwatch-bingo.user.js"(exports, module) {
+      (function() {
+        "use strict";
+        const { attachPanel, findInsertionPoint } = require_panel_host();
+        const STYLES = {
+          backgroundColor: "#2b223d",
+          clockBorderColor: "#FFA300",
+          clockFaceColor: "#333",
+          completedColor: "#FFA300",
+          textColor: "#e0e0e0",
+          subtleTextColor: "#cccccc"
+        };
+        function findResultsTable() {
+          const tables = document.querySelectorAll("#results");
+          return tables[tables.length - 1];
+        }
+        function extractFinishTimes(table) {
+          const seconds = {};
+          const timeData = {};
+          let collectedCount = 0;
+          let totalParkruns = 0;
+          let firstCompleteEvent = null;
+          let dateOfCompletion = null;
+          const rows = table.querySelectorAll("tr");
+          const allResults = [];
+          rows.forEach((row) => {
+            const cells = row.querySelectorAll("td");
+            if (cells.length < 5) return;
+            const eventName = cells[0].textContent.trim();
+            const date = cells[1].textContent.trim();
+            const eventNumber = cells[2].textContent.trim();
+            const time = cells[4].textContent.trim();
+            if (!time || !eventNumber || !date || !eventName) return;
+            const event = `${eventName} # ${eventNumber}`;
+            let secondValue;
+            const hourMatch = time.match(/(\d+):(\d+):(\d+)/);
+            if (hourMatch) {
+              secondValue = parseInt(hourMatch[3], 10);
+            } else {
+              const minuteMatch = time.match(/(\d+):(\d+)/);
+              if (!minuteMatch) return;
+              secondValue = parseInt(minuteMatch[2], 10);
+            }
+            allResults.push({
+              secondValue,
+              date,
+              event,
+              time
+            });
+          });
+          const reversedResults = allResults.reverse();
+          for (let i = 0; i < reversedResults.length; i++) {
+            const result = reversedResults[i];
+            const { secondValue, date, event, time } = result;
+            totalParkruns++;
+            if (!(secondValue in seconds)) {
+              seconds[secondValue] = {
+                date,
+                event,
+                time
+              };
+              collectedCount++;
+              if (collectedCount === 60 && !dateOfCompletion) {
+                dateOfCompletion = date;
+                firstCompleteEvent = event;
+                timeData[secondValue] = [{ date, event, time }];
+                break;
+              }
+            }
+            if (!timeData[secondValue]) {
+              timeData[secondValue] = [];
+            }
+            timeData[secondValue].push({
+              date,
+              event,
+              time
+            });
+          }
+          return {
+            seconds,
+            timeData,
+            collectedCount,
+            totalParkruns,
+            dateOfCompletion,
+            firstCompleteEvent
+          };
+        }
+        function createClockContainer(title) {
+          const container = document.createElement("div");
+          if (!container.id) container.id = "stopwatchBingoContainer";
+          container.className = "parkrun-bingo-container";
+          container.style.width = "100%";
+          container.style.maxWidth = "800px";
+          container.style.margin = "20px auto";
+          container.style.padding = window.innerWidth < 768 ? "10px" : "20px";
+          container.style.backgroundColor = STYLES.backgroundColor;
+          container.style.borderRadius = "8px";
+          container.style.boxShadow = "0 2px 4px rgba(0,0,0,0.1)";
+          container.style.textAlign = "center";
+          const heading = document.createElement("h3");
+          heading.textContent = title;
+          heading.style.marginBottom = "15px";
+          heading.style.color = STYLES.clockBorderColor;
+          heading.style.fontSize = window.innerWidth < 768 ? "1.1em" : "1.3em";
+          container.appendChild(heading);
+          return container;
+        }
+        function createBingoClock(data) {
+          const container = createClockContainer("Stopwatch Bingo Challenge");
+          const isMobile = window.innerWidth < 768;
+          const statsContainer = document.createElement("div");
+          statsContainer.style.marginBottom = isMobile ? "10px" : "20px";
+          statsContainer.style.color = STYLES.textColor;
+          const statsFontSize = isMobile ? "1em" : "1.2em";
+          const completionFontSize = isMobile ? "0.95em" : "1.1em";
+          let statsText = `<div style="font-size: ${statsFontSize}; margin-bottom: 10px;"><strong>${data.collectedCount} of 60</strong> seconds collected</div>`;
+          statsText += `<div style="font-size: ${isMobile ? "0.9em" : "1em"};">After ${data.totalParkruns} parkruns</div>`;
+          if (data.dateOfCompletion) {
+            statsText += `<div style="margin-top: 10px; font-size: ${completionFontSize};">🏆 Bingo completed on ${data.dateOfCompletion} (${data.firstCompleteEvent})</div>`;
+          }
+          statsContainer.innerHTML = statsText;
+          container.appendChild(statsContainer);
+          const baseSize = isMobile ? Math.min(320, window.innerWidth - 40) : 500;
+          const scale = baseSize / 500;
+          const clockContainer = document.createElement("div");
+          clockContainer.style.position = "relative";
+          clockContainer.style.width = `${baseSize}px`;
+          clockContainer.style.height = `${baseSize}px`;
+          clockContainer.style.margin = "0 auto";
+          clockContainer.style.borderRadius = "50%";
+          clockContainer.style.border = `${Math.round(10 * scale)}px solid ${STYLES.clockBorderColor}`;
+          clockContainer.style.backgroundColor = STYLES.clockFaceColor;
+          clockContainer.style.boxSizing = "content-box";
+          let maxOccurrences = 1;
+          for (let i = 0; i < 60; i++) {
+            const occ = data.timeData[i] ? data.timeData[i].length : 0;
+            if (occ > maxOccurrences) maxOccurrences = occ;
+          }
+          for (let i = 0; i < 60; i++) {
+            const hasSecond = i in data.seconds;
+            if (!hasSecond) continue;
+            const occurrences = data.timeData[i] ? data.timeData[i].length : 0;
+            const startAngle = ((i - 0.4) / 60 * 360 - 90) * (Math.PI / 180);
+            const endAngle = ((i + 0.4) / 60 * 360 - 90) * (Math.PI / 180);
+            const segment = document.createElement("div");
+            segment.style.position = "absolute";
+            segment.style.top = "0";
+            segment.style.left = "0";
+            segment.style.width = "100%";
+            segment.style.height = "100%";
+            segment.style.pointerEvents = "none";
+            const maxRadius = 220 * scale;
+            const innerHoleRadius = 50 * scale;
+            const centerX = baseSize / 2;
+            const centerY = baseSize / 2;
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("width", "100%");
+            svg.setAttribute("height", "100%");
+            svg.style.position = "absolute";
+            svg.style.top = "0";
+            svg.style.left = "0";
+            svg.style.zIndex = "1";
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            const ringSpan = maxRadius - innerHoleRadius;
+            const outerRadius = innerHoleRadius + Math.max(0, Math.round(occurrences / maxOccurrences * ringSpan));
+            const innerStartX = centerX + innerHoleRadius * Math.cos(startAngle);
+            const innerStartY = centerY + innerHoleRadius * Math.sin(startAngle);
+            const outerStartX = centerX + outerRadius * Math.cos(startAngle);
+            const outerStartY = centerY + outerRadius * Math.sin(startAngle);
+            const outerEndX = centerX + outerRadius * Math.cos(endAngle);
+            const outerEndY = centerY + outerRadius * Math.sin(endAngle);
+            const innerEndX = centerX + innerHoleRadius * Math.cos(endAngle);
+            const innerEndY = centerY + innerHoleRadius * Math.sin(endAngle);
+            const pathData = [
+              `M ${innerStartX},${innerStartY}`,
+              `L ${outerStartX},${outerStartY}`,
+              `A ${outerRadius},${outerRadius} 0 0,1 ${outerEndX},${outerEndY}`,
+              `L ${innerEndX},${innerEndY}`,
+              `A ${innerHoleRadius},${innerHoleRadius} 0 0,0 ${innerStartX},${innerStartY}`,
+              "Z"
+            ].join(" ");
+            path.setAttribute("d", pathData);
+            path.setAttribute("fill", STYLES.completedColor);
+            path.setAttribute("opacity", "1");
+            path.setAttribute(
+              "title",
+              `${i.toString().padStart(2, "0")} Seconds - ${occurrences} ${occurrences === 1 ? "Time" : "Times"}`
+            );
+            path.style.cursor = "pointer";
+            path.style.pointerEvents = "auto";
+            path.addEventListener("click", () => {
+              showSecondDetails(i, data.timeData[i]);
+            });
+            svg.appendChild(path);
+            segment.appendChild(svg);
+            clockContainer.appendChild(segment);
+          }
+          const indexSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          indexSvg.setAttribute("width", "100%");
+          indexSvg.setAttribute("height", "100%");
+          indexSvg.style.position = "absolute";
+          indexSvg.style.top = "0";
+          indexSvg.style.left = "0";
+          indexSvg.style.pointerEvents = "none";
+          indexSvg.style.zIndex = "2";
+          for (let i = 0; i < 60; i += 5) {
+            const angle = i / 60 * 360 - 90;
+            const radians = angle * (Math.PI / 180);
+            const indexOuterRadius = 245 * scale;
+            const indexInnerRadius = (i % 15 === 0 ? 210 : 225) * scale;
+            const centerX = baseSize / 2;
+            const centerY = baseSize / 2;
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", centerX + indexInnerRadius * Math.cos(radians));
+            line.setAttribute("y1", centerY + indexInnerRadius * Math.sin(radians));
+            line.setAttribute("x2", centerX + indexOuterRadius * Math.cos(radians));
+            line.setAttribute("y2", centerY + indexOuterRadius * Math.sin(radians));
+            line.setAttribute("stroke", STYLES.textColor);
+            line.setAttribute("stroke-width", (i % 15 === 0 ? 3 : 2) * scale);
+            indexSvg.appendChild(line);
+            const textRadius = indexInnerRadius - (i % 15 === 0 ? 25 : 20) * scale;
+            const textX = centerX + textRadius * Math.cos(radians);
+            const textY = centerY + textRadius * Math.sin(radians);
+            const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            text.setAttribute("x", textX);
+            text.setAttribute("y", textY);
+            text.setAttribute("fill", STYLES.textColor);
+            text.setAttribute("font-size", `${(i % 15 === 0 ? 16 : 14) * scale}px`);
+            text.setAttribute("font-weight", "bold");
+            text.setAttribute("text-anchor", "middle");
+            text.setAttribute("dominant-baseline", "middle");
+            text.textContent = i.toString();
+            indexSvg.appendChild(text);
+          }
+          clockContainer.appendChild(indexSvg);
+          const clockCenter = document.createElement("div");
+          clockCenter.style.position = "absolute";
+          clockCenter.style.top = "50%";
+          clockCenter.style.left = "50%";
+          clockCenter.style.transform = "translate(-50%, -50%)";
+          clockCenter.style.width = `${100 * scale}px`;
+          clockCenter.style.height = `${100 * scale}px`;
+          clockCenter.style.borderRadius = "50%";
+          clockCenter.style.backgroundColor = STYLES.clockBorderColor;
+          clockCenter.style.display = "flex";
+          clockCenter.style.justifyContent = "center";
+          clockCenter.style.alignItems = "center";
+          clockCenter.style.color = STYLES.backgroundColor;
+          clockCenter.style.fontWeight = "bold";
+          clockCenter.style.fontSize = `${20 * scale}px`;
+          clockCenter.style.zIndex = "3";
+          clockCenter.textContent = `${Math.round(data.collectedCount / 60 * 100)}%`;
+          clockContainer.appendChild(clockCenter);
+          container.appendChild(clockContainer);
+          addDownloadButton(container);
+          const explanation = document.createElement("div");
+          explanation.style.marginTop = isMobile ? "10px" : "20px";
+          explanation.style.color = STYLES.subtleTextColor;
+          explanation.style.fontSize = isMobile ? "0.8em" : "0.9em";
+          explanation.style.padding = isMobile ? "0 5px" : "0";
+          explanation.innerHTML = "Stopwatch Bingo: collect finish times with every second from 00-59.<br>Orange segments show seconds you've collected. Segment length indicates frequency.<br>Click on any segment to see details.";
+          container.appendChild(explanation);
+          return container;
+        }
+        function addDownloadButton(container) {
+          const isMobile = window.innerWidth < 768;
+          const btnContainer = document.createElement("div");
+          btnContainer.style.marginTop = isMobile ? "10px" : "15px";
+          btnContainer.id = "bingo-download-btn-container";
+          const downloadBtn = document.createElement("button");
+          downloadBtn.textContent = "💾 Save as Image";
+          downloadBtn.style.padding = isMobile ? "6px 12px" : "8px 15px";
+          downloadBtn.style.backgroundColor = STYLES.clockBorderColor;
+          downloadBtn.style.color = STYLES.backgroundColor;
+          downloadBtn.style.border = "none";
+          downloadBtn.style.borderRadius = "4px";
+          downloadBtn.style.cursor = "pointer";
+          downloadBtn.style.fontWeight = "bold";
+          downloadBtn.style.fontSize = isMobile ? "0.9em" : "1em";
+          downloadBtn.addEventListener("mouseover", function() {
+            this.style.backgroundColor = "#e59200";
+          });
+          downloadBtn.addEventListener("mouseout", function() {
+            this.style.backgroundColor = STYLES.clockBorderColor;
+          });
+          downloadBtn.addEventListener("click", function() {
+            downloadBtn.style.display = "none";
+            html2canvas(container, {
+              backgroundColor: STYLES.backgroundColor,
+              scale: 2,
+              // Higher resolution
+              logging: false,
+              allowTaint: true,
+              useCORS: true
+            }).then((canvas) => {
+              downloadBtn.style.display = "block";
+              const link = document.createElement("a");
+              const timestamp = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+              const pageUrl = window.location.pathname.split("/");
+              const parkrunnerId = pageUrl[2] || "parkrunner";
+              link.download = `stopwatch-bingo-${parkrunnerId}-${timestamp}.png`;
+              link.href = canvas.toDataURL("image/png");
+              link.click();
+            });
+          });
+          btnContainer.appendChild(downloadBtn);
+          container.appendChild(btnContainer);
+        }
+        function showSecondDetails(second, times) {
+          const existingPopup = document.getElementById("second-details-popup");
+          if (existingPopup) {
+            existingPopup.remove();
+          }
+          const popup = document.createElement("div");
+          popup.id = "second-details-popup";
+          popup.style.position = "fixed";
+          popup.style.top = "50%";
+          popup.style.left = "50%";
+          popup.style.transform = "translate(-50%, -50%)";
+          popup.style.width = "400px";
+          popup.style.maxHeight = "500px";
+          popup.style.overflowY = "auto";
+          popup.style.backgroundColor = STYLES.backgroundColor;
+          popup.style.borderRadius = "8px";
+          popup.style.padding = "20px";
+          popup.style.boxShadow = "0 0 20px rgba(0, 0, 0, 0.5)";
+          popup.style.zIndex = "1000";
+          popup.style.color = STYLES.textColor;
+          const closeBtn = document.createElement("div");
+          closeBtn.textContent = "✕";
+          closeBtn.style.position = "absolute";
+          closeBtn.style.top = "10px";
+          closeBtn.style.right = "15px";
+          closeBtn.style.fontSize = "20px";
+          closeBtn.style.cursor = "pointer";
+          closeBtn.addEventListener("click", () => popup.remove());
+          popup.appendChild(closeBtn);
+          const title = document.createElement("h3");
+          title.textContent = `${second.toString().padStart(2, "0")} Seconds - ${times.length} Times`;
+          title.style.marginBottom = "15px";
+          title.style.color = STYLES.clockBorderColor;
+          popup.appendChild(title);
+          const table = document.createElement("table");
+          table.style.width = "100%";
+          table.style.borderCollapse = "collapse";
+          table.style.marginTop = "10px";
+          const thead = document.createElement("thead");
+          const headers = [
+            { title: "Date", align: "left" },
+            { title: "Event", align: "left" },
+            { title: "Time", align: "left" }
+          ];
+          const headerRow = document.createElement("tr");
+          headers.forEach((header) => {
+            const th = document.createElement("th");
+            th.textContent = header.title;
+            th.style.textAlign = header.align;
+            th.style.padding = "8px";
+            th.style.borderBottom = "1px solid #555";
+            headerRow.appendChild(th);
+          });
+          thead.appendChild(headerRow);
+          table.appendChild(thead);
+          const tbody = document.createElement("tbody");
+          times.forEach((time, index) => {
+            const row = document.createElement("tr");
+            row.style.backgroundColor = index === 0 ? "rgba(255, 163, 0, 0.2)" : "transparent";
+            const cells = [{ content: time.date }, { content: time.event }, { content: time.time }].map(
+              (cell) => `<td style="padding: 8px; border-bottom: 1px solid #444;">${cell.content}</td>`
+            ).join("");
+            row.innerHTML = cells;
+            tbody.appendChild(row);
+          });
+          table.appendChild(tbody);
+          popup.appendChild(table);
+          document.body.appendChild(popup);
+          const backdrop = document.createElement("div");
+          backdrop.style.position = "fixed";
+          backdrop.style.top = "0";
+          backdrop.style.left = "0";
+          backdrop.style.width = "100%";
+          backdrop.style.height = "100%";
+          backdrop.style.backgroundColor = "rgba(0, 0, 0, 0.5)";
+          backdrop.style.zIndex = "999";
+          backdrop.addEventListener("click", () => {
+            popup.remove();
+            backdrop.remove();
+          });
+          document.body.appendChild(backdrop);
+        }
+        function initStopwatchBingo() {
+          const resultsTable = document.querySelector("#results");
+          if (!resultsTable) {
+            console.log("Results table not found");
+            return;
+          }
+          const pageTitle = document.querySelector("h2");
+          if (!pageTitle) return;
+          const table = findResultsTable();
+          const data = extractFinishTimes(table);
+          const clockContainer = createBingoClock(data);
+          attachPanel(clockContainer, {
+            id: "stopwatchBingoContainer",
+            label: "Stopwatch",
+            insertionPoint: findInsertionPoint(),
+            storageKey: "parkrun-all-results-selected-panel"
+          });
+        }
+        if (typeof module !== "undefined" && module.exports && typeof globalThis !== "undefined" && globalThis.process && globalThis.process.versions && globalThis.process.versions.node) {
+          module.exports = {
+            findResultsTable,
+            extractFinishTimes
+          };
+        } else {
+          initStopwatchBingo();
+        }
+      })();
+    }
+  });
+  require_stopwatch_bingo_user();
 })();

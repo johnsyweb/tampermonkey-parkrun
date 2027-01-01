@@ -49,6 +49,7 @@
     groupFinishesByEvent,
     parseDateDdMmYyyy,
   } = require('../lib/p-index-core');
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
 
   function getResponsiveConfig() {
     const mobileConfig = {
@@ -160,16 +161,34 @@
     pIndexElement.appendChild(eventList);
 
     addDownloadButton(pIndexElement);
-    h2Element.parentNode.insertBefore(pIndexElement, h2Element.nextSibling);
+    attachPanel(pIndexElement, {
+      id: 'p-index-display',
+      label: 'p-index',
+      insertionPoint: findInsertionPoint(),
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
 
-    if (!responsive.isMobile) {
-      setTimeout(() => {
-        const rect = pIndexElement.getBoundingClientRect();
-        const maxDimension = Math.max(rect.width, rect.height);
-        pIndexElement.style.width = maxDimension + 'px';
-        pIndexElement.style.height = maxDimension + 'px';
-      }, 0);
-    }
+    const sizeSquare = () => {
+      if (responsive.isMobile || pIndexElement.hidden) {
+        return;
+      }
+      pIndexElement.style.width = 'max-content';
+      pIndexElement.style.height = 'auto';
+      pIndexElement.style.aspectRatio = 'auto';
+      const rect = pIndexElement.getBoundingClientRect();
+      const maxDimension = Math.max(rect.width, rect.height);
+      pIndexElement.style.aspectRatio = responsive.container.aspectRatio;
+      if (!maxDimension) {
+        pIndexElement.style.width = responsive.container.width;
+        pIndexElement.style.height = '';
+        return;
+      }
+      pIndexElement.style.width = maxDimension + 'px';
+      pIndexElement.style.height = maxDimension + 'px';
+    };
+
+    pIndexElement.addEventListener('parkrun-panel-shown', sizeSquare);
+    setTimeout(sizeSquare, 0);
   }
 
   function addDownloadButton(container) {

@@ -13,3 +13,5 @@ A map, date navigation (**←** / **→**), and a sortable results table support
 ## Privacy and data
 
 Public event lists and nearby histories may be cached in browser local storage. Requests run in your browser only.
+
+When more than one of these event history panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.

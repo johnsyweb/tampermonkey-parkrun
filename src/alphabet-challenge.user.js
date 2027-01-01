@@ -44,6 +44,7 @@
 (function () {
   'use strict';
 
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter((letter) => letter !== 'X');
 
   function getResponsiveConfig() {
@@ -365,17 +366,6 @@
     container.appendChild(btnContainer);
   }
 
-  function insertAfterTitle(element) {
-    const pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    }
-  }
-
   function initAlphabetChallenge() {
     const resultsTable = findResultsTable();
     if (!resultsTable) {
@@ -385,7 +375,12 @@
 
     const data = extractAlphabetData(resultsTable);
     const alphabetContainer = createAlphabetContainer(data);
-    insertAfterTitle(alphabetContainer);
+    attachPanel(alphabetContainer, {
+      id: 'alphabet-challenge',
+      label: 'Alphabet',
+      insertionPoint: findInsertionPoint(),
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
   }
 
   // Run the script

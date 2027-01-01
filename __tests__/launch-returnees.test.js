@@ -22,7 +22,7 @@ describe('launch-returnees', () => {
   describe('init', () => {
     const validResultsPath = '/cruickshankpark/results/2026-02-28/';
 
-    it('exits early when path is not results/YYYY-MM-DD/', async () => {
+    it('exits early when path is not a dated or event-number results URL', async () => {
       const originalFetch = global.fetch;
       global.fetch = jest.fn();
 
@@ -30,6 +30,25 @@ describe('launch-returnees', () => {
 
       expect(global.fetch).not.toHaveBeenCalled();
       expect(document.getElementById('parkrun-launch-returnees')).toBeNull();
+
+      global.fetch = originalFetch;
+    });
+
+    it('runs on an event-number results path', async () => {
+      document.body.innerHTML =
+        '<h3><span class="format-date">26/12/2026</span><span class="spacer"> | </span><span>#47</span></h3>';
+
+      const originalFetch = global.fetch;
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        text: async () => '<html></html>',
+      });
+
+      await init({ pathname: '/cruickshankpark/results/47/' });
+
+      expect(global.fetch).toHaveBeenCalledWith(
+        `${window.location.origin}/cruickshankpark/results/1/`
+      );
 
       global.fetch = originalFetch;
     });

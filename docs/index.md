@@ -18,9 +18,9 @@ A collection of userscripts that enhance parkrun pages with additional statistic
 I wrote these scripts while participating in and volunteering at parkrun, to make it easier to track personal achievements and understand event statistics. The scripts provide:
 
 - Visual representations of parkrun data
-- Tracking for unofficial challenges (alphabet, compass, daily, bingo)
-- Analysis tools for walkers and community statistics
-- Enhanced event history and finisher data visualisations
+- Tracking for unofficial challenges (alphabet, compass, daily, bingo). When more than one all-results panel is installed, a tab strip shows one at a time
+- Analysis tools for walkers and community statistics. When more than one results panel is installed, a tab strip shows one at a time
+- Enhanced event history and finisher data visualisations. When more than one event history panel is installed, a tab strip shows one at a time
 
 ## Installation
 

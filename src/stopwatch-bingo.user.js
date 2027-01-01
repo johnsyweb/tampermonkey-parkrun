@@ -44,6 +44,7 @@
 (function () {
   'use strict';
 
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
   const STYLES = {
     backgroundColor: '#2b223d',
     clockBorderColor: '#FFA300',
@@ -548,17 +549,6 @@
     document.body.appendChild(backdrop);
   }
 
-  function insertAfterTitle(element) {
-    const pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    }
-  }
-
   function initStopwatchBingo() {
     const resultsTable = document.querySelector('#results');
     if (!resultsTable) {
@@ -573,10 +563,22 @@
     const table = findResultsTable();
     const data = extractFinishTimes(table);
     const clockContainer = createBingoClock(data);
-    insertAfterTitle(clockContainer);
+    attachPanel(clockContainer, {
+      id: 'stopwatchBingoContainer',
+      label: 'Stopwatch',
+      insertionPoint: findInsertionPoint(),
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
   }
 
-  if (typeof module !== 'undefined' && module.exports) {
+  if (
+    typeof module !== 'undefined' &&
+    module.exports &&
+    typeof globalThis !== 'undefined' &&
+    globalThis.process &&
+    globalThis.process.versions &&
+    globalThis.process.versions.node
+  ) {
     module.exports = {
       findResultsTable,
       extractFinishTimes,
