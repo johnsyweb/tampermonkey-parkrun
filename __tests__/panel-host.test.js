@@ -1,4 +1,11 @@
-const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
+const {
+  attachPanel,
+  findEventHistoryInsertionPoint,
+  findInsertionPoint,
+  findResultsInsertionPoint,
+  isEventHistoryPath,
+  isSingleEventResultsPath,
+} = require('../lib/panel-host');
 
 const STORAGE_KEY = 'parkrun-all-results-selected-panel';
 
@@ -149,6 +156,57 @@ describe('panel host', () => {
 
     expect(document.querySelector('h3').nextElementSibling.id).toBe('parkrun-panel-host');
     expect(document.querySelector('h2').nextElementSibling.tagName).toBe('H3');
+  });
+
+  test('the results insertion point is the finishers and volunteers cards', () => {
+    document.body.innerHTML = `
+      <div class="Results-header">
+        <h1>Coburg parkrun</h1>
+        <h3>01/01/2027 | #553</h3>
+        <div class="statistics-card-grid">322 finishers 17 volunteers</div>
+      </div>`;
+
+    expect(findResultsInsertionPoint().className).toBe('statistics-card-grid');
+  });
+
+  test('the results insertion point falls back to the date heading, then the event name', () => {
+    document.body.innerHTML = `
+      <div class="Results-header">
+        <h1>Coburg parkrun</h1>
+        <h3>01/01/2027 | #553</h3>
+      </div>`;
+    expect(findResultsInsertionPoint().tagName).toBe('H3');
+
+    document.body.innerHTML = '<h1>Coburg parkrun</h1>';
+    expect(findResultsInsertionPoint().tagName).toBe('H1');
+  });
+
+  test('the event-history insertion point is the event-history heading', () => {
+    document.body.innerHTML = `
+      <div class="Results-header">
+        <h1>Coburg parkrun Event History</h1>
+      </div>
+      <h3>What are these tables?</h3>`;
+
+    expect(findEventHistoryInsertionPoint().textContent).toBe('Coburg parkrun Event History');
+  });
+
+  test('the event-history insertion point falls back to the first heading', () => {
+    document.body.innerHTML = '<h3>What are these tables?</h3>';
+
+    expect(findEventHistoryInsertionPoint().tagName).toBe('H3');
+  });
+
+  test('single-event results paths include dated and event-number URLs', () => {
+    expect(isSingleEventResultsPath('/coburg/results/2027-01-01/')).toBe(true);
+    expect(isSingleEventResultsPath('/coburg/results/553/')).toBe(true);
+    expect(isSingleEventResultsPath('/coburg/results/eventhistory/')).toBe(false);
+    expect(isSingleEventResultsPath('/coburg/results/latestresults/')).toBe(false);
+  });
+
+  test('event-history paths are recognised', () => {
+    expect(isEventHistoryPath('/coburg/results/eventhistory/')).toBe(true);
+    expect(isEventHistoryPath('/coburg/results/2027-01-01/')).toBe(false);
   });
 
   test('showing a chart panel resizes and redraws its Chart.js instance', () => {
