@@ -44,7 +44,7 @@
 (function () {
   'use strict';
 
-  const { attachPanel } = require('../lib/panel-host');
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
   const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const JS_WEEKDAYS = [
     'Sunday',
@@ -507,7 +507,7 @@
     attachPanel(createDailyContainer(data), {
       id: 'daily-challenge-display',
       label: 'Daily',
-      insertionPoint: document.querySelector('h2'),
+      insertionPoint: findInsertionPoint(),
       storageKey: 'parkrun-all-results-selected-panel',
     });
   }

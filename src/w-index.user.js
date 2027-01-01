@@ -44,7 +44,7 @@
 (function () {
   'use strict';
 
-  const { attachPanel } = require('../lib/panel-host');
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
 
   /**
    * Finds the last results table with a specified number of columns
@@ -561,7 +561,7 @@
       attachPanel(container, {
         id: 'w-index-display',
         label: 'Wilson',
-        insertionPoint: h2Element,
+        insertionPoint: findInsertionPoint(),
         storageKey: 'parkrun-all-results-selected-panel',
       });
     }

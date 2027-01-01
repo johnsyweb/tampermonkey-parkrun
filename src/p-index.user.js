@@ -49,7 +49,7 @@
     groupFinishesByEvent,
     parseDateDdMmYyyy,
   } = require('../lib/p-index-core');
-  const { attachPanel } = require('../lib/panel-host');
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
 
   function getResponsiveConfig() {
     const mobileConfig = {
@@ -164,7 +164,7 @@
     attachPanel(pIndexElement, {
       id: 'p-index-display',
       label: 'p-index',
-      insertionPoint: h2Element,
+      insertionPoint: findInsertionPoint(),
       storageKey: 'parkrun-all-results-selected-panel',
     });
 

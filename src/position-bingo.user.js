@@ -44,7 +44,7 @@
 (function () {
   'use strict';
 
-  const { attachPanel } = require('../lib/panel-host');
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
   const GRID_SIZE = 100;
 
   function getResponsiveConfig() {
@@ -371,7 +371,7 @@
     attachPanel(positionBingoContainer, {
       id: 'positionBingoContainer',
       label: 'Position',
-      insertionPoint: document.querySelector('h2'),
+      insertionPoint: findInsertionPoint(),
       storageKey: 'parkrun-all-results-selected-panel',
     });
   }

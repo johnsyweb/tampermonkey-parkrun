@@ -1,4 +1,4 @@
-const { attachPanel } = require('../lib/panel-host');
+const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
 
 const STORAGE_KEY = 'parkrun-all-results-selected-panel';
 
@@ -116,6 +116,39 @@ describe('panel host', () => {
     attach(panel('positionBingoContainer', 'Position', '1200px'), 'Position');
 
     expect(document.getElementById('parkrun-panel-host').style.maxWidth).toBe('1200px');
+  });
+
+  test('the insertion point is the page totals heading after the athlete name', () => {
+    document.body.innerHTML = `
+      <div id="content">
+        <h2>Nikki HAMBLIN (A469249)</h2>
+        <a href="/volunteer-10-club">Member of the Volunteer 10 Club</a>
+        <h3>139 parkruns total</h3>
+        <p>View summary stats for this parkrunner</p>
+      </div>`;
+
+    expect(findInsertionPoint().textContent).toBe('139 parkruns total');
+  });
+
+  test('the insertion point falls back to the athlete name when the totals heading is missing', () => {
+    document.body.innerHTML = '<h2>Nikki HAMBLIN (A469249)</h2><table id="results"></table>';
+
+    expect(findInsertionPoint().tagName).toBe('H2');
+  });
+
+  test('a panel attached at the totals heading sits below that heading', () => {
+    document.body.innerHTML = `
+      <div id="content">
+        <h2>Nikki HAMBLIN (A469249)</h2>
+        <h3>139 parkruns total</h3>
+        <p>View summary stats for this parkrunner</p>
+      </div>`;
+    localStorage.clear();
+
+    attach(panel('alphabet-challenge', 'Alphabet', '800px'), 'Alphabet', findInsertionPoint());
+
+    expect(document.querySelector('h3').nextElementSibling.id).toBe('parkrun-panel-host');
+    expect(document.querySelector('h2').nextElementSibling.tagName).toBe('H3');
   });
 
   test('showing a chart panel resizes and redraws its Chart.js instance', () => {

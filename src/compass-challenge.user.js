@@ -44,7 +44,7 @@
 (function () {
   'use strict';
 
-  const { attachPanel } = require('../lib/panel-host');
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
   const STYLES = {
     backgroundColor: '#2b223d',
     accentColor: '#FFA300',
@@ -532,7 +532,7 @@
     attachPanel(compassContainer, {
       id: 'compass-challenge',
       label: 'Compass',
-      insertionPoint: document.querySelector('h2'),
+      insertionPoint: findInsertionPoint(),
       storageKey: 'parkrun-all-results-selected-panel',
     });
   }

@@ -44,7 +44,7 @@
 (function () {
   'use strict';
 
-  const { attachPanel } = require('../lib/panel-host');
+  const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter((letter) => letter !== 'X');
 
   function getResponsiveConfig() {
@@ -378,7 +378,7 @@
     attachPanel(alphabetContainer, {
       id: 'alphabet-challenge',
       label: 'Alphabet',
-      insertionPoint: document.querySelector('h2'),
+      insertionPoint: findInsertionPoint(),
       storageKey: 'parkrun-all-results-selected-panel',
     });
   }
