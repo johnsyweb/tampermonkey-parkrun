@@ -249,8 +249,10 @@
       }
       function showPanel(panel) {
         panel.querySelectorAll("canvas").forEach((canvas) => {
-          var _a, _b, _c;
-          (_c = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas)) == null ? void 0 : _c.resize();
+          var _a, _b;
+          const chart = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas);
+          chart == null ? void 0 : chart.resize();
+          chart == null ? void 0 : chart.update("none");
         });
         panel.dispatchEvent(new Event("parkrun-panel-shown"));
       }
