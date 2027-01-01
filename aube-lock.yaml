@@ -11,7 +11,7 @@ overrides:
   glob: '>=14.0.6'
   jest-environment-jsdom: 30.5.1
   jest-mock: 30.4.1
-  minimatch: '>=11.0.8'
+  minimatch: '>=11.0.25'
   parse5@>=7.0.0 <8.1.1: '>=8.1.1'
   source-map-js: '>=1.2.2'
   undici: '>=8.12.2'
@@ -1126,8 +1126,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@isaacs/nonrecursive-glob-match@1.1.9':
-    resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@istanbuljs/load-nyc-config@1.1.0':
     resolution: {integrity: sha512-VjeHSlIzpv/NyD3N0YuHfXOPDIixcA1q2ZV98wsMqcYlPmv2n3Yb2lYP9XMElnaFVXg5A7YLTeLu6V84uQDjmQ==}
@@ -2504,8 +2504,8 @@ packages:
     resolution: {integrity: sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==}
     engines: {node: '>=6'}
 
-  minimatch@11.0.21:
-    resolution: {integrity: sha512-MhIDAXkYLC3dd86HJ0tXjjwa1f0KqNG9God8K4clEF1RoSPN2ewMH9qbglXX2r/ik/S1ihBgFUWYVre2jwTpVg==}
+  minimatch@11.0.33:
+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
     engines: {node: 20 || >=22}
 
   mitt@3.0.1:
@@ -3860,7 +3860,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.21
+      minimatch: 11.0.33
     transitivePeerDependencies:
       - supports-color
 
@@ -4007,7 +4007,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.9': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@istanbuljs/load-nyc-config@1.1.0':
     dependencies:
@@ -4881,7 +4881,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.21
+      minimatch: 11.0.33
       natural-compare: 1.4.0
       optionator: 0.9.4
     transitivePeerDependencies:
@@ -4982,7 +4982,7 @@ snapshots:
 
   glob@15.0.9:
     dependencies:
-      minimatch: 11.0.21
+      minimatch: 11.0.33
       path-scurry: 4.1.4
 
   globals@17.15.0: {}
@@ -5533,9 +5533,9 @@ snapshots:
 
   mimic-fn@2.1.0: {}
 
-  minimatch@11.0.21:
+  minimatch@11.0.33:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.9
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   mitt@3.0.1: {}
@@ -5834,7 +5834,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.6
       glob: 15.0.9
-      minimatch: 11.0.21
+      minimatch: 11.0.33
 
   tldts-core@6.1.86: {}
 
