@@ -42,6 +42,7 @@ function _callSpread(a, e, l) { return a.apply(e, l); }
 function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u) { var r = _n.return; if (null != r && (r = r.call(_n), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
 function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
@@ -68,8 +69,50 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       year = _dateStr$split$map2[2];
     return new Date(year, month - 1, day);
   }
+  function slashDateParts(dateStr) {
+    var match = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(dateStr);
+    if (!match) return null;
+    return {
+      first: parseInt(match[1], 10),
+      second: parseInt(match[2], 10),
+      year: parseInt(match[3], 10)
+    };
+  }
+  function fullYear(year) {
+    if (year >= 100) return year;
+    return year + (year < 50 ? 2000 : 1900);
+  }
+  function inferDateOrder(dates) {
+    var _iterator = _createForOfIteratorHelper(dates),
+      _step;
+    try {
+      for (_iterator.s(); !(_step = _iterator.n()).done;) {
+        var date = _step.value;
+        var parts = slashDateParts(date);
+        if (!parts) continue;
+        if (parts.first > 12) return 'dmy';
+        if (parts.second > 12) return 'mdy';
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+    return 'dmy';
+  }
+  function parseSlashDate(dateStr, order) {
+    var parts = slashDateParts(dateStr);
+    if (!parts) return null;
+    var day = order === 'mdy' ? parts.second : parts.first;
+    var month = order === 'mdy' ? parts.first : parts.second;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    return new Date(fullYear(parts.year), month - 1, day);
+  }
   function weekdayNameFromDate(dateStr) {
     return JS_WEEKDAYS[parseDateDdMmYyyy(dateStr).getDay()];
+  }
+  function weekdayNameFromParsedDate(parsedDate) {
+    return JS_WEEKDAYS[parsedDate.getDay()];
   }
   function isJuniorFinish(eventName, eventUrl) {
     return /junior/i.test(eventName) || /juniors/i.test(eventUrl || '');
@@ -88,21 +131,22 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   function readFinishDate(dateCell) {
     return (dateCell.querySelector('.format-date') || dateCell).textContent.trim();
   }
-  function annotateDateCell(dateCell, date) {
-    var weekday = weekdayNameFromDate(date);
+  function annotateDateCell(dateCell, date, parsedDate) {
+    var weekday = weekdayNameFromParsedDate(parsedDate);
     var target = dateCell.querySelector('a') || dateCell;
     target.classList.add('daily-challenge-weekday');
     target.dataset.dailyWeekday = weekday;
     target.setAttribute('aria-label', "".concat(date, ", ").concat(weekday));
   }
-  function finishFromRow(row) {
+  function finishFromRow(row, order) {
     var _cells$0$querySelecto;
     var cells = row.querySelectorAll('td');
     if (cells.length < 2) return null;
     var eventName = cells[0].textContent.trim();
     var date = readFinishDate(cells[1]);
-    if (!eventName || !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(date)) return null;
-    annotateDateCell(cells[1], date);
+    var parsedDate = parseSlashDate(date, order);
+    if (!eventName || !parsedDate) return null;
+    annotateDateCell(cells[1], date, parsedDate);
     var eventUrl = ((_cells$0$querySelecto = cells[0].querySelector('a')) === null || _cells$0$querySelecto === void 0 ? void 0 : _cells$0$querySelecto.href) || '';
     return {
       eventName: eventName,
@@ -111,8 +155,15 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     };
   }
   function extractFinishes(table) {
-    return Array.from(table.querySelectorAll('tr')).map(finishFromRow).filter(Boolean).sort(function (left, right) {
-      return parseDateDdMmYyyy(left.date) - parseDateDdMmYyyy(right.date);
+    var rows = Array.from(table.querySelectorAll('tr'));
+    var order = inferDateOrder(rows.map(function (row) {
+      var cells = row.querySelectorAll('td');
+      return cells.length >= 2 ? readFinishDate(cells[1]) : '';
+    }));
+    return rows.map(function (row) {
+      return finishFromRow(row, order);
+    }).filter(Boolean).sort(function (left, right) {
+      return parseSlashDate(left.date, order) - parseSlashDate(right.date, order);
     });
   }
   function emptyDays() {
@@ -127,8 +178,11 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   function calculateDailyChallenge(finishes) {
     var days = emptyDays();
     var dateOfCompletion = null;
+    var order = inferDateOrder(finishes.map(function (finish) {
+      return finish.date;
+    }));
     finishes.forEach(function (finish) {
-      var weekday = weekdayNameFromDate(finish.date);
+      var weekday = weekdayNameFromParsedDate(parseSlashDate(finish.date, order));
       days[weekday].finishes.push(finish);
       if (!days[weekday].first) {
         days[weekday].first = finish;

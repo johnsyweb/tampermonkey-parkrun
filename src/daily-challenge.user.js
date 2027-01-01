@@ -65,8 +65,46 @@
     return new Date(year, month - 1, day);
   }
 
+  function slashDateParts(dateStr) {
+    const match = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(dateStr);
+    if (!match) return null;
+    return {
+      first: parseInt(match[1], 10),
+      second: parseInt(match[2], 10),
+      year: parseInt(match[3], 10),
+    };
+  }
+
+  function fullYear(year) {
+    if (year >= 100) return year;
+    return year + (year < 50 ? 2000 : 1900);
+  }
+
+  function inferDateOrder(dates) {
+    for (const date of dates) {
+      const parts = slashDateParts(date);
+      if (!parts) continue;
+      if (parts.first > 12) return 'dmy';
+      if (parts.second > 12) return 'mdy';
+    }
+    return 'dmy';
+  }
+
+  function parseSlashDate(dateStr, order) {
+    const parts = slashDateParts(dateStr);
+    if (!parts) return null;
+    const day = order === 'mdy' ? parts.second : parts.first;
+    const month = order === 'mdy' ? parts.first : parts.second;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    return new Date(fullYear(parts.year), month - 1, day);
+  }
+
   function weekdayNameFromDate(dateStr) {
     return JS_WEEKDAYS[parseDateDdMmYyyy(dateStr).getDay()];
+  }
+
+  function weekdayNameFromParsedDate(parsedDate) {
+    return JS_WEEKDAYS[parsedDate.getDay()];
   }
 
   function isJuniorFinish(eventName, eventUrl) {
@@ -91,23 +129,24 @@
     return (dateCell.querySelector('.format-date') || dateCell).textContent.trim();
   }
 
-  function annotateDateCell(dateCell, date) {
-    const weekday = weekdayNameFromDate(date);
+  function annotateDateCell(dateCell, date, parsedDate) {
+    const weekday = weekdayNameFromParsedDate(parsedDate);
     const target = dateCell.querySelector('a') || dateCell;
     target.classList.add('daily-challenge-weekday');
     target.dataset.dailyWeekday = weekday;
     target.setAttribute('aria-label', `${date}, ${weekday}`);
   }
 
-  function finishFromRow(row) {
+  function finishFromRow(row, order) {
     const cells = row.querySelectorAll('td');
     if (cells.length < 2) return null;
 
     const eventName = cells[0].textContent.trim();
     const date = readFinishDate(cells[1]);
-    if (!eventName || !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(date)) return null;
+    const parsedDate = parseSlashDate(date, order);
+    if (!eventName || !parsedDate) return null;
 
-    annotateDateCell(cells[1], date);
+    annotateDateCell(cells[1], date, parsedDate);
     const eventUrl = cells[0].querySelector('a')?.href || '';
     return {
       eventName,
@@ -117,10 +156,17 @@
   }
 
   function extractFinishes(table) {
-    return Array.from(table.querySelectorAll('tr'))
-      .map(finishFromRow)
+    const rows = Array.from(table.querySelectorAll('tr'));
+    const order = inferDateOrder(
+      rows.map((row) => {
+        const cells = row.querySelectorAll('td');
+        return cells.length >= 2 ? readFinishDate(cells[1]) : '';
+      })
+    );
+    return rows
+      .map((row) => finishFromRow(row, order))
       .filter(Boolean)
-      .sort((left, right) => parseDateDdMmYyyy(left.date) - parseDateDdMmYyyy(right.date));
+      .sort((left, right) => parseSlashDate(left.date, order) - parseSlashDate(right.date, order));
   }
 
   function emptyDays() {
@@ -134,8 +180,9 @@
     const days = emptyDays();
     let dateOfCompletion = null;
 
+    const order = inferDateOrder(finishes.map((finish) => finish.date));
     finishes.forEach((finish) => {
-      const weekday = weekdayNameFromDate(finish.date);
+      const weekday = weekdayNameFromParsedDate(parseSlashDate(finish.date, order));
       days[weekday].finishes.push(finish);
       if (!days[weekday].first) {
         days[weekday].first = finish;

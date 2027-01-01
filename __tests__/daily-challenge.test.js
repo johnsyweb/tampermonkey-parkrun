@@ -42,6 +42,37 @@ describe('daily challenge', () => {
     expect(table.querySelector('td').textContent).toBe('North Wollongong');
   });
 
+  test('extractFinishes keeps day-first dates when the browser locale is US', () => {
+    expect(navigator.language).toBe('en-US');
+    const table = resultsTable([
+      ['Anacostia', '02/09/2018'],
+      ['Anacostia', '13/07/2019'],
+    ]);
+
+    expect(extractFinishes(table).map((finish) => finish.date)).toEqual([
+      '02/09/2018',
+      '13/07/2019',
+    ]);
+    expect(calculateDailyChallenge(extractFinishes(table)).days.Sunday.first.date).toBe(
+      '02/09/2018'
+    );
+  });
+
+  test('extractFinishes reads US month-first dates', () => {
+    const table = resultsTable([
+      ['Anacostia', '09/02/2018'],
+      ['Anacostia', '12/26/2026'],
+      ['Anacostia', '01/01/27'],
+    ]);
+
+    const finishes = extractFinishes(table);
+    expect(finishes.map((finish) => finish.date)).toEqual(['09/02/2018', '12/26/2026', '01/01/27']);
+    const data = calculateDailyChallenge(finishes);
+    expect(data.days.Sunday.first.date).toBe('09/02/2018');
+    expect(data.days.Saturday.first.date).toBe('12/26/2026');
+    expect(data.days.Friday.first.date).toBe('01/01/27');
+  });
+
   test('extractFinishes keeps 5k and junior rows oldest-first', () => {
     const table = resultsTable([
       ['Coburg', '25/12/2026', 'https://www.parkrun.com.au/coburg/results/551/'],
@@ -234,6 +265,27 @@ describe('daily challenge', () => {
       '13/07/2013',
       '01/01/2027',
     ]);
+  });
+
+  test('initDailyChallenge annotates US month-first result dates with the weekday', () => {
+    document.body.innerHTML = `
+      <h2>Susanna ASHLEY (A4375470)</h2>
+      <table id="results">
+        <tbody>
+          <tr>
+            <td><a href="https://www.parkrun.us/anacostia/results/">Anacostia</a></td>
+            <td><a href="https://www.parkrun.us/anacostia/results/372/"><span class="format-date">12/25/2026</span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+
+    initDailyChallenge();
+
+    const fridayLink = findResultsTable().querySelector('.format-date').parentElement;
+    expect(fridayLink.dataset.dailyWeekday).toBe('Friday');
+    expect(fridayLink.getAttribute('aria-label')).toBe('12/25/2026, Friday');
+    expect(fridayLink.textContent.trim()).toBe('12/25/2026');
   });
 
   test('initDailyChallenge marks missing weekdays as Needed', () => {

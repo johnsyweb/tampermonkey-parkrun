@@ -12,7 +12,7 @@ This is a lifetime collection: the seven weekdays can come from different weeks 
 
 A Monday–Sunday strip with a progress summary (days completed, finishes so far, and a completion date when finished). Missing days are marked Needed.
 
-As each finish is read, its date in the All Results table is annotated with the weekday, for example `01/01/2027 (Friday)`.
+As each finish is read, its date in the All Results table is annotated with the weekday, for example `01/01/2027 (Friday)`. Day-first and US month-first dates are both recognised.
 
 A short note explains how the remaining weekdays are usually collected, including junior parkrun eligibility.
 
