@@ -118,10 +118,11 @@ describe('panel host', () => {
     expect(document.getElementById('parkrun-panel-host').style.maxWidth).toBe('1200px');
   });
 
-  test('showing a chart panel resizes its Chart.js instance', () => {
+  test('showing a chart panel resizes and redraws its Chart.js instance', () => {
     const resize = jest.fn();
+    const update = jest.fn();
     window.Chart = {
-      getChart: jest.fn(() => ({ resize })),
+      getChart: jest.fn(() => ({ resize, update })),
     };
 
     const chartPanel = panel('p-index-progression-display', 'p-index progression', '800px');
@@ -136,5 +137,6 @@ describe('panel host', () => {
 
     expect(window.Chart.getChart).toHaveBeenCalled();
     expect(resize).toHaveBeenCalled();
+    expect(update).toHaveBeenCalledWith('none');
   });
 });
