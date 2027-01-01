@@ -2,6 +2,10 @@ paranoid: true
 packageManagerStrictVersion: true
 # 7 days — aligned with Renovate minimumReleaseAge in johnsyweb/renovate-config
 minimumReleaseAge: 10080
+# Patched releases still inside minimumReleaseAge.
+minimumReleaseAgeExclude:
+  - minimatch@11.0.33 # TODO: remove once patched minimatch is older than minimumReleaseAge
+  - "@isaacs/nonrecursive-glob-match@1.1.15" # TODO: remove once this minimatch dependency is older than minimumReleaseAge
 allowBuilds:
   esbuild: true
   puppeteer: true
@@ -11,7 +15,7 @@ overrides:
   # babel-jest must share the project Babel 8 core; a nested Babel 7 copy cannot traverse StructDeclaration.
   "@babel/core": "^8.0.5"
   "parse5@>=7.0.0 <8.1.1": ">=8.1.1"
-  minimatch: ">=11.0.8"
+  minimatch: ">=11.0.25"
   glob: ">=14.0.6"
   jest-environment-jsdom: "30.5.1"
   jest-mock: "30.4.1"

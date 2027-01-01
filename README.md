@@ -106,3 +106,5 @@ Push to `main` runs GitHub Actions CI/CD: audit, tests and lint, builds userscri
 ## Dependency audit
 
 Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
+
+When a security fix is too new for `minimumReleaseAge`, add that release to `minimumReleaseAgeExclude` in [`aube-workspace.yaml`](aube-workspace.yaml) and mark the temporary exclusion with a removal comment. [glyptodont][glyptodont] fails CI and `./script/todos` once that marker is more than seven days old, so the exclusion is removed after the release has aged out.
