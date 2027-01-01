@@ -19,8 +19,8 @@ I wrote these scripts while participating in and volunteering at parkrun, to mak
 
 - Visual representations of parkrun data
 - Tracking for unofficial challenges (alphabet, compass, daily, bingo). When more than one all-results panel is installed, a tab strip shows one at a time
-- Analysis tools for walkers and community statistics
-- Enhanced event history and finisher data visualisations
+- Analysis tools for walkers and community statistics. When more than one results panel is installed, a tab strip shows one at a time
+- Enhanced event history and finisher data visualisations. When more than one event history panel is installed, a tab strip shows one at a time
 
 ## Installation
 

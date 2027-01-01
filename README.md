@@ -5,7 +5,7 @@ A collection of userscripts that enhance parkrun pages with extra statistics, vi
 [![CI/CD](https://github.com/johnsyweb/tampermonkey-parkrun/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/johnsyweb/tampermonkey-parkrun/actions/workflows/ci-cd.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
 
-These scripts work on parkrun event pages, parkrunner profiles, and results pages. Use them with any userscript manager, or as bookmarklets, to dig into results without leaving the parkrun site. When more than one all-results panel is installed, a tab strip shows one at a time.
+These scripts work on parkrun event pages, parkrunner profiles, and results pages. Use them with any userscript manager, or as bookmarklets, to dig into results without leaving the parkrun site. When more than one all-results, results, or event-history panel is installed, a tab strip shows one at a time.
 
 ## Getting started
 

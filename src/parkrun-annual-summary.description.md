@@ -9,3 +9,5 @@ You can compare with nearby events within about 50 km (using the public parkrun 
 ## Privacy and data
 
 Event metadata may be cached in browser local storage for about a day. Network requests stay in your browser; nothing is sent to the author or any third party beyond loading public parkrun data.
+
+When more than one of these event history panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.
