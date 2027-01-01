@@ -5,7 +5,7 @@ A collection of userscripts that enhance parkrun pages with extra statistics, vi
 [![CI/CD](https://github.com/johnsyweb/tampermonkey-parkrun/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/johnsyweb/tampermonkey-parkrun/actions/workflows/ci-cd.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
 
-These scripts work on parkrun event pages, parkrunner profiles, and results pages. Use them with any userscript manager, or as bookmarklets, to dig into results without leaving the parkrun site.
+These scripts work on parkrun event pages, parkrunner profiles, and results pages. Use them with any userscript manager, or as bookmarklets, to dig into results without leaving the parkrun site. When more than one all-results panel is installed, a tab strip shows one at a time.
 
 ## Getting started
 
@@ -56,7 +56,7 @@ Common commands:
 
 `mise` tasks: `bootstrap`, `setup`, `update`, `update-deps`, `build`, `server`, `test`, `screenshots`, `preview`, `docs-check`, `cibuild`.
 
-Source lives in `src/`. Default build uses Babel; opt-in esbuild bundling is configured in `scripts/userscript-build.config.js`. Each userscript must have a microsite description sidecar at `src/{slug}.description.md` (required by CI). Keep each script's `@description` header between 120 and 160 characters: it becomes the page's meta description, and search engines flag shorter ones.
+Source lives in `src/`. Default build uses Babel. Scripts that share `lib/panel-host.js` or `lib/p-index-core.js` are bundled with esbuild, as listed in `scripts/userscript-build.config.js`. Each userscript must have a microsite description sidecar at `src/{slug}.description.md` (required by CI). Keep each script's `@description` header between 120 and 160 characters: it becomes the page's meta description, and search engines flag shorter ones.
 
 Screenshots are committed under `docs/images/` (parkrun blocks automated capture from GitHub Actions). Regenerate with `mise run screenshots -- <script-name>` or `--force` for all. `docs:build`, `docs:serve`, and CI use committed images only.
 

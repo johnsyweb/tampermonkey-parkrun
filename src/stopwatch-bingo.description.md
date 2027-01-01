@@ -9,3 +9,5 @@ Each finish contributes the **seconds** portion of the finish time (00–59), fr
 A clock-style display of collected seconds. Segment length reflects how often each second appears. Click a segment for finish details.
 
 **Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava.
+
+When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.

@@ -11,3 +11,5 @@ The Wilson index value, a chart of how it grew with parkrun count, and a form to
 ## Privacy and data
 
 Fetched all-results HTML may be cached in `sessionStorage` for about an hour (with a stale fallback if a later fetch fails). Nothing is sent to the author or any third party.
+
+When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.

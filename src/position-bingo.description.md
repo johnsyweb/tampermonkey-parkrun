@@ -9,3 +9,5 @@ Each finish contributes the **last two digits** of the finish position (00–99)
 A 10×10 bingo grid. Click a completed square for a popup listing the finishes that landed on it.
 
 **Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava.
+
+When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.
