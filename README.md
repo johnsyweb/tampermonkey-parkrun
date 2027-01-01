@@ -84,7 +84,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Use conventional commits, keep changes f
 
 ## Releasing
 
-Push to `main` runs GitHub Actions CI/CD: audit, tests and lint, builds userscripts, updates `@version` fields via `scripts/update-version.js`, builds the Jekyll microsite from committed assets, and deploys to GitHub Pages. Do not run `update-version` locally (it requires `CI`/`GITHUB_ACTIONS`).
+Push to `main` runs GitHub Actions CI/CD: audit, tests and lint, builds userscripts, updates `@version` fields via `scripts/update-version.js`, builds the Jekyll microsite from committed assets, and deploys to GitHub Pages. The version commit is pushed with the `parkrun-userscripts-version-bump` GitHub App so it can land on `main` under the required-check ruleset. Do not run `update-version` locally (it requires `CI`/`GITHUB_ACTIONS`).
 
 ## License
 
