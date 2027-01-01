@@ -10,7 +10,7 @@ This is a lifetime collection: the seven weekdays can come from different weeks 
 
 ## What you see
 
-A Monday–Sunday strip with a progress summary (days completed, finishes so far, and a completion date when finished). Missing days are marked Needed.
+A Monday–Sunday strip with a progress summary (days completed, finishes so far, and a completion line such as `📅 Daily completed on 01/01/2027 (North Wollongong # 411)` when finished). Missing days are marked Needed.
 
 As each finish is read, its date in the All Results table is annotated with the weekday, for example `01/01/2027 (Friday)`. Day-first and US month-first dates are both recognised.
 

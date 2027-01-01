@@ -88,16 +88,19 @@ describe('daily challenge', () => {
       {
         eventName: 'Sandon Point',
         date: '13/07/2013',
+        eventNumber: '1',
         junior: false,
       },
       {
         eventName: 'Westerfolds juniors',
         date: '20/12/2026',
+        eventNumber: '1',
         junior: true,
       },
       {
         eventName: 'Coburg',
         date: '25/12/2026',
+        eventNumber: '1',
         junior: false,
       },
     ]);
@@ -116,6 +119,7 @@ describe('daily challenge', () => {
       date: '13/07/2013',
       junior: false,
     });
+    expect(data.completionEvent).toBeNull();
     expect(data.days.Monday.first.date).toBe('25/12/2017');
     expect(data.days.Monday.finishes).toHaveLength(2);
     expect(data.days.Friday.first.date).toBe('01/01/2027');
@@ -133,11 +137,12 @@ describe('daily challenge', () => {
       { eventName: 'Sandon Point', date: '25/12/2019', junior: false },
       { eventName: 'Sandon Point', date: '25/12/2022', junior: false },
       { eventName: 'North Wollongong', date: '25/12/2025', junior: false },
-      { eventName: 'North Wollongong', date: '01/01/2027', junior: false },
+      { eventName: 'North Wollongong', date: '01/01/2027', eventNumber: '411', junior: false },
     ]);
 
     expect(data.completedCount).toBe(7);
     expect(data.dateOfCompletion).toBe('01/01/2027');
+    expect(data.completionEvent).toBe('North Wollongong # 411');
     expect(data.fullWeeks).toBe(1);
     expect(data.days.Sunday.first.eventName).toBe('Sandon Point');
   });
@@ -194,7 +199,7 @@ describe('daily challenge', () => {
       <table id="results"><tbody><tr><td>summary</td></tr></tbody></table>
       <table id="results">
         <tbody>
-          <tr><td>North Wollongong</td><td>01/01/2027</td></tr>
+          <tr><td>North Wollongong</td><td>01/01/2027</td><td>411</td></tr>
           <tr><td>Sandon Point</td><td>25/12/2022</td></tr>
           <tr><td>North Wollongong</td><td>25/12/2025</td></tr>
           <tr><td>Sandon Point</td><td>25/12/2019</td></tr>
@@ -212,7 +217,9 @@ describe('daily challenge', () => {
     expect(panel).not.toBeNull();
     expect(panel.textContent).toContain('7 of 7');
     expect(panel.textContent).toContain('After 8 finishes');
-    expect(panel.textContent).toContain('Challenge completed on 01/01/2027');
+    expect(panel.textContent).toContain(
+      '📅 Daily completed on 01/01/2027 (North Wollongong # 411)'
+    );
     expect(panel.textContent).toContain('eligible 4–14 year olds only');
 
     const monday = panel.querySelector('button[aria-label^="Monday"]');

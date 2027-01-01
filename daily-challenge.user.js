@@ -139,7 +139,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     target.setAttribute('aria-label', "".concat(date, ", ").concat(weekday));
   }
   function finishFromRow(row, order) {
-    var _cells$0$querySelecto;
+    var _cells$0$querySelecto, _cells$;
     var cells = row.querySelectorAll('td');
     if (cells.length < 2) return null;
     var eventName = cells[0].textContent.trim();
@@ -148,9 +148,11 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     if (!eventName || !parsedDate) return null;
     annotateDateCell(cells[1], date, parsedDate);
     var eventUrl = ((_cells$0$querySelecto = cells[0].querySelector('a')) === null || _cells$0$querySelecto === void 0 ? void 0 : _cells$0$querySelecto.href) || '';
+    var eventNumber = ((_cells$ = cells[2]) === null || _cells$ === void 0 ? void 0 : _cells$.textContent.trim()) || '';
     return {
       eventName: eventName,
       date: date,
+      eventNumber: eventNumber,
       junior: isJuniorFinish(eventName, eventUrl)
     };
   }
@@ -175,9 +177,12 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       return days;
     }, {});
   }
+  function completionEventLabel(finish) {
+    return finish.eventNumber ? "".concat(finish.eventName, " # ").concat(finish.eventNumber) : finish.eventName;
+  }
   function calculateDailyChallenge(finishes) {
     var days = emptyDays();
-    var dateOfCompletion = null;
+    var completionFinish = null;
     var order = inferDateOrder(finishes.map(function (finish) {
       return finish.date;
     }));
@@ -187,10 +192,10 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       if (!days[weekday].first) {
         days[weekday].first = finish;
       }
-      if (!dateOfCompletion && WEEKDAYS.every(function (day) {
+      if (!completionFinish && WEEKDAYS.every(function (day) {
         return days[day].first;
       })) {
-        dateOfCompletion = finish.date;
+        completionFinish = finish;
       }
     });
     var completedCount = WEEKDAYS.filter(function (day) {
@@ -203,7 +208,8 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       days: days,
       completedCount: completedCount,
       fullWeeks: fullWeeks,
-      dateOfCompletion: dateOfCompletion,
+      dateOfCompletion: completionFinish ? completionFinish.date : null,
+      completionEvent: completionFinish ? completionEventLabel(completionFinish) : null,
       totalFinishes: finishes.length
     };
   }
@@ -264,7 +270,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
       var completedOn = document.createElement('div');
       completedOn.style.fontSize = mobile ? '0.9em' : '1em';
       completedOn.style.marginTop = '8px';
-      completedOn.textContent = "Challenge completed on ".concat(data.dateOfCompletion);
+      completedOn.textContent = "\uD83D\uDCC5 Daily completed on ".concat(data.dateOfCompletion, " (").concat(data.completionEvent, ")");
       stats.appendChild(completedOn);
     }
     return stats;

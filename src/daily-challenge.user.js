@@ -148,9 +148,11 @@
 
     annotateDateCell(cells[1], date, parsedDate);
     const eventUrl = cells[0].querySelector('a')?.href || '';
+    const eventNumber = cells[2]?.textContent.trim() || '';
     return {
       eventName,
       date,
+      eventNumber,
       junior: isJuniorFinish(eventName, eventUrl),
     };
   }
@@ -176,9 +178,13 @@
     }, {});
   }
 
+  function completionEventLabel(finish) {
+    return finish.eventNumber ? `${finish.eventName} # ${finish.eventNumber}` : finish.eventName;
+  }
+
   function calculateDailyChallenge(finishes) {
     const days = emptyDays();
-    let dateOfCompletion = null;
+    let completionFinish = null;
 
     const order = inferDateOrder(finishes.map((finish) => finish.date));
     finishes.forEach((finish) => {
@@ -187,8 +193,8 @@
       if (!days[weekday].first) {
         days[weekday].first = finish;
       }
-      if (!dateOfCompletion && WEEKDAYS.every((day) => days[day].first)) {
-        dateOfCompletion = finish.date;
+      if (!completionFinish && WEEKDAYS.every((day) => days[day].first)) {
+        completionFinish = finish;
       }
     });
 
@@ -199,7 +205,8 @@
       days,
       completedCount,
       fullWeeks,
-      dateOfCompletion,
+      dateOfCompletion: completionFinish ? completionFinish.date : null,
+      completionEvent: completionFinish ? completionEventLabel(completionFinish) : null,
       totalFinishes: finishes.length,
     };
   }
@@ -268,7 +275,7 @@
       const completedOn = document.createElement('div');
       completedOn.style.fontSize = mobile ? '0.9em' : '1em';
       completedOn.style.marginTop = '8px';
-      completedOn.textContent = `Challenge completed on ${data.dateOfCompletion}`;
+      completedOn.textContent = `📅 Daily completed on ${data.dateOfCompletion} (${data.completionEvent})`;
       stats.appendChild(completedOn);
     }
 
