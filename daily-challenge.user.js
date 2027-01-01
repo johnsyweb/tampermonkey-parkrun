@@ -78,13 +78,31 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     var tables = document.querySelectorAll('#results');
     return tables[tables.length - 1];
   }
+  function ensureWeekdayStyles() {
+    if (document.getElementById('daily-challenge-weekday-style')) return;
+    var style = document.createElement('style');
+    style.id = 'daily-challenge-weekday-style';
+    style.textContent = '.daily-challenge-weekday::after{content:" (" attr(data-daily-weekday) ")";white-space:nowrap;}';
+    document.head.appendChild(style);
+  }
+  function readFinishDate(dateCell) {
+    return (dateCell.querySelector('.format-date') || dateCell).textContent.trim();
+  }
+  function annotateDateCell(dateCell, date) {
+    var weekday = weekdayNameFromDate(date);
+    var target = dateCell.querySelector('a') || dateCell;
+    target.classList.add('daily-challenge-weekday');
+    target.dataset.dailyWeekday = weekday;
+    target.setAttribute('aria-label', "".concat(date, ", ").concat(weekday));
+  }
   function finishFromRow(row) {
     var _cells$0$querySelecto;
     var cells = row.querySelectorAll('td');
     if (cells.length < 2) return null;
     var eventName = cells[0].textContent.trim();
-    var date = cells[1].textContent.trim();
+    var date = readFinishDate(cells[1]);
     if (!eventName || !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(date)) return null;
+    annotateDateCell(cells[1], date);
     var eventUrl = ((_cells$0$querySelecto = cells[0].querySelector('a')) === null || _cells$0$querySelecto === void 0 ? void 0 : _cells$0$querySelecto.href) || '';
     return {
       eventName: eventName,
@@ -398,6 +416,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
   function initDailyChallenge() {
     var resultsTable = findResultsTable();
     if (!resultsTable) return;
+    ensureWeekdayStyles();
     var data = calculateDailyChallenge(extractFinishes(resultsTable));
     insertAfterTitle(createDailyContainer(data));
   }

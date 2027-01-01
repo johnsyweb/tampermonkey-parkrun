@@ -78,14 +78,36 @@
     return tables[tables.length - 1];
   }
 
+  function ensureWeekdayStyles() {
+    if (document.getElementById('daily-challenge-weekday-style')) return;
+    const style = document.createElement('style');
+    style.id = 'daily-challenge-weekday-style';
+    style.textContent =
+      '.daily-challenge-weekday::after{content:" (" attr(data-daily-weekday) ")";white-space:nowrap;}';
+    document.head.appendChild(style);
+  }
+
+  function readFinishDate(dateCell) {
+    return (dateCell.querySelector('.format-date') || dateCell).textContent.trim();
+  }
+
+  function annotateDateCell(dateCell, date) {
+    const weekday = weekdayNameFromDate(date);
+    const target = dateCell.querySelector('a') || dateCell;
+    target.classList.add('daily-challenge-weekday');
+    target.dataset.dailyWeekday = weekday;
+    target.setAttribute('aria-label', `${date}, ${weekday}`);
+  }
+
   function finishFromRow(row) {
     const cells = row.querySelectorAll('td');
     if (cells.length < 2) return null;
 
     const eventName = cells[0].textContent.trim();
-    const date = cells[1].textContent.trim();
+    const date = readFinishDate(cells[1]);
     if (!eventName || !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(date)) return null;
 
+    annotateDateCell(cells[1], date);
     const eventUrl = cells[0].querySelector('a')?.href || '';
     return {
       eventName,
@@ -436,6 +458,7 @@
     const resultsTable = findResultsTable();
     if (!resultsTable) return;
 
+    ensureWeekdayStyles();
     const data = calculateDailyChallenge(extractFinishes(resultsTable));
     insertAfterTitle(createDailyContainer(data));
   }

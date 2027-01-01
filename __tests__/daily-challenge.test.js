@@ -197,6 +197,45 @@ describe('daily challenge', () => {
     expect(document.getElementById('daily-challenge-popup')).toBeNull();
   });
 
+  test('initDailyChallenge annotates processed result dates with the weekday', () => {
+    document.body.innerHTML = `
+      <h2>Nikki MCCARTHY HICKS (A469249)</h2>
+      <table id="results">
+        <tbody>
+          <tr>
+            <td><a href="https://www.parkrun.com.au/northwollongong/results/">North Wollongong</a></td>
+            <td><a href="https://www.parkrun.com.au/northwollongong/results/411/"><span class="format-date">01/01/2027</span></a></td>
+          </tr>
+          <tr>
+            <td>Sandon Point</td>
+            <td>13/07/2013</td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+
+    initDailyChallenge();
+
+    const table = findResultsTable();
+    const fridayLink = table.querySelector('.format-date').parentElement;
+    expect(fridayLink.dataset.dailyWeekday).toBe('Friday');
+    expect(fridayLink.getAttribute('aria-label')).toBe('01/01/2027, Friday');
+    expect(fridayLink.textContent.trim()).toBe('01/01/2027');
+
+    const saturdayCell = table.querySelectorAll('tr')[1].querySelectorAll('td')[1];
+    expect(saturdayCell.dataset.dailyWeekday).toBe('Saturday');
+    expect(saturdayCell.getAttribute('aria-label')).toBe('13/07/2013, Saturday');
+    expect(saturdayCell.textContent.trim()).toBe('13/07/2013');
+
+    initDailyChallenge();
+    expect(fridayLink.dataset.dailyWeekday).toBe('Friday');
+    expect(fridayLink.getAttribute('aria-label')).toBe('01/01/2027, Friday');
+    expect(extractFinishes(table).map((finish) => finish.date)).toEqual([
+      '13/07/2013',
+      '01/01/2027',
+    ]);
+  });
+
   test('initDailyChallenge marks missing weekdays as Needed', () => {
     document.body.innerHTML = `
       <h2>Anne JOHNS (A4100252)</h2>
