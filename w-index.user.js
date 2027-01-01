@@ -55,6 +55,20 @@
       var HOUSE_BACKGROUND = "#2b223d";
       var HOUSE_ACCENT = "#FFA300";
       var HOUSE_TEXT = "#e0e0e0";
+      function findInsertionPoint() {
+        const heading = document.querySelector("h2");
+        if (!heading) {
+          return null;
+        }
+        let sibling = heading.nextElementSibling;
+        while (sibling) {
+          if (sibling.tagName === "H3") {
+            return sibling;
+          }
+          sibling = sibling.nextElementSibling;
+        }
+        return heading;
+      }
       function attachPanel(element, { id, label, insertionPoint, storageKey }) {
         if (!element || !insertionPoint || !insertionPoint.parentNode) {
           return;
@@ -257,7 +271,8 @@
         panel.dispatchEvent(new Event("parkrun-panel-shown"));
       }
       module.exports = {
-        attachPanel
+        attachPanel,
+        findInsertionPoint
       };
     }
   });
@@ -267,7 +282,7 @@
     "src/w-index.user.js"(exports, module) {
       (function() {
         "use strict";
-        const { attachPanel } = require_panel_host();
+        const { attachPanel, findInsertionPoint } = require_panel_host();
         function findResultsTable(document2, columnCount = 7) {
           const tables = document2.querySelectorAll('[id="results"]');
           let matchingTable = null;
@@ -717,7 +732,7 @@
             attachPanel(container, {
               id: "w-index-display",
               label: "Wilson",
-              insertionPoint: h2Element,
+              insertionPoint: findInsertionPoint(),
               storageKey: "parkrun-all-results-selected-panel"
             });
           }

@@ -55,6 +55,20 @@
       var HOUSE_BACKGROUND = "#2b223d";
       var HOUSE_ACCENT = "#FFA300";
       var HOUSE_TEXT = "#e0e0e0";
+      function findInsertionPoint() {
+        const heading = document.querySelector("h2");
+        if (!heading) {
+          return null;
+        }
+        let sibling = heading.nextElementSibling;
+        while (sibling) {
+          if (sibling.tagName === "H3") {
+            return sibling;
+          }
+          sibling = sibling.nextElementSibling;
+        }
+        return heading;
+      }
       function attachPanel(element, { id, label, insertionPoint, storageKey }) {
         if (!element || !insertionPoint || !insertionPoint.parentNode) {
           return;
@@ -257,7 +271,8 @@
         panel.dispatchEvent(new Event("parkrun-panel-shown"));
       }
       module.exports = {
-        attachPanel
+        attachPanel,
+        findInsertionPoint
       };
     }
   });
@@ -267,7 +282,7 @@
     "src/daily-challenge.user.js"(exports, module) {
       (function() {
         "use strict";
-        const { attachPanel } = require_panel_host();
+        const { attachPanel, findInsertionPoint } = require_panel_host();
         const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
         const JS_WEEKDAYS = [
           "Sunday",
@@ -669,7 +684,7 @@
           attachPanel(createDailyContainer(data), {
             id: "daily-challenge-display",
             label: "Daily",
-            insertionPoint: document.querySelector("h2"),
+            insertionPoint: findInsertionPoint(),
             storageKey: "parkrun-all-results-selected-panel"
           });
         }

@@ -55,6 +55,20 @@
       var HOUSE_BACKGROUND = "#2b223d";
       var HOUSE_ACCENT = "#FFA300";
       var HOUSE_TEXT = "#e0e0e0";
+      function findInsertionPoint() {
+        const heading = document.querySelector("h2");
+        if (!heading) {
+          return null;
+        }
+        let sibling = heading.nextElementSibling;
+        while (sibling) {
+          if (sibling.tagName === "H3") {
+            return sibling;
+          }
+          sibling = sibling.nextElementSibling;
+        }
+        return heading;
+      }
       function attachPanel(element, { id, label, insertionPoint, storageKey }) {
         if (!element || !insertionPoint || !insertionPoint.parentNode) {
           return;
@@ -257,7 +271,8 @@
         panel.dispatchEvent(new Event("parkrun-panel-shown"));
       }
       module.exports = {
-        attachPanel
+        attachPanel,
+        findInsertionPoint
       };
     }
   });
@@ -265,7 +280,7 @@
   // src/compass-challenge.user.js
   (function() {
     "use strict";
-    const { attachPanel } = require_panel_host();
+    const { attachPanel, findInsertionPoint } = require_panel_host();
     const STYLES = {
       backgroundColor: "#2b223d",
       accentColor: "#FFA300",
@@ -638,7 +653,7 @@
       attachPanel(compassContainer, {
         id: "compass-challenge",
         label: "Compass",
-        insertionPoint: document.querySelector("h2"),
+        insertionPoint: findInsertionPoint(),
         storageKey: "parkrun-all-results-selected-panel"
       });
     }

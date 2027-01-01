@@ -264,6 +264,20 @@
       var HOUSE_BACKGROUND = "#2b223d";
       var HOUSE_ACCENT = "#FFA300";
       var HOUSE_TEXT = "#e0e0e0";
+      function findInsertionPoint() {
+        const heading = document.querySelector("h2");
+        if (!heading) {
+          return null;
+        }
+        let sibling = heading.nextElementSibling;
+        while (sibling) {
+          if (sibling.tagName === "H3") {
+            return sibling;
+          }
+          sibling = sibling.nextElementSibling;
+        }
+        return heading;
+      }
       function attachPanel(element, { id, label, insertionPoint, storageKey }) {
         if (!element || !insertionPoint || !insertionPoint.parentNode) {
           return;
@@ -466,7 +480,8 @@
         panel.dispatchEvent(new Event("parkrun-panel-shown"));
       }
       module.exports = {
-        attachPanel
+        attachPanel,
+        findInsertionPoint
       };
     }
   });
@@ -481,7 +496,7 @@
           groupFinishesByEvent,
           parseDateDdMmYyyy
         } = require_p_index_core();
-        const { attachPanel } = require_panel_host();
+        const { attachPanel, findInsertionPoint } = require_panel_host();
         function getResponsiveConfig() {
           const mobileConfig = {
             isMobile: true,
@@ -579,7 +594,7 @@
           attachPanel(pIndexElement, {
             id: "p-index-display",
             label: "p-index",
-            insertionPoint: h2Element,
+            insertionPoint: findInsertionPoint(),
             storageKey: "parkrun-all-results-selected-panel"
           });
           const sizeSquare = () => {
