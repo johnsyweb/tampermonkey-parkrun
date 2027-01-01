@@ -49,6 +49,7 @@
     groupFinishesByEvent,
     parseDateDdMmYyyy,
   } = require('../lib/p-index-core');
+  const { attachPanel } = require('../lib/panel-host');
 
   function getResponsiveConfig() {
     const mobileConfig = {
@@ -160,16 +161,28 @@
     pIndexElement.appendChild(eventList);
 
     addDownloadButton(pIndexElement);
-    h2Element.parentNode.insertBefore(pIndexElement, h2Element.nextSibling);
+    attachPanel(pIndexElement, {
+      id: 'p-index-display',
+      label: 'p-index',
+      insertionPoint: h2Element,
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
 
-    if (!responsive.isMobile) {
-      setTimeout(() => {
-        const rect = pIndexElement.getBoundingClientRect();
-        const maxDimension = Math.max(rect.width, rect.height);
-        pIndexElement.style.width = maxDimension + 'px';
-        pIndexElement.style.height = maxDimension + 'px';
-      }, 0);
-    }
+    const sizeSquare = () => {
+      if (responsive.isMobile || pIndexElement.hidden) {
+        return;
+      }
+      const rect = pIndexElement.getBoundingClientRect();
+      const maxDimension = Math.max(rect.width, rect.height);
+      if (!maxDimension) {
+        return;
+      }
+      pIndexElement.style.width = maxDimension + 'px';
+      pIndexElement.style.height = maxDimension + 'px';
+    };
+
+    pIndexElement.addEventListener('parkrun-panel-shown', sizeSquare);
+    setTimeout(sizeSquare, 0);
   }
 
   function addDownloadButton(container) {

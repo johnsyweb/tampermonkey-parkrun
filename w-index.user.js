@@ -38,615 +38,700 @@
 // ==/UserScript==
 // DO NOT EDIT - generated from src/ by scripts/build-scripts.js
 
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var r, e, o = "function" == typeof Symbol ? Symbol : {}, n = o.iterator || "@@iterator", a = o.toStringTag || "@@toStringTag"; function i(o, n, a, i) { var u = n && n.prototype instanceof Generator ? n : Generator, f = Object.create(u.prototype); return _regeneratorDefine2(f, "_invoke", function (t, o, n) { var a, i, u, f = 0, p = n || [], y = !1, G = { p: 0, n: 0, v: r, a: l, f: l.bind(r, 4), d: function d(t, e) { return a = t, i = 0, u = r, G.n = e, c; } }; function l(t, o) { for (i = t, u = o, e = 0; !y && f && !n && e < p.length; e++) { var n, a = p[e], l = G.p, F = a[2]; t > 3 ? (n = F === o) && (u = a[(i = a[4]) ? 5 : (i = 3, 3)], a[4] = a[5] = r) : a[0] <= l && ((n = t < 2 && l < a[1]) ? (i = 0, G.v = o, G.n = a[1]) : l < F && (n = t < 3 || a[0] > o || o > F) && (a[4] = t, a[5] = o, G.n = F, i = 0)); } if (n || t > 1) return c; throw y = !0, o; } return function (n, p, F) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && l(p, F), i = p, u = F; (e = i < 2 ? r : u) || !y;) { a || (i ? (i > 1 && (G.n = i < 3 ? -1 : u), l(i, u)) : G.v = u); try { if (f = 2, a) { if (i || (n = "next"), e = a[n]) { if (!(e = e.call(a, u))) throw TypeError("iterator result is not an object"); if (!e.done) return e; u = e.value, i < 2 && (i = 0); } else 1 === i && (e = a.return) && e.call(a), i < 2 && (u = TypeError("The iterator does not provide a '" + n + "' method"), i = 1); a = r; } else if ((e = (y = G.n < 0) ? u : t.call(o, G)) !== c) break; } catch (t) { a = r, i = 1, u = t; } finally { f = 1; } } return { value: e, done: y }; }; }(o, a, i), !0), f; } var c = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} e = Object.getPrototypeOf; var u = [][n] ? e(e([][n]())) : (_regeneratorDefine2(e = {}, n, function () { return this; }), e), f = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(u); function p(r) { return Object.setPrototypeOf ? Object.setPrototypeOf(r, GeneratorFunctionPrototype) : (r.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(r, a, "GeneratorFunction")), r.prototype = Object.create(f), r; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(f, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, a, "GeneratorFunction"), _regeneratorDefine2(f), _regeneratorDefine2(f, a, "Generator"), _regeneratorDefine2(f, n, function () { return this; }), _regeneratorDefine2(f, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: p }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function _callSpread(a, e, l) { return a.apply(e, l); }
-function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
-function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, u, i = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { i = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: i = !1 }; }, e: function e(r) { a = !0, u = r; }, f: function f() { try { i || null == _n.return || _n.return(); } finally { if (a) throw u; } } }; }
-function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
-
-(function () {
-  'use strict';
-
-  /**
-   * Finds the last results table with a specified number of columns
-   * @param {Document} document - The document object to search in
-   * @param {number} [columnCount=7] - Required number of columns
-   * @returns {HTMLTableElement|null} The matching table or null if not found
-   */
-  function findResultsTable(document) {
-    var columnCount = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 7;
-    var tables = document.querySelectorAll('[id="results"]');
-    var matchingTable = null;
-    var _iterator = _createForOfIteratorHelper(tables),
-      _step;
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = (cb, mod) => function __require() {
     try {
-      for (_iterator.s(); !(_step = _iterator.n()).done;) {
-        var table = _step.value;
-        var firstRow = table.querySelector('tr');
-        if (firstRow) {
-          var columns = firstRow.querySelectorAll('th, td').length;
-          if (columns === columnCount) {
-            matchingTable = table;
-            break;
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
+  };
+
+  // lib/panel-host.js
+  var require_panel_host = __commonJS({
+    "lib/panel-host.js"(exports, module) {
+      var HOST_ID = "parkrun-panel-host";
+      var HOUSE_BACKGROUND = "#2b223d";
+      var HOUSE_ACCENT = "#FFA300";
+      var HOUSE_TEXT = "#e0e0e0";
+      function attachPanel(element, { id, label, insertionPoint, storageKey }) {
+        if (!element || !insertionPoint || !insertionPoint.parentNode) {
+          return;
+        }
+        element.id = id;
+        element.dataset.parkrunPanel = id;
+        element.dataset.parkrunPanelLabel = label;
+        element.dataset.parkrunPanelStorage = storageKey;
+        if (!element.parentNode) {
+          insertionPoint.parentNode.insertBefore(element, insertionPoint.nextSibling);
+        }
+        refreshPanelHost(insertionPoint, storageKey);
+      }
+      function refreshPanelHost(insertionPoint, storageKey) {
+        const panels = markedPanels(storageKey);
+        if (!panels.length) {
+          return;
+        }
+        const host = ensureHost(insertionPoint, storageKey);
+        panels.forEach((panel) => host.appendChild(panel));
+        host.style.maxWidth = widestMaxWidth(panels);
+        renderHost(host, panels, storageKey);
+      }
+      function markedPanels(storageKey) {
+        return [...document.querySelectorAll("[data-parkrun-panel]")].filter((panel) => panel.dataset.parkrunPanelStorage === storageKey).sort(
+          (left, right) => left.dataset.parkrunPanelLabel.localeCompare(right.dataset.parkrunPanelLabel, void 0, {
+            sensitivity: "base"
+          })
+        );
+      }
+      function ensureHost(insertionPoint, storageKey) {
+        const existing = document.getElementById(HOST_ID);
+        if (existing) {
+          return existing;
+        }
+        const host = document.createElement("div");
+        host.id = HOST_ID;
+        host.dataset.parkrunPanelStorage = storageKey;
+        host.style.width = "100%";
+        host.style.marginLeft = "auto";
+        host.style.marginRight = "auto";
+        insertionPoint.parentNode.insertBefore(host, insertionPoint.nextSibling);
+        return host;
+      }
+      function widestMaxWidth(panels) {
+        const widths = panels.map((panel) => panel.style.maxWidth).filter((value) => value.endsWith("px")).map((value) => Number.parseInt(value, 10));
+        return widths.length ? `${Math.max(...widths)}px` : "none";
+      }
+      function renderHost(host, panels, storageKey) {
+        const selectedId = selectedPanelId(panels, storageKey);
+        syncTabList(host, panels, selectedId, storageKey);
+        panels.forEach((panel) => {
+          const selected = panel.id === selectedId;
+          setPanelVisible(panel, selected);
+          if (panels.length > 1) {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `${panel.id}-tab`);
+          } else {
+            panel.removeAttribute("role");
+            panel.removeAttribute("aria-labelledby");
           }
+          if (selected) {
+            showPanel(panel);
+          }
+        });
+      }
+      function syncTabList(host, panels, selectedId, storageKey) {
+        const existing = host.querySelector('[role="tablist"]');
+        const currentIds = existing ? [...existing.querySelectorAll('[role="tab"]')].map((tab) => tab.getAttribute("aria-controls")) : [];
+        const nextIds = panels.map((panel) => panel.id);
+        const sameTabs = panels.length > 1 && currentIds.length === nextIds.length && currentIds.every((id, index) => id === nextIds[index]);
+        if (panels.length < 2) {
+          existing == null ? void 0 : existing.remove();
+          return;
+        }
+        if (!sameTabs) {
+          existing == null ? void 0 : existing.remove();
+          host.insertBefore(createTabList(panels, selectedId, storageKey), host.firstChild);
+          return;
+        }
+        [...existing.querySelectorAll('[role="tab"]')].forEach((tab) => {
+          const selected = tab.getAttribute("aria-controls") === selectedId;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          styleTab(tab, selected);
+        });
+      }
+      function selectedPanelId(panels, storageKey) {
+        const storedId = localStorage.getItem(storageKey);
+        return panels.some((panel) => panel.id === storedId) ? storedId : panels[0].id;
+      }
+      function createTabList(panels, selectedId, storageKey) {
+        const tabList = document.createElement("div");
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute("aria-label", "Installed parkrun panels");
+        tabList.style.display = "flex";
+        tabList.style.flexWrap = "wrap";
+        tabList.style.gap = "8px";
+        tabList.style.justifyContent = "center";
+        tabList.style.margin = "12px auto";
+        panels.forEach((panel) => {
+          tabList.appendChild(createTab(panel, panel.id === selectedId, panels, storageKey));
+        });
+        tabList.addEventListener("keydown", (event) => {
+          onTabKey(event, tabList, panels, storageKey);
+        });
+        return tabList;
+      }
+      function createTab(panel, selected, panels, storageKey) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.id = `${panel.id}-tab`;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+        tab.textContent = panel.dataset.parkrunPanelLabel;
+        styleTab(tab, selected);
+        tab.addEventListener("click", () => {
+          var _a;
+          selectPanel(panels, panel.id, storageKey);
+          (_a = document.getElementById(tab.id)) == null ? void 0 : _a.focus();
+        });
+        tab.addEventListener("focus", () => {
+          tab.style.outline = `2px solid ${HOUSE_ACCENT}`;
+          tab.style.outlineOffset = "2px";
+        });
+        tab.addEventListener("blur", () => {
+          tab.style.outline = "none";
+        });
+        return tab;
+      }
+      function styleTab(tab, selected) {
+        tab.style.backgroundColor = selected ? HOUSE_ACCENT : HOUSE_BACKGROUND;
+        tab.style.color = selected ? HOUSE_BACKGROUND : HOUSE_TEXT;
+        tab.style.border = `1px solid ${HOUSE_ACCENT}`;
+        tab.style.borderRadius = "4px";
+        tab.style.padding = "6px 12px";
+        tab.style.cursor = "pointer";
+        tab.style.fontWeight = "bold";
+      }
+      function onTabKey(event, tabList, panels, storageKey) {
+        var _a;
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+        const currentIndex = tabs.indexOf(event.target);
+        if (currentIndex < 0) {
+          return;
+        }
+        const nextIndex = nextTabIndex(event.key, currentIndex, tabs.length);
+        if (nextIndex === null) {
+          return;
+        }
+        event.preventDefault();
+        selectPanel(panels, panels[nextIndex].id, storageKey);
+        (_a = document.getElementById(`${panels[nextIndex].id}-tab`)) == null ? void 0 : _a.focus();
+      }
+      function nextTabIndex(key, currentIndex, count) {
+        if (key === "ArrowRight") {
+          return (currentIndex + 1) % count;
+        }
+        if (key === "ArrowLeft") {
+          return (currentIndex - 1 + count) % count;
+        }
+        if (key === "Home") {
+          return 0;
+        }
+        if (key === "End") {
+          return count - 1;
+        }
+        return null;
+      }
+      function selectPanel(panels, panelId, storageKey) {
+        localStorage.setItem(storageKey, panelId);
+        const host = document.getElementById(HOST_ID);
+        if (host) {
+          renderHost(host, panels, storageKey);
         }
       }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-    return matchingTable;
-  }
-  function extractEventDetails(table) {
-    var rows = Array.from(table.querySelectorAll('tbody > tr'));
-    return rows.reverse().map(function (row) {
-      var eventName = row.querySelector('td:nth-child(1)').textContent.trim();
-      var eventDate = row.querySelector('td:nth-child(2)').textContent.trim();
-      var eventNumber = row.querySelector('td:nth-child(3)').textContent.trim();
-      return {
-        eventName: eventName,
-        eventDate: eventDate,
-        eventNumber: parseInt(eventNumber, 10)
+      function setPanelVisible(panel, visible) {
+        if (visible) {
+          panel.hidden = false;
+          panel.removeAttribute("aria-hidden");
+          panel.style.display = panel.dataset.parkrunPanelDisplay || "";
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(panel.dataset, "parkrunPanelDisplay")) {
+          panel.dataset.parkrunPanelDisplay = panel.style.display;
+        }
+        panel.hidden = true;
+        panel.setAttribute("aria-hidden", "true");
+        panel.style.display = "none";
+      }
+      function showPanel(panel) {
+        panel.querySelectorAll("canvas").forEach((canvas) => {
+          var _a, _b, _c;
+          (_c = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas)) == null ? void 0 : _c.resize();
+        });
+        panel.dispatchEvent(new Event("parkrun-panel-shown"));
+      }
+      module.exports = {
+        attachPanel
       };
-    });
-  }
+    }
+  });
 
-  /**
-   * Calculates the Wilson index, which represents the highest consecutive number of parkrun events
-   * completed starting from 1. It iterates through the sorted event numbers and increments the index
-   * as long as the next event number matches the expected value.
-   *
-   * @param {Array} events - An array of event objects containing event numbers.
-   * @returns {number} The calculated Wilson index.
-   */
-  function calculateWilsonIndex(events) {
-    var wilsonIndex = 0;
-    var eventNumbers = events.map(function (e) {
-      return e.eventNumber;
-    }).sort(function (a, b) {
-      return a - b;
-    });
-    var _iterator2 = _createForOfIteratorHelper(eventNumbers),
-      _step2;
-    try {
-      for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-        var eventNumber = _step2.value;
-        if (eventNumber >= wilsonIndex + 2) {
-          break;
-        } else if (eventNumber === wilsonIndex + 1) {
-          wilsonIndex++;
+  // src/w-index.user.js
+  var require_w_index_user = __commonJS({
+    "src/w-index.user.js"(exports, module) {
+      (function() {
+        "use strict";
+        const { attachPanel } = require_panel_host();
+        function findResultsTable(document2, columnCount = 7) {
+          const tables = document2.querySelectorAll('[id="results"]');
+          let matchingTable = null;
+          for (const table of tables) {
+            const firstRow = table.querySelector("tr");
+            if (firstRow) {
+              const columns = firstRow.querySelectorAll("th, td").length;
+              if (columns === columnCount) {
+                matchingTable = table;
+                break;
+              }
+            }
+          }
+          return matchingTable;
         }
-      }
-    } catch (err) {
-      _iterator2.e(err);
-    } finally {
-      _iterator2.f();
-    }
-    return wilsonIndex;
-  }
-  function calculateWilsonIndexOverTime(events) {
-    var wilsonIndices = [];
-    for (var i = 0; i < events.length; i++) {
-      var subset = events.slice(0, i + 1);
-      var parkruns = i + 1;
-      var event = "".concat(events[i].eventName, " # ").concat(events[i].eventNumber, " on ").concat(events[i].eventDate);
-      var wilsonIndex = calculateWilsonIndex(subset);
-      wilsonIndices.push({
-        parkruns: parkruns,
-        event: event,
-        wilsonIndex: wilsonIndex
-      });
-    }
-    return wilsonIndices;
-  }
-  function getResponsiveConfig() {
-    var mobileConfig = {
-      isMobile: true,
-      spacing: {
-        small: '10px',
-        medium: '15px'
-      },
-      container: {
-        padding: '10px',
-        marginTop: '10px'
-      },
-      typography: {
-        wilsonIndex: '1.2em',
-        input: '16px',
-        button: '16px'
-      },
-      chart: {
-        height: '250px',
-        fonts: {
-          title: 14,
-          axisTitle: 12,
-          axisTicks: 10,
-          legend: 11,
-          tooltipTitle: 12,
-          tooltipBody: 11
-        }
-      },
-      form: {
-        marginBottom: '10px',
-        input: {
-          width: 'calc(100% - 20px)',
-          maxWidth: '300px',
-          padding: '8px',
-          marginRight: '0'
-        },
-        button: {
-          padding: '8px 15px',
-          width: 'calc(100% - 20px)',
-          maxWidth: '300px'
-        },
-        layout: {
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '10px',
-          alignItems: 'center'
-        }
-      }
-    };
-    var desktopConfig = {
-      isMobile: false,
-      spacing: {
-        small: '20px',
-        medium: '20px'
-      },
-      container: {
-        padding: '20px',
-        marginTop: '20px'
-      },
-      typography: {
-        wilsonIndex: '1.5em',
-        input: 'inherit',
-        button: 'inherit'
-      },
-      chart: {
-        height: '300px',
-        fonts: {
-          title: 16,
-          axisTitle: 14,
-          axisTicks: 12,
-          legend: 12,
-          tooltipTitle: 14,
-          tooltipBody: 12
-        }
-      },
-      form: {
-        marginBottom: '20px',
-        input: {
-          width: '300px',
-          maxWidth: '300px',
-          padding: '5px',
-          marginRight: '10px'
-        },
-        button: {
-          padding: '5px 10px',
-          width: 'auto',
-          maxWidth: 'none'
-        },
-        layout: {
-          display: 'block',
-          flexDirection: 'row',
-          gap: '0',
-          alignItems: 'flex-start'
-        }
-      }
-    };
-    var isMobile = window.innerWidth < 768;
-    return isMobile ? mobileConfig : desktopConfig;
-  }
-  function createWilsonGraph(indices, container, athleteInfo) {
-    var responsive = getResponsiveConfig();
-    var chartContainer = document.createElement('div');
-    chartContainer.style.width = '100%';
-    chartContainer.style.maxWidth = '100%';
-    chartContainer.style.height = responsive.chart.height;
-    chartContainer.style.position = 'relative';
-    chartContainer.style.boxSizing = 'border-box';
-    chartContainer.style.overflow = 'hidden';
-    var canvas = document.createElement('canvas');
-    chartContainer.appendChild(canvas);
-    container.appendChild(chartContainer);
-    var ctx = canvas.getContext('2d');
-    // eslint-disable-next-line no-undef
-    var chart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: indices.map(function (i) {
-          return i.parkruns;
-        }),
-        datasets: [{
-          label: athleteInfo,
-          data: indices.map(function (i) {
+        function extractEventDetails(table) {
+          const rows = Array.from(table.querySelectorAll("tbody > tr"));
+          return rows.reverse().map((row) => {
+            const eventName = row.querySelector("td:nth-child(1)").textContent.trim();
+            const eventDate = row.querySelector("td:nth-child(2)").textContent.trim();
+            const eventNumber = row.querySelector("td:nth-child(3)").textContent.trim();
             return {
+              eventName,
+              eventDate,
+              eventNumber: parseInt(eventNumber, 10)
+            };
+          });
+        }
+        function calculateWilsonIndex(events) {
+          let wilsonIndex = 0;
+          const eventNumbers = events.map((e) => e.eventNumber).sort((a, b) => a - b);
+          for (const eventNumber of eventNumbers) {
+            if (eventNumber >= wilsonIndex + 2) {
+              break;
+            } else if (eventNumber === wilsonIndex + 1) {
+              wilsonIndex++;
+            }
+          }
+          return wilsonIndex;
+        }
+        function calculateWilsonIndexOverTime(events) {
+          const wilsonIndices = [];
+          for (let i = 0; i < events.length; i++) {
+            const subset = events.slice(0, i + 1);
+            const parkruns = i + 1;
+            const event = `${events[i].eventName} # ${events[i].eventNumber} on ${events[i].eventDate}`;
+            const wilsonIndex = calculateWilsonIndex(subset);
+            wilsonIndices.push({ parkruns, event, wilsonIndex });
+          }
+          return wilsonIndices;
+        }
+        function getResponsiveConfig() {
+          const mobileConfig = {
+            isMobile: true,
+            spacing: {
+              small: "10px",
+              medium: "15px"
+            },
+            container: {
+              padding: "10px",
+              marginTop: "10px"
+            },
+            typography: {
+              wilsonIndex: "1.2em",
+              input: "16px",
+              button: "16px"
+            },
+            chart: {
+              height: "250px",
+              fonts: {
+                title: 14,
+                axisTitle: 12,
+                axisTicks: 10,
+                legend: 11,
+                tooltipTitle: 12,
+                tooltipBody: 11
+              }
+            },
+            form: {
+              marginBottom: "10px",
+              input: {
+                width: "calc(100% - 20px)",
+                maxWidth: "300px",
+                padding: "8px",
+                marginRight: "0"
+              },
+              button: {
+                padding: "8px 15px",
+                width: "calc(100% - 20px)",
+                maxWidth: "300px"
+              },
+              layout: {
+                display: "flex",
+                flexDirection: "column",
+                gap: "10px",
+                alignItems: "center"
+              }
+            }
+          };
+          const desktopConfig = {
+            isMobile: false,
+            spacing: {
+              small: "20px",
+              medium: "20px"
+            },
+            container: {
+              padding: "20px",
+              marginTop: "20px"
+            },
+            typography: {
+              wilsonIndex: "1.5em",
+              input: "inherit",
+              button: "inherit"
+            },
+            chart: {
+              height: "300px",
+              fonts: {
+                title: 16,
+                axisTitle: 14,
+                axisTicks: 12,
+                legend: 12,
+                tooltipTitle: 14,
+                tooltipBody: 12
+              }
+            },
+            form: {
+              marginBottom: "20px",
+              input: {
+                width: "300px",
+                maxWidth: "300px",
+                padding: "5px",
+                marginRight: "10px"
+              },
+              button: {
+                padding: "5px 10px",
+                width: "auto",
+                maxWidth: "none"
+              },
+              layout: {
+                display: "block",
+                flexDirection: "row",
+                gap: "0",
+                alignItems: "flex-start"
+              }
+            }
+          };
+          const isMobile = window.innerWidth < 768;
+          return isMobile ? mobileConfig : desktopConfig;
+        }
+        function createWilsonGraph(indices, container, athleteInfo) {
+          const responsive = getResponsiveConfig();
+          const chartContainer = document.createElement("div");
+          chartContainer.style.width = "100%";
+          chartContainer.style.maxWidth = "100%";
+          chartContainer.style.height = responsive.chart.height;
+          chartContainer.style.position = "relative";
+          chartContainer.style.boxSizing = "border-box";
+          chartContainer.style.overflow = "hidden";
+          const canvas = document.createElement("canvas");
+          chartContainer.appendChild(canvas);
+          container.appendChild(chartContainer);
+          const ctx = canvas.getContext("2d");
+          const chart = new Chart(ctx, {
+            type: "line",
+            data: {
+              labels: indices.map((i) => i.parkruns),
+              datasets: [
+                {
+                  label: athleteInfo,
+                  data: indices.map((i) => ({
+                    x: i.parkruns,
+                    y: i.wilsonIndex,
+                    event: i.event
+                  })),
+                  borderColor: getDatasetColor(0),
+                  backgroundColor: "#2b223d"
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  title: {
+                    display: true,
+                    text: "Wilson Index",
+                    font: {
+                      size: responsive.chart.fonts.axisTitle
+                    }
+                  },
+                  ticks: {
+                    font: {
+                      size: responsive.chart.fonts.axisTicks
+                    }
+                  },
+                  suggestedMax: Math.ceil(Math.max(...indices.map((i) => i.wilsonIndex)) * 1.1)
+                  // Add 10% padding
+                },
+                x: {
+                  title: {
+                    display: true,
+                    text: "parkruns",
+                    font: {
+                      size: responsive.chart.fonts.axisTitle
+                    }
+                  },
+                  ticks: {
+                    font: {
+                      size: responsive.chart.fonts.axisTicks
+                    }
+                  },
+                  min: 0,
+                  suggestedMax: Math.ceil(indices.length * 1.1)
+                  // Initial padding
+                }
+              },
+              plugins: {
+                title: {
+                  display: true,
+                  text: "Wilson Index Progress",
+                  font: {
+                    size: responsive.chart.fonts.title
+                  }
+                },
+                legend: {
+                  labels: {
+                    font: {
+                      size: responsive.chart.fonts.legend
+                    }
+                  }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function(context) {
+                      const point = context.raw;
+                      return [`Wilson Index: ${point.y}`, `Event: ${point.event}`];
+                    }
+                  },
+                  titleFont: {
+                    size: responsive.chart.fonts.tooltipTitle
+                  },
+                  bodyFont: {
+                    size: responsive.chart.fonts.tooltipBody
+                  }
+                }
+              }
+            }
+          });
+          return chart;
+        }
+        async function fetchWithCache(uri, cacheKey, cacheTtlMs = 60 * 60 * 1e3) {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) {
+            const { data, timestamp } = JSON.parse(cached);
+            const isFresh = Date.now() - timestamp < cacheTtlMs;
+            if (isFresh) {
+              return data;
+            }
+          }
+          return fetch(uri).then((response) => {
+            if (!response.ok) {
+              throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
+            }
+            return response.text();
+          }).then((text) => {
+            sessionStorage.setItem(
+              cacheKey,
+              JSON.stringify({
+                data: text,
+                timestamp: Date.now()
+              })
+            );
+            return text;
+          }).catch((error) => {
+            console.error(`Error fetching ${uri}:`, error);
+            if (cached) {
+              console.warn("Using stale cached data after fetch failure");
+              return JSON.parse(cached).data;
+            }
+            throw error;
+          });
+        }
+        async function fetchFriendResults(athleteId) {
+          const cacheKey = `parkrunner_${athleteId}_all`;
+          const uri = `${window.location.origin}/parkrunner/${athleteId}/all/`;
+          const text = await fetchWithCache(uri, cacheKey);
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(text, "text/html");
+          const table = findResultsTable(doc);
+          if (!table) {
+            console.error("Friend results table not found");
+            return null;
+          }
+          const h2Element = doc.querySelector("h2");
+          if (!h2Element) {
+            console.error("Friend H2 element not found");
+            return null;
+          }
+          const friendInfo = extractAthleteInfo(h2Element);
+          if (!friendInfo) {
+            console.error("Could not extract friend athlete info");
+            return null;
+          }
+          const friendEvents = extractEventDetails(table);
+          const friendIndices = calculateWilsonIndexOverTime(friendEvents);
+          return { friendIndices, friendInfo };
+        }
+        function createComparisonUI(container, onCompare) {
+          const responsive = getResponsiveConfig();
+          const form = document.createElement("form");
+          form.style.marginBottom = responsive.form.marginBottom;
+          form.style.textAlign = "center";
+          form.style.display = responsive.form.layout.display;
+          form.style.flexDirection = responsive.form.layout.flexDirection;
+          form.style.gap = responsive.form.layout.gap;
+          form.style.alignItems = responsive.form.layout.alignItems;
+          const input = document.createElement("input");
+          input.style.width = responsive.form.input.width;
+          input.style.maxWidth = responsive.form.input.maxWidth;
+          input.type = "text";
+          input.placeholder = "Enter friend's athlete ID (e.g. A507)";
+          input.style.padding = responsive.form.input.padding;
+          input.style.marginRight = responsive.form.input.marginRight;
+          input.style.borderRadius = "3px";
+          input.style.border = "1px solid #ffa300";
+          input.style.backgroundColor = "#2b223d";
+          input.style.color = "#ffa300";
+          input.style.fontSize = responsive.typography.input;
+          const button = document.createElement("button");
+          button.textContent = "Compare";
+          button.style.padding = responsive.form.button.padding;
+          button.style.width = responsive.form.button.width;
+          button.style.maxWidth = responsive.form.button.maxWidth;
+          button.style.backgroundColor = "#ffa300";
+          button.style.color = "#2b223d";
+          button.style.border = "none";
+          button.style.borderRadius = "3px";
+          button.style.cursor = "pointer";
+          button.style.fontSize = responsive.typography.button;
+          button.style.fontWeight = "bold";
+          form.appendChild(input);
+          form.appendChild(button);
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const athleteId = input.value.trim().replace(/^[aA]/, "");
+            if (!athleteId) return;
+            button.disabled = true;
+            button.textContent = "Loading...";
+            try {
+              const { friendIndices, friendInfo } = await fetchFriendResults(athleteId);
+              onCompare(friendIndices, friendInfo);
+            } catch (error) {
+              console.error("Failed to fetch friend's results:", error);
+              alert("Failed to fetch friend's results. Please check the ID and try again.");
+            } finally {
+              button.disabled = false;
+              button.textContent = "Compare";
+            }
+          });
+          container.insertBefore(form, container.firstChild);
+        }
+        function updateChart(chart, friendIndices, friendInfo) {
+          const datasetIndex = chart.data.datasets.length;
+          const friendDataset = {
+            label: friendInfo,
+            data: friendIndices.map((i) => ({
               x: i.parkruns,
               y: i.wilsonIndex,
               event: i.event
-            };
-          }),
-          borderColor: getDatasetColor(0),
-          backgroundColor: '#2b223d'
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: {
-              display: true,
-              text: 'Wilson Index',
-              font: {
-                size: responsive.chart.fonts.axisTitle
-              }
-            },
-            ticks: {
-              font: {
-                size: responsive.chart.fonts.axisTicks
-              }
-            },
-            suggestedMax: Math.ceil(_callSpread(Math.max, Math, _toConsumableArray(indices.map(function (i) {
-              return i.wilsonIndex;
-            }))) * 1.1) // Add 10% padding
-          },
-          x: {
-            title: {
-              display: true,
-              text: 'parkruns',
-              font: {
-                size: responsive.chart.fonts.axisTitle
-              }
-            },
-            ticks: {
-              font: {
-                size: responsive.chart.fonts.axisTicks
-              }
-            },
-            min: 0,
-            suggestedMax: Math.ceil(indices.length * 1.1) // Initial padding
-          }
-        },
-        plugins: {
-          title: {
-            display: true,
-            text: 'Wilson Index Progress',
-            font: {
-              size: responsive.chart.fonts.title
-            }
-          },
-          legend: {
-            labels: {
-              font: {
-                size: responsive.chart.fonts.legend
-              }
-            }
-          },
-          tooltip: {
-            callbacks: {
-              label: function label(context) {
-                var point = context.raw;
-                return ["Wilson Index: ".concat(point.y), "Event: ".concat(point.event)];
-              }
-            },
-            titleFont: {
-              size: responsive.chart.fonts.tooltipTitle
-            },
-            bodyFont: {
-              size: responsive.chart.fonts.tooltipBody
-            }
-          }
+            })),
+            borderColor: getDatasetColor(datasetIndex),
+            backgroundColor: "#2b223d"
+          };
+          chart.data.datasets.push(friendDataset);
+          chart.update();
+          const maxParkruns = Math.max(
+            ...chart.data.datasets.flatMap((dataset) => dataset.data.map((d) => d.x))
+          );
+          const maxWilsonIndex = Math.max(
+            ...chart.data.datasets.flatMap((dataset) => dataset.data.map((d) => d.y))
+          );
+          chart.options.scales.x.suggestedMax = Math.ceil(maxParkruns * 1.1);
+          chart.options.scales.y.suggestedMax = Math.ceil(maxWilsonIndex * 1.1);
+          chart.update();
         }
-      }
-    });
-    return chart;
-  }
-
-  /**
-   * Fetches text content from a URI with caching support
-   * @param {string} uri - The URI to fetch from
-   * @param {string} cacheKey - The key to use for caching
-   * @param {number} [cacheTtlMs=3600000] - Cache TTL in milliseconds (default: 1 hour)
-   * @returns {Promise<string>} - The fetched text content
-   */
-  function fetchWithCache(_x, _x2) {
-    return _fetchWithCache.apply(this, arguments);
-  }
-  function _fetchWithCache() {
-    _fetchWithCache = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(uri, cacheKey) {
-      var cacheTtlMs,
-        cached,
-        _JSON$parse,
-        data,
-        timestamp,
-        isFresh,
-        _args3 = arguments;
-      return _regenerator().w(function (_context3) {
-        while (1) switch (_context3.n) {
-          case 0:
-            cacheTtlMs = _args3.length > 2 && _args3[2] !== undefined ? _args3[2] : 60 * 60 * 1000;
-            cached = sessionStorage.getItem(cacheKey);
-            if (!cached) {
-              _context3.n = 1;
-              break;
-            }
-            _JSON$parse = JSON.parse(cached), data = _JSON$parse.data, timestamp = _JSON$parse.timestamp;
-            isFresh = Date.now() - timestamp < cacheTtlMs;
-            if (!isFresh) {
-              _context3.n = 1;
-              break;
-            }
-            return _context3.a(2, data);
-          case 1:
-            return _context3.a(2, fetch(uri).then(function (response) {
-              if (!response.ok) {
-                throw new Error("Failed to fetch: ".concat(response.status, " ").concat(response.statusText));
-              }
-              return response.text();
-            }).then(function (text) {
-              sessionStorage.setItem(cacheKey, JSON.stringify({
-                data: text,
-                timestamp: Date.now()
-              }));
-              return text;
-            }).catch(function (error) {
-              console.error("Error fetching ".concat(uri, ":"), error);
-              if (cached) {
-                console.warn('Using stale cached data after fetch failure');
-                return JSON.parse(cached).data;
-              }
-              throw error;
-            }));
+        function extractAthleteInfo(h2Element) {
+          return h2Element.textContent.trim();
         }
-      }, _callee3);
-    }));
-    return _fetchWithCache.apply(this, arguments);
-  }
-  function fetchFriendResults(_x3) {
-    return _fetchFriendResults.apply(this, arguments);
-  }
-  function _fetchFriendResults() {
-    _fetchFriendResults = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(athleteId) {
-      var cacheKey, uri, text, parser, doc, table, h2Element, friendInfo, friendEvents, friendIndices;
-      return _regenerator().w(function (_context4) {
-        while (1) switch (_context4.n) {
-          case 0:
-            cacheKey = "parkrunner_".concat(athleteId, "_all");
-            uri = "".concat(window.location.origin, "/parkrunner/").concat(athleteId, "/all/");
-            _context4.n = 1;
-            return fetchWithCache(uri, cacheKey);
-          case 1:
-            text = _context4.v;
-            parser = new DOMParser();
-            doc = parser.parseFromString(text, 'text/html');
-            table = findResultsTable(doc);
-            if (table) {
-              _context4.n = 2;
-              break;
-            }
-            console.error('Friend results table not found');
-            return _context4.a(2, null);
-          case 2:
-            h2Element = doc.querySelector('h2');
-            if (h2Element) {
-              _context4.n = 3;
-              break;
-            }
-            console.error('Friend H2 element not found');
-            return _context4.a(2, null);
-          case 3:
-            friendInfo = extractAthleteInfo(h2Element);
-            if (friendInfo) {
-              _context4.n = 4;
-              break;
-            }
-            console.error('Could not extract friend athlete info');
-            return _context4.a(2, null);
-          case 4:
-            friendEvents = extractEventDetails(table);
-            friendIndices = calculateWilsonIndexOverTime(friendEvents);
-            return _context4.a(2, {
-              friendIndices: friendIndices,
-              friendInfo: friendInfo
+        function getDatasetColor(index) {
+          const colors = [
+            "#FFA300",
+            "#90EE90",
+            "#FF69B4",
+            "#4169E1",
+            "#FFD700",
+            "#9370DB",
+            "#20B2AA",
+            "#FF6347",
+            "#DDA0DD",
+            "#00CED1"
+          ];
+          return colors[index % colors.length];
+        }
+        function displayWilsonIndex() {
+          const table = findResultsTable(document);
+          if (!table) {
+            console.error("Results table not found");
+            return;
+          }
+          const h2Element = document.querySelector("h2");
+          if (!h2Element) {
+            console.error("H2 element not found");
+            return;
+          }
+          const athleteInfo = extractAthleteInfo(h2Element);
+          if (!athleteInfo) {
+            console.error("Could not extract athlete info");
+            return;
+          }
+          const eventDetails = extractEventDetails(table);
+          const wilsonIndex = calculateWilsonIndex(eventDetails);
+          const wilsonIndices = calculateWilsonIndexOverTime(eventDetails);
+          if (h2Element) {
+            const responsive = getResponsiveConfig();
+            const container = document.createElement("div");
+            container.id = "w-index-display";
+            container.style.width = "100%";
+            container.style.maxWidth = "800px";
+            container.style.margin = `${responsive.container.marginTop} auto`;
+            container.style.backgroundColor = "#2b223d";
+            container.style.padding = responsive.container.padding;
+            container.style.borderRadius = "5px";
+            const wilsonElement = document.createElement("div");
+            wilsonElement.textContent = `Wilson index: ${wilsonIndex}`;
+            wilsonElement.style.fontSize = responsive.typography.wilsonIndex;
+            wilsonElement.style.color = "#ffa300";
+            wilsonElement.style.fontWeight = "bold";
+            wilsonElement.style.marginBottom = responsive.spacing.small;
+            wilsonElement.style.textAlign = "center";
+            container.appendChild(wilsonElement);
+            const chartInstance = createWilsonGraph(wilsonIndices, container, athleteInfo);
+            createComparisonUI(container, async (friendIndices, friendInfo) => {
+              updateChart(chartInstance, friendIndices, friendInfo);
             });
-        }
-      }, _callee4);
-    }));
-    return _fetchFriendResults.apply(this, arguments);
-  }
-  function createComparisonUI(container, onCompare) {
-    var responsive = getResponsiveConfig();
-    var form = document.createElement('form');
-    form.style.marginBottom = responsive.form.marginBottom;
-    form.style.textAlign = 'center';
-    form.style.display = responsive.form.layout.display;
-    form.style.flexDirection = responsive.form.layout.flexDirection;
-    form.style.gap = responsive.form.layout.gap;
-    form.style.alignItems = responsive.form.layout.alignItems;
-    var input = document.createElement('input');
-    input.style.width = responsive.form.input.width;
-    input.style.maxWidth = responsive.form.input.maxWidth;
-    input.type = 'text';
-    input.placeholder = "Enter friend's athlete ID (e.g. A507)";
-    input.style.padding = responsive.form.input.padding;
-    input.style.marginRight = responsive.form.input.marginRight;
-    input.style.borderRadius = '3px';
-    input.style.border = '1px solid #ffa300';
-    input.style.backgroundColor = '#2b223d';
-    input.style.color = '#ffa300';
-    input.style.fontSize = responsive.typography.input;
-    var button = document.createElement('button');
-    button.textContent = 'Compare';
-    button.style.padding = responsive.form.button.padding;
-    button.style.width = responsive.form.button.width;
-    button.style.maxWidth = responsive.form.button.maxWidth;
-    button.style.backgroundColor = '#ffa300';
-    button.style.color = '#2b223d';
-    button.style.border = 'none';
-    button.style.borderRadius = '3px';
-    button.style.cursor = 'pointer';
-    button.style.fontSize = responsive.typography.button;
-    button.style.fontWeight = 'bold';
-    form.appendChild(input);
-    form.appendChild(button);
-    form.addEventListener('submit', /*#__PURE__*/function () {
-      var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(e) {
-        var athleteId, _yield$fetchFriendRes, friendIndices, friendInfo, _t;
-        return _regenerator().w(function (_context) {
-          while (1) switch (_context.p = _context.n) {
-            case 0:
-              e.preventDefault();
-              athleteId = input.value.trim().replace(/^[aA]/, '');
-              if (athleteId) {
-                _context.n = 1;
-                break;
-              }
-              return _context.a(2);
-            case 1:
-              button.disabled = true;
-              button.textContent = 'Loading...';
-              _context.p = 2;
-              _context.n = 3;
-              return fetchFriendResults(athleteId);
-            case 3:
-              _yield$fetchFriendRes = _context.v;
-              friendIndices = _yield$fetchFriendRes.friendIndices;
-              friendInfo = _yield$fetchFriendRes.friendInfo;
-              onCompare(friendIndices, friendInfo);
-              _context.n = 5;
-              break;
-            case 4:
-              _context.p = 4;
-              _t = _context.v;
-              console.error("Failed to fetch friend's results:", _t);
-              alert("Failed to fetch friend's results. Please check the ID and try again.");
-            case 5:
-              _context.p = 5;
-              button.disabled = false;
-              button.textContent = 'Compare';
-              return _context.f(5);
-            case 6:
-              return _context.a(2);
+            attachPanel(container, {
+              id: "w-index-display",
+              label: "Wilson",
+              insertionPoint: h2Element,
+              storageKey: "parkrun-all-results-selected-panel"
+            });
           }
-        }, _callee, null, [[2, 4, 5, 6]]);
-      }));
-      return function (_x4) {
-        return _ref.apply(this, arguments);
-      };
-    }());
-    container.insertBefore(form, container.firstChild);
-  }
-  function updateChart(chart, friendIndices, friendInfo) {
-    var datasetIndex = chart.data.datasets.length;
-    var friendDataset = {
-      label: friendInfo,
-      data: friendIndices.map(function (i) {
-        return {
-          x: i.parkruns,
-          y: i.wilsonIndex,
-          event: i.event
-        };
-      }),
-      borderColor: getDatasetColor(datasetIndex),
-      backgroundColor: '#2b223d'
-    };
-    chart.data.datasets.push(friendDataset);
-    chart.update();
-    var maxParkruns = _callSpread(Math.max, Math, _toConsumableArray(chart.data.datasets.flatMap(function (dataset) {
-      return dataset.data.map(function (d) {
-        return d.x;
-      });
-    })));
-    var maxWilsonIndex = _callSpread(Math.max, Math, _toConsumableArray(chart.data.datasets.flatMap(function (dataset) {
-      return dataset.data.map(function (d) {
-        return d.y;
-      });
-    })));
-    chart.options.scales.x.suggestedMax = Math.ceil(maxParkruns * 1.1);
-    chart.options.scales.y.suggestedMax = Math.ceil(maxWilsonIndex * 1.1);
-    chart.update();
-  }
-  function extractAthleteInfo(h2Element) {
-    return h2Element.textContent.trim();
-  }
-  function getDatasetColor(index) {
-    var colors = ['#FFA300', '#90EE90', '#FF69B4', '#4169E1', '#FFD700', '#9370DB', '#20B2AA', '#FF6347', '#DDA0DD', '#00CED1'];
-    return colors[index % colors.length];
-  }
-  function displayWilsonIndex() {
-    var table = findResultsTable(document);
-    if (!table) {
-      console.error('Results table not found');
-      return;
+        }
+        if (typeof module !== "undefined" && module.exports && typeof globalThis !== "undefined" && globalThis.process && globalThis.process.versions && globalThis.process.versions.node) {
+          module.exports = {
+            calculateWilsonIndex,
+            calculateWilsonIndexOverTime,
+            extractEventDetails,
+            findResultsTable
+          };
+        } else {
+          displayWilsonIndex();
+        }
+      })();
     }
-    var h2Element = document.querySelector('h2');
-    if (!h2Element) {
-      console.error('H2 element not found');
-      return;
-    }
-    var athleteInfo = extractAthleteInfo(h2Element);
-    if (!athleteInfo) {
-      console.error('Could not extract athlete info');
-      return;
-    }
-    var eventDetails = extractEventDetails(table);
-    var wilsonIndex = calculateWilsonIndex(eventDetails);
-    var wilsonIndices = calculateWilsonIndexOverTime(eventDetails);
-    if (h2Element) {
-      var responsive = getResponsiveConfig();
-      var container = document.createElement('div');
-      container.id = 'w-index-display';
-      container.style.width = '100%';
-      container.style.maxWidth = '800px';
-      container.style.margin = "".concat(responsive.container.marginTop, " auto");
-      container.style.backgroundColor = '#2b223d';
-      container.style.padding = responsive.container.padding;
-      container.style.borderRadius = '5px';
-      var wilsonElement = document.createElement('div');
-      wilsonElement.textContent = "Wilson index: ".concat(wilsonIndex);
-      wilsonElement.style.fontSize = responsive.typography.wilsonIndex;
-      wilsonElement.style.color = '#ffa300';
-      wilsonElement.style.fontWeight = 'bold';
-      wilsonElement.style.marginBottom = responsive.spacing.small;
-      wilsonElement.style.textAlign = 'center';
-      container.appendChild(wilsonElement);
-      var chartInstance = createWilsonGraph(wilsonIndices, container, athleteInfo);
-      createComparisonUI(container, /*#__PURE__*/function () {
-        var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(friendIndices, friendInfo) {
-          return _regenerator().w(function (_context2) {
-            while (1) switch (_context2.n) {
-              case 0:
-                updateChart(chartInstance, friendIndices, friendInfo);
-              case 1:
-                return _context2.a(2);
-            }
-          }, _callee2);
-        }));
-        return function (_x5, _x6) {
-          return _ref2.apply(this, arguments);
-        };
-      }());
-      h2Element.parentNode.insertBefore(container, h2Element.nextSibling);
-    }
-  }
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-      calculateWilsonIndex: calculateWilsonIndex,
-      calculateWilsonIndexOverTime: calculateWilsonIndexOverTime,
-      extractEventDetails: extractEventDetails,
-      findResultsTable: findResultsTable
-    };
-  } else {
-    displayWilsonIndex();
-  }
+  });
+  require_w_index_user();
 })();

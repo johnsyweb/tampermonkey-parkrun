@@ -38,317 +38,500 @@
 // ==/UserScript==
 // DO NOT EDIT - generated from src/ by scripts/build-scripts.js
 
-function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, u, i = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { i = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: i = !1 }; }, e: function e(r) { a = !0, u = r; }, f: function f() { try { i || null == _n.return || _n.return(); } finally { if (a) throw u; } } }; }
-function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
-
-(function () {
-  'use strict';
-
-  var ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(function (letter) {
-    return letter !== 'X';
-  });
-  function getResponsiveConfig() {
-    var mobileConfig = {
-      isMobile: true,
-      spacing: {
-        small: '8px',
-        medium: '10px',
-        large: '10px'
-      },
-      container: {
-        padding: '10px',
-        marginTop: '10px'
-      },
-      typography: {
-        heading: '1.1em',
-        stats: '1em',
-        statsSubtext: '0.9em'
-      },
-      grid: {
-        gapSize: '5px',
-        marginTop: '10px',
-        cellPadding: '5px',
-        letterFontSize: '1.2em',
-        letterMarginBottom: '2px',
-        eventFontSize: '0.7em',
-        dateFontSize: '0.65em'
-      },
-      button: {
-        padding: '6px 12px',
-        fontSize: '0.9em',
-        marginTop: '10px'
-      },
-      heading: {
-        marginBottom: '10px'
-      }
-    };
-    var desktopConfig = {
-      isMobile: false,
-      spacing: {
-        small: '10px',
-        medium: '15px',
-        large: '20px'
-      },
-      container: {
-        padding: '20px',
-        marginTop: '20px'
-      },
-      typography: {
-        heading: '1.3em',
-        stats: '1.2em',
-        statsSubtext: '1em'
-      },
-      grid: {
-        gapSize: '10px',
-        marginTop: '20px',
-        cellPadding: '10px',
-        letterFontSize: '1.5em',
-        letterMarginBottom: '5px',
-        eventFontSize: '0.8em',
-        dateFontSize: '0.7em'
-      },
-      button: {
-        padding: '8px 15px',
-        fontSize: '1em',
-        marginTop: '15px'
-      },
-      heading: {
-        marginBottom: '15px'
-      }
-    };
-    var isMobile = window.innerWidth < 768;
-    return isMobile ? mobileConfig : desktopConfig;
-  }
-  function findResultsTable() {
-    var tables = document.querySelectorAll('#results');
-    return tables[tables.length - 1];
-  }
-  function extractAlphabetData(table) {
-    var completedLetters = {};
-    var rows = Array.from(table.querySelectorAll('tr')).reverse(); // Reverse rows for chronological order
-    var totalEvents = 0;
-    var dateOfCompletion = null;
-    var _iterator = _createForOfIteratorHelper(rows),
-      _step;
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = (cb, mod) => function __require() {
     try {
-      for (_iterator.s(); !(_step = _iterator.n()).done;) {
-        var row = _step.value;
-        var cells = row.querySelectorAll('td');
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
+  };
+
+  // lib/panel-host.js
+  var require_panel_host = __commonJS({
+    "lib/panel-host.js"(exports, module) {
+      var HOST_ID = "parkrun-panel-host";
+      var HOUSE_BACKGROUND = "#2b223d";
+      var HOUSE_ACCENT = "#FFA300";
+      var HOUSE_TEXT = "#e0e0e0";
+      function attachPanel(element, { id, label, insertionPoint, storageKey }) {
+        if (!element || !insertionPoint || !insertionPoint.parentNode) {
+          return;
+        }
+        element.id = id;
+        element.dataset.parkrunPanel = id;
+        element.dataset.parkrunPanelLabel = label;
+        element.dataset.parkrunPanelStorage = storageKey;
+        if (!element.parentNode) {
+          insertionPoint.parentNode.insertBefore(element, insertionPoint.nextSibling);
+        }
+        refreshPanelHost(insertionPoint, storageKey);
+      }
+      function refreshPanelHost(insertionPoint, storageKey) {
+        const panels = markedPanels(storageKey);
+        if (!panels.length) {
+          return;
+        }
+        const host = ensureHost(insertionPoint, storageKey);
+        panels.forEach((panel) => host.appendChild(panel));
+        host.style.maxWidth = widestMaxWidth(panels);
+        renderHost(host, panels, storageKey);
+      }
+      function markedPanels(storageKey) {
+        return [...document.querySelectorAll("[data-parkrun-panel]")].filter((panel) => panel.dataset.parkrunPanelStorage === storageKey).sort(
+          (left, right) => left.dataset.parkrunPanelLabel.localeCompare(right.dataset.parkrunPanelLabel, void 0, {
+            sensitivity: "base"
+          })
+        );
+      }
+      function ensureHost(insertionPoint, storageKey) {
+        const existing = document.getElementById(HOST_ID);
+        if (existing) {
+          return existing;
+        }
+        const host = document.createElement("div");
+        host.id = HOST_ID;
+        host.dataset.parkrunPanelStorage = storageKey;
+        host.style.width = "100%";
+        host.style.marginLeft = "auto";
+        host.style.marginRight = "auto";
+        insertionPoint.parentNode.insertBefore(host, insertionPoint.nextSibling);
+        return host;
+      }
+      function widestMaxWidth(panels) {
+        const widths = panels.map((panel) => panel.style.maxWidth).filter((value) => value.endsWith("px")).map((value) => Number.parseInt(value, 10));
+        return widths.length ? `${Math.max(...widths)}px` : "none";
+      }
+      function renderHost(host, panels, storageKey) {
+        const selectedId = selectedPanelId(panels, storageKey);
+        syncTabList(host, panels, selectedId, storageKey);
+        panels.forEach((panel) => {
+          const selected = panel.id === selectedId;
+          setPanelVisible(panel, selected);
+          if (panels.length > 1) {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `${panel.id}-tab`);
+          } else {
+            panel.removeAttribute("role");
+            panel.removeAttribute("aria-labelledby");
+          }
+          if (selected) {
+            showPanel(panel);
+          }
+        });
+      }
+      function syncTabList(host, panels, selectedId, storageKey) {
+        const existing = host.querySelector('[role="tablist"]');
+        const currentIds = existing ? [...existing.querySelectorAll('[role="tab"]')].map((tab) => tab.getAttribute("aria-controls")) : [];
+        const nextIds = panels.map((panel) => panel.id);
+        const sameTabs = panels.length > 1 && currentIds.length === nextIds.length && currentIds.every((id, index) => id === nextIds[index]);
+        if (panels.length < 2) {
+          existing == null ? void 0 : existing.remove();
+          return;
+        }
+        if (!sameTabs) {
+          existing == null ? void 0 : existing.remove();
+          host.insertBefore(createTabList(panels, selectedId, storageKey), host.firstChild);
+          return;
+        }
+        [...existing.querySelectorAll('[role="tab"]')].forEach((tab) => {
+          const selected = tab.getAttribute("aria-controls") === selectedId;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          styleTab(tab, selected);
+        });
+      }
+      function selectedPanelId(panels, storageKey) {
+        const storedId = localStorage.getItem(storageKey);
+        return panels.some((panel) => panel.id === storedId) ? storedId : panels[0].id;
+      }
+      function createTabList(panels, selectedId, storageKey) {
+        const tabList = document.createElement("div");
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute("aria-label", "Installed parkrun panels");
+        tabList.style.display = "flex";
+        tabList.style.flexWrap = "wrap";
+        tabList.style.gap = "8px";
+        tabList.style.justifyContent = "center";
+        tabList.style.margin = "12px auto";
+        panels.forEach((panel) => {
+          tabList.appendChild(createTab(panel, panel.id === selectedId, panels, storageKey));
+        });
+        tabList.addEventListener("keydown", (event) => {
+          onTabKey(event, tabList, panels, storageKey);
+        });
+        return tabList;
+      }
+      function createTab(panel, selected, panels, storageKey) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.id = `${panel.id}-tab`;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+        tab.textContent = panel.dataset.parkrunPanelLabel;
+        styleTab(tab, selected);
+        tab.addEventListener("click", () => {
+          var _a;
+          selectPanel(panels, panel.id, storageKey);
+          (_a = document.getElementById(tab.id)) == null ? void 0 : _a.focus();
+        });
+        tab.addEventListener("focus", () => {
+          tab.style.outline = `2px solid ${HOUSE_ACCENT}`;
+          tab.style.outlineOffset = "2px";
+        });
+        tab.addEventListener("blur", () => {
+          tab.style.outline = "none";
+        });
+        return tab;
+      }
+      function styleTab(tab, selected) {
+        tab.style.backgroundColor = selected ? HOUSE_ACCENT : HOUSE_BACKGROUND;
+        tab.style.color = selected ? HOUSE_BACKGROUND : HOUSE_TEXT;
+        tab.style.border = `1px solid ${HOUSE_ACCENT}`;
+        tab.style.borderRadius = "4px";
+        tab.style.padding = "6px 12px";
+        tab.style.cursor = "pointer";
+        tab.style.fontWeight = "bold";
+      }
+      function onTabKey(event, tabList, panels, storageKey) {
+        var _a;
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+        const currentIndex = tabs.indexOf(event.target);
+        if (currentIndex < 0) {
+          return;
+        }
+        const nextIndex = nextTabIndex(event.key, currentIndex, tabs.length);
+        if (nextIndex === null) {
+          return;
+        }
+        event.preventDefault();
+        selectPanel(panels, panels[nextIndex].id, storageKey);
+        (_a = document.getElementById(`${panels[nextIndex].id}-tab`)) == null ? void 0 : _a.focus();
+      }
+      function nextTabIndex(key, currentIndex, count) {
+        if (key === "ArrowRight") {
+          return (currentIndex + 1) % count;
+        }
+        if (key === "ArrowLeft") {
+          return (currentIndex - 1 + count) % count;
+        }
+        if (key === "Home") {
+          return 0;
+        }
+        if (key === "End") {
+          return count - 1;
+        }
+        return null;
+      }
+      function selectPanel(panels, panelId, storageKey) {
+        localStorage.setItem(storageKey, panelId);
+        const host = document.getElementById(HOST_ID);
+        if (host) {
+          renderHost(host, panels, storageKey);
+        }
+      }
+      function setPanelVisible(panel, visible) {
+        if (visible) {
+          panel.hidden = false;
+          panel.removeAttribute("aria-hidden");
+          panel.style.display = panel.dataset.parkrunPanelDisplay || "";
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(panel.dataset, "parkrunPanelDisplay")) {
+          panel.dataset.parkrunPanelDisplay = panel.style.display;
+        }
+        panel.hidden = true;
+        panel.setAttribute("aria-hidden", "true");
+        panel.style.display = "none";
+      }
+      function showPanel(panel) {
+        panel.querySelectorAll("canvas").forEach((canvas) => {
+          var _a, _b, _c;
+          (_c = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas)) == null ? void 0 : _c.resize();
+        });
+        panel.dispatchEvent(new Event("parkrun-panel-shown"));
+      }
+      module.exports = {
+        attachPanel
+      };
+    }
+  });
+
+  // src/alphabet-challenge.user.js
+  (function() {
+    "use strict";
+    const { attachPanel } = require_panel_host();
+    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter((letter) => letter !== "X");
+    function getResponsiveConfig() {
+      const mobileConfig = {
+        isMobile: true,
+        spacing: {
+          small: "8px",
+          medium: "10px",
+          large: "10px"
+        },
+        container: {
+          padding: "10px",
+          marginTop: "10px"
+        },
+        typography: {
+          heading: "1.1em",
+          stats: "1em",
+          statsSubtext: "0.9em"
+        },
+        grid: {
+          gapSize: "5px",
+          marginTop: "10px",
+          cellPadding: "5px",
+          letterFontSize: "1.2em",
+          letterMarginBottom: "2px",
+          eventFontSize: "0.7em",
+          dateFontSize: "0.65em"
+        },
+        button: {
+          padding: "6px 12px",
+          fontSize: "0.9em",
+          marginTop: "10px"
+        },
+        heading: {
+          marginBottom: "10px"
+        }
+      };
+      const desktopConfig = {
+        isMobile: false,
+        spacing: {
+          small: "10px",
+          medium: "15px",
+          large: "20px"
+        },
+        container: {
+          padding: "20px",
+          marginTop: "20px"
+        },
+        typography: {
+          heading: "1.3em",
+          stats: "1.2em",
+          statsSubtext: "1em"
+        },
+        grid: {
+          gapSize: "10px",
+          marginTop: "20px",
+          cellPadding: "10px",
+          letterFontSize: "1.5em",
+          letterMarginBottom: "5px",
+          eventFontSize: "0.8em",
+          dateFontSize: "0.7em"
+        },
+        button: {
+          padding: "8px 15px",
+          fontSize: "1em",
+          marginTop: "15px"
+        },
+        heading: {
+          marginBottom: "15px"
+        }
+      };
+      const isMobile = window.innerWidth < 768;
+      return isMobile ? mobileConfig : desktopConfig;
+    }
+    function findResultsTable() {
+      const tables = document.querySelectorAll("#results");
+      return tables[tables.length - 1];
+    }
+    function extractAlphabetData(table) {
+      const completedLetters = {};
+      const rows = Array.from(table.querySelectorAll("tr")).reverse();
+      let totalEvents = 0;
+      let dateOfCompletion = null;
+      for (const row of rows) {
+        const cells = row.querySelectorAll("td");
         if (cells.length < 1) continue;
-        var eventName = cells[0].textContent.trim();
-        var date = cells[1].textContent.trim();
-        var firstLetter = eventName.charAt(0).toUpperCase();
+        const eventName = cells[0].textContent.trim();
+        const date = cells[1].textContent.trim();
+        const firstLetter = eventName.charAt(0).toUpperCase();
         totalEvents++;
         if (ALPHABET.includes(firstLetter) && !completedLetters[firstLetter]) {
-          completedLetters[firstLetter] = {
-            eventName: eventName,
-            date: date
-          };
-
-          // Stop processing if all 25 letters are attained
+          completedLetters[firstLetter] = { eventName, date };
           if (Object.keys(completedLetters).length === 25) {
             dateOfCompletion = date;
             break;
           }
         }
       }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
+      const completedCount = Object.keys(completedLetters).length;
+      return {
+        completedLetters,
+        remainingLetters: ALPHABET.filter((letter) => !completedLetters[letter]),
+        completedCount,
+        dateOfCompletion,
+        totalEvents
+      };
     }
-    var completedCount = Object.keys(completedLetters).length;
-    return {
-      completedLetters: completedLetters,
-      remainingLetters: ALPHABET.filter(function (letter) {
-        return !completedLetters[letter];
-      }),
-      completedCount: completedCount,
-      dateOfCompletion: dateOfCompletion,
-      totalEvents: totalEvents
-    };
-  }
-  function createAlphabetContainer(data) {
-    var responsive = getResponsiveConfig();
-    var container = document.createElement('div');
-    container.className = 'parkrun-alphabet-container';
-    container.style.width = '100%';
-    container.style.maxWidth = '800px';
-    container.style.margin = "".concat(responsive.container.marginTop, " auto");
-    container.style.padding = responsive.container.padding;
-    container.style.backgroundColor = '#2b223d';
-    container.style.borderRadius = '8px';
-    container.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-    container.style.color = '#e0e0e0';
-    container.style.textAlign = 'center';
-    var heading = document.createElement('h3');
-    heading.textContent = 'Alphabet Challenge';
-    heading.style.marginBottom = responsive.heading.marginBottom;
-    heading.style.color = '#FFA300';
-    heading.style.fontSize = responsive.typography.heading;
-    container.appendChild(heading);
-    var stats = document.createElement('div');
-    stats.innerHTML = "<div style=\"font-size: ".concat(responsive.typography.stats, "; margin-bottom: ").concat(responsive.spacing.small, ";\">") + '<strong>' + data.completedCount + ' of 25</strong> letters completed' + '</div>' + "<div style=\"font-size: ".concat(responsive.typography.statsSubtext, ";\">After ") + data.totalEvents + ' parkruns</div>' + (data.dateOfCompletion ? "<div style=\"font-size: ".concat(responsive.typography.statsSubtext, ";\">\uD83C\uDF89 Challenge completed on: ").concat(data.dateOfCompletion, "</div>") : '');
-    container.appendChild(stats);
-    var grid = document.createElement('div');
-    grid.style.display = 'grid';
-    grid.style.gridTemplateColumns = 'repeat(5, 1fr)';
-    grid.style.gap = responsive.grid.gapSize;
-    grid.style.marginTop = responsive.grid.marginTop;
-    ALPHABET.forEach(function (letter) {
-      var cell = document.createElement('div');
-      cell.style.aspectRatio = '1'; // Maintain square aspect ratio
-      cell.style.position = 'relative';
-      cell.style.border = '1px solid #666';
-      cell.style.borderRadius = '4px';
-      cell.style.backgroundColor = data.completedLetters[letter] ? '#FFA300' : '#008080'; // Teal for unattained
-      cell.style.color = '#fff';
-      cell.style.display = 'flex';
-      cell.style.flexDirection = 'column';
-      cell.style.alignItems = 'flex-start'; // Align text to the top-left
-      cell.style.justifyContent = 'flex-start';
-      cell.style.padding = responsive.grid.cellPadding;
-      cell.style.fontWeight = 'bold';
-      cell.style.fontSize = '1em';
-      cell.style.cursor = data.completedLetters[letter] ? 'pointer' : 'default';
-      var letterText = document.createElement('div');
-      letterText.textContent = letter;
-      letterText.style.fontSize = responsive.grid.letterFontSize;
-      letterText.style.marginBottom = responsive.grid.letterMarginBottom;
-      cell.appendChild(letterText);
-      if (data.completedLetters[letter]) {
-        var eventDetails = document.createElement('div');
-        eventDetails.innerHTML = "<div style=\"font-size: ".concat(responsive.grid.eventFontSize, "; text-align: left;\">") + data.completedLetters[letter].eventName + '<br>' + "<span style=\"font-size: ".concat(responsive.grid.dateFontSize, ";\">(") + data.completedLetters[letter].date + ')</span>' + '</div>';
-        // Hide event details on mobile to prevent text overflow
-        if (responsive.isMobile) {
-          eventDetails.style.display = 'none';
-        }
-        cell.appendChild(eventDetails);
-
-        // Add click handler for popup
-        cell.addEventListener('click', function () {
-          var popupResponsive = getResponsiveConfig();
-          var overlay = document.createElement('div');
-          overlay.style.position = 'fixed';
-          overlay.style.top = '0';
-          overlay.style.left = '0';
-          overlay.style.width = '100%';
-          overlay.style.height = '100%';
-          overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
-          overlay.style.zIndex = '999';
-          overlay.addEventListener('click', function () {
-            document.body.removeChild(overlay);
+    function createAlphabetContainer(data) {
+      const responsive = getResponsiveConfig();
+      const container = document.createElement("div");
+      container.className = "parkrun-alphabet-container";
+      container.style.width = "100%";
+      container.style.maxWidth = "800px";
+      container.style.margin = `${responsive.container.marginTop} auto`;
+      container.style.padding = responsive.container.padding;
+      container.style.backgroundColor = "#2b223d";
+      container.style.borderRadius = "8px";
+      container.style.boxShadow = "0 2px 4px rgba(0,0,0,0.1)";
+      container.style.color = "#e0e0e0";
+      container.style.textAlign = "center";
+      const heading = document.createElement("h3");
+      heading.textContent = "Alphabet Challenge";
+      heading.style.marginBottom = responsive.heading.marginBottom;
+      heading.style.color = "#FFA300";
+      heading.style.fontSize = responsive.typography.heading;
+      container.appendChild(heading);
+      const stats = document.createElement("div");
+      stats.innerHTML = `<div style="font-size: ${responsive.typography.stats}; margin-bottom: ${responsive.spacing.small};"><strong>` + data.completedCount + ` of 25</strong> letters completed</div><div style="font-size: ${responsive.typography.statsSubtext};">After ` + data.totalEvents + " parkruns</div>" + (data.dateOfCompletion ? `<div style="font-size: ${responsive.typography.statsSubtext};">🎉 Challenge completed on: ${data.dateOfCompletion}</div>` : "");
+      container.appendChild(stats);
+      const grid = document.createElement("div");
+      grid.style.display = "grid";
+      grid.style.gridTemplateColumns = "repeat(5, 1fr)";
+      grid.style.gap = responsive.grid.gapSize;
+      grid.style.marginTop = responsive.grid.marginTop;
+      ALPHABET.forEach((letter) => {
+        const cell = document.createElement("div");
+        cell.style.aspectRatio = "1";
+        cell.style.position = "relative";
+        cell.style.border = "1px solid #666";
+        cell.style.borderRadius = "4px";
+        cell.style.backgroundColor = data.completedLetters[letter] ? "#FFA300" : "#008080";
+        cell.style.color = "#fff";
+        cell.style.display = "flex";
+        cell.style.flexDirection = "column";
+        cell.style.alignItems = "flex-start";
+        cell.style.justifyContent = "flex-start";
+        cell.style.padding = responsive.grid.cellPadding;
+        cell.style.fontWeight = "bold";
+        cell.style.fontSize = "1em";
+        cell.style.cursor = data.completedLetters[letter] ? "pointer" : "default";
+        const letterText = document.createElement("div");
+        letterText.textContent = letter;
+        letterText.style.fontSize = responsive.grid.letterFontSize;
+        letterText.style.marginBottom = responsive.grid.letterMarginBottom;
+        cell.appendChild(letterText);
+        if (data.completedLetters[letter]) {
+          const eventDetails = document.createElement("div");
+          eventDetails.innerHTML = `<div style="font-size: ${responsive.grid.eventFontSize}; text-align: left;">` + data.completedLetters[letter].eventName + `<br><span style="font-size: ${responsive.grid.dateFontSize};">(` + data.completedLetters[letter].date + ")</span></div>";
+          if (responsive.isMobile) {
+            eventDetails.style.display = "none";
+          }
+          cell.appendChild(eventDetails);
+          cell.addEventListener("click", () => {
+            const popupResponsive = getResponsiveConfig();
+            const overlay = document.createElement("div");
+            overlay.style.position = "fixed";
+            overlay.style.top = "0";
+            overlay.style.left = "0";
+            overlay.style.width = "100%";
+            overlay.style.height = "100%";
+            overlay.style.backgroundColor = "rgba(0, 0, 0, 0.5)";
+            overlay.style.zIndex = "999";
+            overlay.addEventListener("click", () => {
+              document.body.removeChild(overlay);
+            });
+            const popup = document.createElement("div");
+            popup.style.position = "fixed";
+            popup.style.top = "50%";
+            popup.style.left = "50%";
+            popup.style.transform = "translate(-50%, -50%)";
+            popup.style.backgroundColor = "#2b223d";
+            popup.style.color = "#fff";
+            const popupPadding = popupResponsive.isMobile ? "15px" : "20px";
+            popup.style.padding = popupPadding;
+            popup.style.borderRadius = "8px";
+            popup.style.boxShadow = "0 2px 4px rgba(0,0,0,0.5)";
+            popup.style.zIndex = "1000";
+            popup.style.maxWidth = popupResponsive.isMobile ? "95%" : "90%";
+            popup.style.maxHeight = popupResponsive.isMobile ? "85%" : "80%";
+            popup.style.overflowY = "auto";
+            popup.style.fontSize = popupResponsive.isMobile ? "0.9em" : "1em";
+            const popupHeading = document.createElement("h4");
+            popupHeading.textContent = `Letter ${letter}`;
+            popupHeading.style.marginBottom = "10px";
+            popupHeading.style.color = "#FFA300";
+            popup.appendChild(popupHeading);
+            const entry = document.createElement("div");
+            entry.style.marginBottom = "10px";
+            entry.innerHTML = "<strong>" + data.completedLetters[letter].eventName + '</strong><br><span style="font-size: 0.9em;">' + data.completedLetters[letter].date + "</span>";
+            popup.appendChild(entry);
+            overlay.appendChild(popup);
+            document.body.appendChild(overlay);
           });
-          var popup = document.createElement('div');
-          popup.style.position = 'fixed';
-          popup.style.top = '50%';
-          popup.style.left = '50%';
-          popup.style.transform = 'translate(-50%, -50%)';
-          popup.style.backgroundColor = '#2b223d';
-          popup.style.color = '#fff';
-          var popupPadding = popupResponsive.isMobile ? '15px' : '20px';
-          popup.style.padding = popupPadding;
-          popup.style.borderRadius = '8px';
-          popup.style.boxShadow = '0 2px 4px rgba(0,0,0,0.5)';
-          popup.style.zIndex = '1000';
-          popup.style.maxWidth = popupResponsive.isMobile ? '95%' : '90%';
-          popup.style.maxHeight = popupResponsive.isMobile ? '85%' : '80%';
-          popup.style.overflowY = 'auto';
-          popup.style.fontSize = popupResponsive.isMobile ? '0.9em' : '1em';
-          var popupHeading = document.createElement('h4');
-          popupHeading.textContent = "Letter ".concat(letter);
-          popupHeading.style.marginBottom = '10px';
-          popupHeading.style.color = '#FFA300';
-          popup.appendChild(popupHeading);
-          var entry = document.createElement('div');
-          entry.style.marginBottom = '10px';
-          entry.innerHTML = '<strong>' + data.completedLetters[letter].eventName + '</strong><br>' + '<span style="font-size: 0.9em;">' + data.completedLetters[letter].date + '</span>';
-          popup.appendChild(entry);
-          overlay.appendChild(popup);
-          document.body.appendChild(overlay);
-        });
-      }
-      grid.appendChild(cell);
-    });
-    container.appendChild(grid);
-
-    // Add download button
-    addDownloadButton(container);
-    return container;
-  }
-  function addDownloadButton(container) {
-    var responsive = getResponsiveConfig();
-    var btnContainer = document.createElement('div');
-    btnContainer.style.marginTop = responsive.button.marginTop;
-    btnContainer.id = 'alphabet-download-btn-container';
-    var downloadBtn = document.createElement('button');
-    downloadBtn.textContent = '💾 Save as Image';
-    downloadBtn.style.padding = responsive.button.padding;
-    downloadBtn.style.backgroundColor = '#FFA300';
-    downloadBtn.style.color = '#2b223d';
-    downloadBtn.style.border = 'none';
-    downloadBtn.style.borderRadius = '4px';
-    downloadBtn.style.cursor = 'pointer';
-    downloadBtn.style.fontWeight = 'bold';
-    downloadBtn.style.fontSize = responsive.button.fontSize;
-
-    // Add hover effect
-    downloadBtn.addEventListener('mouseover', function () {
-      this.style.backgroundColor = '#e59200';
-    });
-    downloadBtn.addEventListener('mouseout', function () {
-      this.style.backgroundColor = '#FFA300';
-    });
-
-    // Download handler
-    downloadBtn.addEventListener('click', function () {
-      // Hide the download button temporarily for the screenshot
-      downloadBtn.style.display = 'none';
-      html2canvas(container, {
-        backgroundColor: '#2b223d',
-        scale: 2,
-        // Higher resolution
-        logging: false,
-        allowTaint: true,
-        useCORS: true
-      }).then(function (canvas) {
-        // Show the button again
-        downloadBtn.style.display = 'block';
-        var link = document.createElement('a');
-        var timestamp = new Date().toISOString().split('T')[0];
-        var pageUrl = window.location.pathname.split('/');
-        var parkrunnerId = pageUrl[2] || 'parkrunner';
-        link.download = "alphabet-challenge-".concat(parkrunnerId, "-").concat(timestamp, ".png");
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+        }
+        grid.appendChild(cell);
       });
-    });
-    btnContainer.appendChild(downloadBtn);
-    container.appendChild(btnContainer);
-  }
-  function insertAfterTitle(element) {
-    var pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
+      container.appendChild(grid);
+      addDownloadButton(container);
+      return container;
+    }
+    function addDownloadButton(container) {
+      const responsive = getResponsiveConfig();
+      const btnContainer = document.createElement("div");
+      btnContainer.style.marginTop = responsive.button.marginTop;
+      btnContainer.id = "alphabet-download-btn-container";
+      const downloadBtn = document.createElement("button");
+      downloadBtn.textContent = "💾 Save as Image";
+      downloadBtn.style.padding = responsive.button.padding;
+      downloadBtn.style.backgroundColor = "#FFA300";
+      downloadBtn.style.color = "#2b223d";
+      downloadBtn.style.border = "none";
+      downloadBtn.style.borderRadius = "4px";
+      downloadBtn.style.cursor = "pointer";
+      downloadBtn.style.fontWeight = "bold";
+      downloadBtn.style.fontSize = responsive.button.fontSize;
+      downloadBtn.addEventListener("mouseover", function() {
+        this.style.backgroundColor = "#e59200";
+      });
+      downloadBtn.addEventListener("mouseout", function() {
+        this.style.backgroundColor = "#FFA300";
+      });
+      downloadBtn.addEventListener("click", function() {
+        downloadBtn.style.display = "none";
+        html2canvas(container, {
+          backgroundColor: "#2b223d",
+          scale: 2,
+          // Higher resolution
+          logging: false,
+          allowTaint: true,
+          useCORS: true
+        }).then((canvas) => {
+          downloadBtn.style.display = "block";
+          const link = document.createElement("a");
+          const timestamp = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+          const pageUrl = window.location.pathname.split("/");
+          const parkrunnerId = pageUrl[2] || "parkrunner";
+          link.download = `alphabet-challenge-${parkrunnerId}-${timestamp}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        });
+      });
+      btnContainer.appendChild(downloadBtn);
+      container.appendChild(btnContainer);
+    }
+    function initAlphabetChallenge() {
+      const resultsTable = findResultsTable();
+      if (!resultsTable) {
+        console.log("Results table not found");
+        return;
       }
+      const data = extractAlphabetData(resultsTable);
+      const alphabetContainer = createAlphabetContainer(data);
+      attachPanel(alphabetContainer, {
+        id: "alphabet-challenge",
+        label: "Alphabet",
+        insertionPoint: document.querySelector("h2"),
+        storageKey: "parkrun-all-results-selected-panel"
+      });
     }
-  }
-  function initAlphabetChallenge() {
-    var resultsTable = findResultsTable();
-    if (!resultsTable) {
-      console.log('Results table not found');
-      return;
-    }
-    var data = extractAlphabetData(resultsTable);
-    var alphabetContainer = createAlphabetContainer(data);
-    insertAfterTitle(alphabetContainer);
-  }
-
-  // Run the script
-  initAlphabetChallenge();
+    initAlphabetChallenge();
+  })();
 })();

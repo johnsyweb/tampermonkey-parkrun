@@ -44,6 +44,8 @@
 (function () {
   'use strict';
 
+  const { attachPanel } = require('../lib/panel-host');
+
   /**
    * Finds the last results table with a specified number of columns
    * @param {Document} document - The document object to search in
@@ -556,11 +558,23 @@
         updateChart(chartInstance, friendIndices, friendInfo);
       });
 
-      h2Element.parentNode.insertBefore(container, h2Element.nextSibling);
+      attachPanel(container, {
+        id: 'w-index-display',
+        label: 'Wilson',
+        insertionPoint: h2Element,
+        storageKey: 'parkrun-all-results-selected-panel',
+      });
     }
   }
 
-  if (typeof module !== 'undefined' && module.exports) {
+  if (
+    typeof module !== 'undefined' &&
+    module.exports &&
+    typeof globalThis !== 'undefined' &&
+    globalThis.process &&
+    globalThis.process.versions &&
+    globalThis.process.versions.node
+  ) {
     module.exports = {
       calculateWilsonIndex,
       calculateWilsonIndexOverTime,

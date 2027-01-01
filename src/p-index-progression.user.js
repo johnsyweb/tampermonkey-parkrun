@@ -52,6 +52,7 @@
     groupFinishesByEvent,
     parseDateDdMmYyyy,
   } = require('../lib/p-index-core');
+  const { attachPanel } = require('../lib/panel-host');
 
   const THEME = {
     backgroundColor: '#2b223d',
@@ -205,7 +206,12 @@
         });
     });
 
-    h2Element.parentNode.insertBefore(card, h2Element.nextSibling);
+    attachPanel(card, {
+      id: 'p-index-progression-display',
+      label: 'p-index progression',
+      insertionPoint: h2Element,
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
   }
 
   function createProgressionChart(canvas, progression, responsive) {

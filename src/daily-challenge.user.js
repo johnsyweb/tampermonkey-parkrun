@@ -44,6 +44,7 @@
 (function () {
   'use strict';
 
+  const { attachPanel } = require('../lib/panel-host');
   const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const JS_WEEKDAYS = [
     'Sunday',
@@ -497,27 +498,28 @@
     container.appendChild(btnContainer);
   }
 
-  function insertAfterTitle(element) {
-    const pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    }
-  }
-
   function initDailyChallenge() {
     const resultsTable = findResultsTable();
     if (!resultsTable) return;
 
     ensureWeekdayStyles();
     const data = calculateDailyChallenge(extractFinishes(resultsTable));
-    insertAfterTitle(createDailyContainer(data));
+    attachPanel(createDailyContainer(data), {
+      id: 'daily-challenge-display',
+      label: 'Daily',
+      insertionPoint: document.querySelector('h2'),
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
   }
 
-  if (typeof module !== 'undefined' && module.exports) {
+  if (
+    typeof module !== 'undefined' &&
+    module.exports &&
+    typeof globalThis !== 'undefined' &&
+    globalThis.process &&
+    globalThis.process.versions &&
+    globalThis.process.versions.node
+  ) {
     module.exports = {
       calculateDailyChallenge,
       extractFinishes,

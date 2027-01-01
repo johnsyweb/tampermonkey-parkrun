@@ -44,6 +44,7 @@
 (function () {
   'use strict';
 
+  const { attachPanel } = require('../lib/panel-host');
   const STYLES = {
     backgroundColor: '#2b223d',
     accentColor: '#FFA300',
@@ -517,17 +518,6 @@
     container.appendChild(btnContainer);
   }
 
-  function insertAfterTitle(element) {
-    const pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    }
-  }
-
   function initCompassChallenge() {
     const resultsTable = document.querySelector('#results');
     if (!resultsTable) {
@@ -539,7 +529,12 @@
     const table = findResultsTable();
     const data = extractCompassData(table);
     const compassContainer = createCompass(data);
-    insertAfterTitle(compassContainer);
+    attachPanel(compassContainer, {
+      id: 'compass-challenge',
+      label: 'Compass',
+      insertionPoint: document.querySelector('h2'),
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
   }
 
   // Run the script

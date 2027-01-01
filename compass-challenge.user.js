@@ -38,490 +38,608 @@
 // ==/UserScript==
 // DO NOT EDIT - generated from src/ by scripts/build-scripts.js
 
-function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
-
-
-(function () {
-  'use strict';
-
-  var STYLES = {
-    backgroundColor: '#2b223d',
-    accentColor: '#FFA300',
-    completedColor: '#53BA9D',
-    pendingColor: '#666',
-    textColor: '#e0e0e0',
-    subtleTextColor: '#cccccc'
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = (cb, mod) => function __require() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
   };
 
-  // Patterns to match compass directions in parkrun names
-  var DIRECTION_PATTERNS = {
-    north: /north/i,
-    south: /south/i,
-    east: /east/i,
-    west: /west/i
-  };
-  function getResponsiveConfig() {
-    var mobileConfig = {
-      isMobile: true,
-      spacing: {
-        small: '10px',
-        medium: '15px',
-        statsMarginBottom: '8px',
-        completionMarginTop: '8px'
-      },
-      container: {
-        padding: '10px',
-        marginTop: '10px'
-      },
-      typography: {
-        heading: '1.1em',
-        stats: '1em',
-        statsSubtext: '0.9em',
-        completion: '0.95em'
-      },
-      compass: {
-        baseSize: 320
-      },
-      button: {
-        padding: '6px 12px',
-        fontSize: '0.9em',
-        marginTop: '10px'
+  // lib/panel-host.js
+  var require_panel_host = __commonJS({
+    "lib/panel-host.js"(exports, module) {
+      var HOST_ID = "parkrun-panel-host";
+      var HOUSE_BACKGROUND = "#2b223d";
+      var HOUSE_ACCENT = "#FFA300";
+      var HOUSE_TEXT = "#e0e0e0";
+      function attachPanel(element, { id, label, insertionPoint, storageKey }) {
+        if (!element || !insertionPoint || !insertionPoint.parentNode) {
+          return;
+        }
+        element.id = id;
+        element.dataset.parkrunPanel = id;
+        element.dataset.parkrunPanelLabel = label;
+        element.dataset.parkrunPanelStorage = storageKey;
+        if (!element.parentNode) {
+          insertionPoint.parentNode.insertBefore(element, insertionPoint.nextSibling);
+        }
+        refreshPanelHost(insertionPoint, storageKey);
       }
-    };
-    var desktopConfig = {
-      isMobile: false,
-      spacing: {
-        small: '20px',
-        medium: '20px',
-        statsMarginBottom: '10px',
-        completionMarginTop: '10px'
-      },
-      container: {
-        padding: '20px',
-        marginTop: '20px'
-      },
-      typography: {
-        heading: '1.3em',
-        stats: '1.2em',
-        statsSubtext: '1em',
-        completion: '1.1em'
-      },
-      compass: {
-        baseSize: 700
-      },
-      button: {
-        padding: '8px 15px',
-        fontSize: '1em',
-        marginTop: '15px'
+      function refreshPanelHost(insertionPoint, storageKey) {
+        const panels = markedPanels(storageKey);
+        if (!panels.length) {
+          return;
+        }
+        const host = ensureHost(insertionPoint, storageKey);
+        panels.forEach((panel) => host.appendChild(panel));
+        host.style.maxWidth = widestMaxWidth(panels);
+        renderHost(host, panels, storageKey);
       }
+      function markedPanels(storageKey) {
+        return [...document.querySelectorAll("[data-parkrun-panel]")].filter((panel) => panel.dataset.parkrunPanelStorage === storageKey).sort(
+          (left, right) => left.dataset.parkrunPanelLabel.localeCompare(right.dataset.parkrunPanelLabel, void 0, {
+            sensitivity: "base"
+          })
+        );
+      }
+      function ensureHost(insertionPoint, storageKey) {
+        const existing = document.getElementById(HOST_ID);
+        if (existing) {
+          return existing;
+        }
+        const host = document.createElement("div");
+        host.id = HOST_ID;
+        host.dataset.parkrunPanelStorage = storageKey;
+        host.style.width = "100%";
+        host.style.marginLeft = "auto";
+        host.style.marginRight = "auto";
+        insertionPoint.parentNode.insertBefore(host, insertionPoint.nextSibling);
+        return host;
+      }
+      function widestMaxWidth(panels) {
+        const widths = panels.map((panel) => panel.style.maxWidth).filter((value) => value.endsWith("px")).map((value) => Number.parseInt(value, 10));
+        return widths.length ? `${Math.max(...widths)}px` : "none";
+      }
+      function renderHost(host, panels, storageKey) {
+        const selectedId = selectedPanelId(panels, storageKey);
+        syncTabList(host, panels, selectedId, storageKey);
+        panels.forEach((panel) => {
+          const selected = panel.id === selectedId;
+          setPanelVisible(panel, selected);
+          if (panels.length > 1) {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `${panel.id}-tab`);
+          } else {
+            panel.removeAttribute("role");
+            panel.removeAttribute("aria-labelledby");
+          }
+          if (selected) {
+            showPanel(panel);
+          }
+        });
+      }
+      function syncTabList(host, panels, selectedId, storageKey) {
+        const existing = host.querySelector('[role="tablist"]');
+        const currentIds = existing ? [...existing.querySelectorAll('[role="tab"]')].map((tab) => tab.getAttribute("aria-controls")) : [];
+        const nextIds = panels.map((panel) => panel.id);
+        const sameTabs = panels.length > 1 && currentIds.length === nextIds.length && currentIds.every((id, index) => id === nextIds[index]);
+        if (panels.length < 2) {
+          existing == null ? void 0 : existing.remove();
+          return;
+        }
+        if (!sameTabs) {
+          existing == null ? void 0 : existing.remove();
+          host.insertBefore(createTabList(panels, selectedId, storageKey), host.firstChild);
+          return;
+        }
+        [...existing.querySelectorAll('[role="tab"]')].forEach((tab) => {
+          const selected = tab.getAttribute("aria-controls") === selectedId;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          styleTab(tab, selected);
+        });
+      }
+      function selectedPanelId(panels, storageKey) {
+        const storedId = localStorage.getItem(storageKey);
+        return panels.some((panel) => panel.id === storedId) ? storedId : panels[0].id;
+      }
+      function createTabList(panels, selectedId, storageKey) {
+        const tabList = document.createElement("div");
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute("aria-label", "Installed parkrun panels");
+        tabList.style.display = "flex";
+        tabList.style.flexWrap = "wrap";
+        tabList.style.gap = "8px";
+        tabList.style.justifyContent = "center";
+        tabList.style.margin = "12px auto";
+        panels.forEach((panel) => {
+          tabList.appendChild(createTab(panel, panel.id === selectedId, panels, storageKey));
+        });
+        tabList.addEventListener("keydown", (event) => {
+          onTabKey(event, tabList, panels, storageKey);
+        });
+        return tabList;
+      }
+      function createTab(panel, selected, panels, storageKey) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.id = `${panel.id}-tab`;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+        tab.textContent = panel.dataset.parkrunPanelLabel;
+        styleTab(tab, selected);
+        tab.addEventListener("click", () => {
+          var _a;
+          selectPanel(panels, panel.id, storageKey);
+          (_a = document.getElementById(tab.id)) == null ? void 0 : _a.focus();
+        });
+        tab.addEventListener("focus", () => {
+          tab.style.outline = `2px solid ${HOUSE_ACCENT}`;
+          tab.style.outlineOffset = "2px";
+        });
+        tab.addEventListener("blur", () => {
+          tab.style.outline = "none";
+        });
+        return tab;
+      }
+      function styleTab(tab, selected) {
+        tab.style.backgroundColor = selected ? HOUSE_ACCENT : HOUSE_BACKGROUND;
+        tab.style.color = selected ? HOUSE_BACKGROUND : HOUSE_TEXT;
+        tab.style.border = `1px solid ${HOUSE_ACCENT}`;
+        tab.style.borderRadius = "4px";
+        tab.style.padding = "6px 12px";
+        tab.style.cursor = "pointer";
+        tab.style.fontWeight = "bold";
+      }
+      function onTabKey(event, tabList, panels, storageKey) {
+        var _a;
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+        const currentIndex = tabs.indexOf(event.target);
+        if (currentIndex < 0) {
+          return;
+        }
+        const nextIndex = nextTabIndex(event.key, currentIndex, tabs.length);
+        if (nextIndex === null) {
+          return;
+        }
+        event.preventDefault();
+        selectPanel(panels, panels[nextIndex].id, storageKey);
+        (_a = document.getElementById(`${panels[nextIndex].id}-tab`)) == null ? void 0 : _a.focus();
+      }
+      function nextTabIndex(key, currentIndex, count) {
+        if (key === "ArrowRight") {
+          return (currentIndex + 1) % count;
+        }
+        if (key === "ArrowLeft") {
+          return (currentIndex - 1 + count) % count;
+        }
+        if (key === "Home") {
+          return 0;
+        }
+        if (key === "End") {
+          return count - 1;
+        }
+        return null;
+      }
+      function selectPanel(panels, panelId, storageKey) {
+        localStorage.setItem(storageKey, panelId);
+        const host = document.getElementById(HOST_ID);
+        if (host) {
+          renderHost(host, panels, storageKey);
+        }
+      }
+      function setPanelVisible(panel, visible) {
+        if (visible) {
+          panel.hidden = false;
+          panel.removeAttribute("aria-hidden");
+          panel.style.display = panel.dataset.parkrunPanelDisplay || "";
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(panel.dataset, "parkrunPanelDisplay")) {
+          panel.dataset.parkrunPanelDisplay = panel.style.display;
+        }
+        panel.hidden = true;
+        panel.setAttribute("aria-hidden", "true");
+        panel.style.display = "none";
+      }
+      function showPanel(panel) {
+        panel.querySelectorAll("canvas").forEach((canvas) => {
+          var _a, _b, _c;
+          (_c = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas)) == null ? void 0 : _c.resize();
+        });
+        panel.dispatchEvent(new Event("parkrun-panel-shown"));
+      }
+      module.exports = {
+        attachPanel
+      };
+    }
+  });
+
+  // src/compass-challenge.user.js
+  (function() {
+    "use strict";
+    const { attachPanel } = require_panel_host();
+    const STYLES = {
+      backgroundColor: "#2b223d",
+      accentColor: "#FFA300",
+      completedColor: "#53BA9D",
+      pendingColor: "#666",
+      textColor: "#e0e0e0",
+      subtleTextColor: "#cccccc"
     };
-    var isMobile = window.innerWidth < 768;
-    return isMobile ? mobileConfig : desktopConfig;
-  }
-  function findResultsTable() {
-    var tables = document.querySelectorAll('#results');
-    return tables[tables.length - 1];
-  }
-  function extractCompassData(table) {
-    var directions = {
-      north: null,
-      south: null,
-      east: null,
-      west: null
+    const DIRECTION_PATTERNS = {
+      north: /north/i,
+      south: /south/i,
+      east: /east/i,
+      west: /west/i
     };
-    var completedCount = 0;
-    var dateOfCompletion = null;
-    var totalEvents = 0;
-    var rows = table.querySelectorAll('tr');
-    // First collect all results since they're in reverse order
-    var allResults = [];
-    rows.forEach(function (row) {
-      var cells = row.querySelectorAll('td');
-      if (cells.length < 5) return;
-      var eventName = cells[0].textContent.trim();
-      var date = cells[1].textContent.trim();
-      var eventNumber = cells[2].textContent.trim();
-      var time = cells[4].textContent.trim();
-      if (!time || !eventNumber || !date || !eventName) return;
-      allResults.push({
-        eventName: eventName,
-        date: date,
-        eventNumber: eventNumber,
-        time: time
+    function getResponsiveConfig() {
+      const mobileConfig = {
+        isMobile: true,
+        spacing: {
+          small: "10px",
+          medium: "15px",
+          statsMarginBottom: "8px",
+          completionMarginTop: "8px"
+        },
+        container: {
+          padding: "10px",
+          marginTop: "10px"
+        },
+        typography: {
+          heading: "1.1em",
+          stats: "1em",
+          statsSubtext: "0.9em",
+          completion: "0.95em"
+        },
+        compass: {
+          baseSize: 320
+        },
+        button: {
+          padding: "6px 12px",
+          fontSize: "0.9em",
+          marginTop: "10px"
+        }
+      };
+      const desktopConfig = {
+        isMobile: false,
+        spacing: {
+          small: "20px",
+          medium: "20px",
+          statsMarginBottom: "10px",
+          completionMarginTop: "10px"
+        },
+        container: {
+          padding: "20px",
+          marginTop: "20px"
+        },
+        typography: {
+          heading: "1.3em",
+          stats: "1.2em",
+          statsSubtext: "1em",
+          completion: "1.1em"
+        },
+        compass: {
+          baseSize: 700
+        },
+        button: {
+          padding: "8px 15px",
+          fontSize: "1em",
+          marginTop: "15px"
+        }
+      };
+      const isMobile = window.innerWidth < 768;
+      return isMobile ? mobileConfig : desktopConfig;
+    }
+    function findResultsTable() {
+      const tables = document.querySelectorAll("#results");
+      return tables[tables.length - 1];
+    }
+    function extractCompassData(table) {
+      const directions = {
+        north: null,
+        south: null,
+        east: null,
+        west: null
+      };
+      let completedCount = 0;
+      let dateOfCompletion = null;
+      let totalEvents = 0;
+      const rows = table.querySelectorAll("tr");
+      const allResults = [];
+      rows.forEach((row) => {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 5) return;
+        const eventName = cells[0].textContent.trim();
+        const date = cells[1].textContent.trim();
+        const eventNumber = cells[2].textContent.trim();
+        const time = cells[4].textContent.trim();
+        if (!time || !eventNumber || !date || !eventName) return;
+        allResults.push({
+          eventName,
+          date,
+          eventNumber,
+          time
+        });
       });
-    });
-
-    // Process in chronological order (reverse the array)
-    var reversedResults = allResults.reverse();
-    for (var i = 0; !dateOfCompletion && i < reversedResults.length; i++) {
-      var result = reversedResults[i];
-      var eventName = result.eventName,
-        date = result.date,
-        eventNumber = result.eventNumber,
-        time = result.time;
-      totalEvents++;
-
-      // Check for compass directions in the event name
-      for (var _i = 0, _Object$entries = Object.entries(DIRECTION_PATTERNS); _i < _Object$entries.length; _i++) {
-        var _Object$entries$_i = _slicedToArray(_Object$entries[_i], 2),
-          direction = _Object$entries$_i[0],
-          pattern = _Object$entries$_i[1];
-        if (pattern.test(eventName) && !directions[direction]) {
-          directions[direction] = {
-            eventName: eventName,
-            date: date,
-            eventNumber: eventNumber,
-            time: time
-          };
-          completedCount++;
-
-          // Check if we've completed the challenge with this event
-          if (completedCount === 4 && !dateOfCompletion) {
-            dateOfCompletion = date;
+      const reversedResults = allResults.reverse();
+      for (let i = 0; !dateOfCompletion && i < reversedResults.length; i++) {
+        const result = reversedResults[i];
+        const { eventName, date, eventNumber, time } = result;
+        totalEvents++;
+        for (const [direction, pattern] of Object.entries(DIRECTION_PATTERNS)) {
+          if (pattern.test(eventName) && !directions[direction]) {
+            directions[direction] = {
+              eventName,
+              date,
+              eventNumber,
+              time
+            };
+            completedCount++;
+            if (completedCount === 4 && !dateOfCompletion) {
+              dateOfCompletion = date;
+            }
           }
         }
       }
+      return {
+        directions,
+        completedCount,
+        dateOfCompletion,
+        totalEvents
+      };
     }
-    return {
-      directions: directions,
-      completedCount: completedCount,
-      dateOfCompletion: dateOfCompletion,
-      totalEvents: totalEvents
-    };
-  }
-  function createCompassContainer(title) {
-    var responsive = getResponsiveConfig();
-    var container = document.createElement('div');
-    container.className = 'parkrun-compass-container';
-    container.style.width = '100%';
-    container.style.maxWidth = '800px';
-    container.style.margin = "".concat(responsive.container.marginTop, " auto");
-    container.style.padding = responsive.container.padding;
-    container.style.backgroundColor = STYLES.backgroundColor;
-    container.style.borderRadius = '8px';
-    container.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-    container.style.textAlign = 'center';
-    var heading = document.createElement('h3');
-    heading.textContent = title;
-    heading.style.marginBottom = responsive.spacing.small;
-    heading.style.color = STYLES.accentColor;
-    heading.style.fontSize = responsive.typography.heading;
-    container.appendChild(heading);
-    return container;
-  }
-  function createCompass(data) {
-    var responsive = getResponsiveConfig();
-    var container = createCompassContainer('Compass Challenge');
-
-    // Add stats
-    var statsContainer = document.createElement('div');
-    statsContainer.style.marginBottom = responsive.spacing.small;
-    statsContainer.style.color = STYLES.textColor;
-    var statsText = "<div style=\"font-size: ".concat(responsive.typography.stats, "; margin-bottom: ").concat(responsive.spacing.statsMarginBottom, ";\"><strong>").concat(data.completedCount, " of 4</strong> compass directions completed</div>");
-    statsText += "<div style=\"font-size: ".concat(responsive.typography.statsSubtext, ";\">After ").concat(data.totalEvents, " parkruns</div>");
-    if (data.dateOfCompletion) {
-      statsText += "<div style=\"margin-top: ".concat(responsive.spacing.completionMarginTop, "; font-size: ").concat(responsive.typography.completion, ";\">\uD83E\uDDED Challenge completed on ").concat(data.dateOfCompletion, "</div>");
+    function createCompassContainer(title) {
+      const responsive = getResponsiveConfig();
+      const container = document.createElement("div");
+      container.className = "parkrun-compass-container";
+      container.style.width = "100%";
+      container.style.maxWidth = "800px";
+      container.style.margin = `${responsive.container.marginTop} auto`;
+      container.style.padding = responsive.container.padding;
+      container.style.backgroundColor = STYLES.backgroundColor;
+      container.style.borderRadius = "8px";
+      container.style.boxShadow = "0 2px 4px rgba(0,0,0,0.1)";
+      container.style.textAlign = "center";
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      heading.style.marginBottom = responsive.spacing.small;
+      heading.style.color = STYLES.accentColor;
+      heading.style.fontSize = responsive.typography.heading;
+      container.appendChild(heading);
+      return container;
     }
-    statsContainer.innerHTML = statsText;
-    container.appendChild(statsContainer);
-
-    // Calculate responsive compass size
-    var desktopBaseSize = 700; // Reference size for scaling calculations
-    var baseSize = responsive.isMobile ? Math.min(responsive.compass.baseSize, window.innerWidth - 40) : responsive.compass.baseSize;
-
-    // Create compass visual
-    var compassContainer = document.createElement('div');
-    compassContainer.style.position = 'relative';
-    compassContainer.style.width = "".concat(baseSize, "px");
-    compassContainer.style.height = "".concat(baseSize, "px");
-    compassContainer.style.margin = '0 auto';
-    compassContainer.style.boxSizing = 'content-box';
-
-    // Create SVG for compass
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('width', '100%');
-    svg.setAttribute('height', '100%');
-    svg.setAttribute('viewBox', "0 0 ".concat(desktopBaseSize, " ").concat(desktopBaseSize));
-    svg.style.position = 'absolute';
-    svg.style.top = '0';
-    svg.style.left = '0';
-
-    // Define centers and radius (using fixed coordinate system - viewBox handles scaling)
-    var centerX = 350;
-    var centerY = 350;
-    var innerRadius = 30;
-    var outerRadius = 230;
-
-    // Create the main compass circle
-    var compassCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    compassCircle.setAttribute('cx', centerX);
-    compassCircle.setAttribute('cy', centerY);
-    compassCircle.setAttribute('r', outerRadius);
-    compassCircle.setAttribute('fill', '#334');
-    compassCircle.setAttribute('stroke', STYLES.accentColor);
-    compassCircle.setAttribute('stroke-width', '5');
-    svg.appendChild(compassCircle);
-
-    // First add directions and paths - we'll add the center rose later to ensure higher z-index
-    var directions = [{
-      name: 'north',
-      angle: 270,
-      label: 'N',
-      data: data.directions.north
-    }, {
-      name: 'east',
-      angle: 0,
-      label: 'E',
-      data: data.directions.east
-    }, {
-      name: 'south',
-      angle: 90,
-      label: 'S',
-      data: data.directions.south
-    }, {
-      name: 'west',
-      angle: 180,
-      label: 'W',
-      data: data.directions.west
-    }];
-
-    // Draw the needle for each direction
-    directions.forEach(function (dir) {
-      var angle = dir.angle * (Math.PI / 180);
-
-      // Calculate the coordinates for the diamond shape
-      var tipX = centerX + outerRadius * Math.cos(angle);
-      var tipY = centerY + outerRadius * Math.sin(angle);
-
-      // Calculate the middle point (50% from center to edge)
-      var midDistance = outerRadius * 0.5;
-      var needleWidth = outerRadius * 0.12;
-      var midPointX = centerX + midDistance * Math.cos(angle);
-      var midPointY = centerY + midDistance * Math.sin(angle);
-
-      // Calculate the perpendicular angle
-      var perpAngle = angle + Math.PI / 2;
-
-      // Calculate width points at the middle of the needle
-      var widthX1 = midPointX + needleWidth * Math.cos(perpAngle);
-      var widthY1 = midPointY + needleWidth * Math.sin(perpAngle);
-      var widthX2 = midPointX - needleWidth * Math.cos(perpAngle);
-      var widthY2 = midPointY - needleWidth * Math.sin(perpAngle);
-
-      // Create needle path
-      var needlePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      var pathData = "M ".concat(centerX, " ").concat(centerY, " L ").concat(widthX1, " ").concat(widthY1, " L ").concat(tipX, " ").concat(tipY, " L ").concat(widthX2, " ").concat(widthY2, " Z");
-      needlePath.setAttribute('d', pathData);
-      needlePath.setAttribute('fill', dir.data ? STYLES.completedColor : STYLES.pendingColor);
-      needlePath.setAttribute('stroke', '#000');
-      needlePath.setAttribute('stroke-width', '1');
-      needlePath.setAttribute('stroke-opacity', '0.3');
-      svg.appendChild(needlePath);
-
-      // Add direction label (N, E, S, W)
-      var labelDistance = outerRadius * 0.5;
-      var labelX = centerX + labelDistance * Math.cos(angle);
-      var labelY = centerY + labelDistance * Math.sin(angle);
-      var dirLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      dirLabel.setAttribute('x', labelX);
-      dirLabel.setAttribute('y', labelY);
-      dirLabel.setAttribute('text-anchor', 'middle');
-      dirLabel.setAttribute('dominant-baseline', 'middle');
-      dirLabel.setAttribute('fill', '#fff');
-      dirLabel.setAttribute('font-size', '28px');
-      dirLabel.setAttribute('font-weight', 'bold');
-      dirLabel.setAttribute('stroke', '#000');
-      dirLabel.setAttribute('stroke-width', '1');
-      dirLabel.setAttribute('paint-order', 'stroke');
-      dirLabel.textContent = dir.label;
-      svg.appendChild(dirLabel);
-
-      // Add parkrun info if completed
-      if (dir.data) {
-        // Extract parkrun name without "parkrun" suffix
-        var nameMatch = dir.data.eventName.match(/(.+?)(?:\s+parkrun)?$/i);
-        var displayName = nameMatch ? nameMatch[1] : dir.data.eventName;
-
-        // Create combined text (name and date)
-        var combinedText = "".concat(displayName, " - ").concat(dir.data.date);
-
-        // Create curved text path around the outside of the circle
-        var pathId = "text-path-".concat(dir.name);
-        var textPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-
-        // Create curved path for each direction that follows the circle circumference
-        var pathD = '';
-        var adjustedOffset = outerRadius + 15; // Match the offset used for other directions
-        var pathWidth = 170;
-        switch (dir.name) {
-          case 'north':
-            pathD = "M ".concat(centerX - pathWidth, " ").concat(centerY - adjustedOffset, " A ").concat(adjustedOffset, " ").concat(adjustedOffset, " 0 0 1 ").concat(centerX + pathWidth, " ").concat(centerY - adjustedOffset);
-            break;
-          case 'east':
-            pathD = "M ".concat(centerX + adjustedOffset, " ").concat(centerY - pathWidth, " A ").concat(adjustedOffset, " ").concat(adjustedOffset, " 0 0 1 ").concat(centerX + adjustedOffset, " ").concat(centerY + pathWidth);
-            break;
-          case 'south':
-            // Arc from left to right across the bottom (text curves anticlockwise)
-            pathD = "M ".concat(centerX - pathWidth, " ").concat(centerY + adjustedOffset, " A ").concat(adjustedOffset, " ").concat(adjustedOffset, " 0 0 0 ").concat(centerX + pathWidth, " ").concat(centerY + adjustedOffset);
-            break;
-          case 'west':
-            pathD = "M ".concat(centerX - adjustedOffset, " ").concat(centerY + pathWidth, " A ").concat(adjustedOffset, " ").concat(adjustedOffset, " 0 0 1 ").concat(centerX - adjustedOffset, " ").concat(centerY - pathWidth);
-            break;
-          default:
-            console.warn("Unknown direction: ".concat(dir.name));
-            break;
-        }
-        textPath.setAttribute('id', pathId);
-        textPath.setAttribute('d', pathD);
-        textPath.setAttribute('fill', 'none');
-        svg.appendChild(textPath);
-
-        // Create the text element
-        var eventText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        eventText.setAttribute('fill', '#FFFFFF');
-        eventText.setAttribute('font-size', '14px');
-        eventText.setAttribute('font-weight', 'bold');
-
-        // Create the textPath element
-        var textPathElement = document.createElementNS('http://www.w3.org/2000/svg', 'textPath');
-        textPathElement.setAttribute('href', "#".concat(pathId));
-        textPathElement.setAttribute('startOffset', '50%');
-        textPathElement.setAttribute('text-anchor', 'middle');
-        if (dir.name === 'south') {
-          textPathElement.setAttribute('side', 'left'); // Ensures the text is rendered anticlockwise
-        }
-        textPathElement.textContent = combinedText;
-
-        // Append the textPath to the text element
-        eventText.appendChild(textPathElement);
-
-        // Append the text element to the SVG
-        svg.appendChild(eventText);
+    function createCompass(data) {
+      const responsive = getResponsiveConfig();
+      const container = createCompassContainer("Compass Challenge");
+      const statsContainer = document.createElement("div");
+      statsContainer.style.marginBottom = responsive.spacing.small;
+      statsContainer.style.color = STYLES.textColor;
+      let statsText = `<div style="font-size: ${responsive.typography.stats}; margin-bottom: ${responsive.spacing.statsMarginBottom};"><strong>${data.completedCount} of 4</strong> compass directions completed</div>`;
+      statsText += `<div style="font-size: ${responsive.typography.statsSubtext};">After ${data.totalEvents} parkruns</div>`;
+      if (data.dateOfCompletion) {
+        statsText += `<div style="margin-top: ${responsive.spacing.completionMarginTop}; font-size: ${responsive.typography.completion};">🧭 Challenge completed on ${data.dateOfCompletion}</div>`;
       }
-    });
-
-    // Add drop shadow filter for text
-    var defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
-    var filter = document.createElementNS('http://www.w3.org/2000/svg', 'filter');
-    filter.setAttribute('id', 'text-shadow');
-    filter.setAttribute('x', '-20%');
-    filter.setAttribute('y', '-20%');
-    filter.setAttribute('width', '140%');
-    filter.setAttribute('height', '140%');
-    var feDropShadow = document.createElementNS('http://www.w3.org/2000/svg', 'feDropShadow');
-    feDropShadow.setAttribute('dx', '0');
-    feDropShadow.setAttribute('dy', '0');
-    feDropShadow.setAttribute('stdDeviation', '2');
-    feDropShadow.setAttribute('flood-color', '#000000');
-    feDropShadow.setAttribute('flood-opacity', '0.7');
-    filter.appendChild(feDropShadow);
-    defs.appendChild(filter);
-    svg.appendChild(defs);
-
-    // Now add compass center AFTER all needles to ensure higher z-index
-    var centerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    centerCircle.setAttribute('cx', centerX);
-    centerCircle.setAttribute('cy', centerY);
-    centerCircle.setAttribute('r', innerRadius);
-    centerCircle.setAttribute('fill', STYLES.accentColor);
-    svg.appendChild(centerCircle);
-
-    // Make sure the percentage is added last to be on top of everything
-    var percentageText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    percentageText.setAttribute('x', centerX);
-    percentageText.setAttribute('y', centerY);
-    percentageText.setAttribute('text-anchor', 'middle');
-    percentageText.setAttribute('dominant-baseline', 'middle');
-    percentageText.setAttribute('fill', STYLES.backgroundColor);
-    percentageText.setAttribute('font-size', '24px');
-    percentageText.setAttribute('font-weight', 'bold');
-    percentageText.textContent = "".concat(Math.round(data.completedCount / 4 * 100), "%");
-    svg.appendChild(percentageText);
-    compassContainer.appendChild(svg);
-    container.appendChild(compassContainer);
-
-    // Add download button
-    addDownloadButton(container);
-    return container;
-  }
-  function addDownloadButton(container) {
-    var responsive = getResponsiveConfig();
-    var btnContainer = document.createElement('div');
-    btnContainer.style.marginTop = responsive.button.marginTop;
-    btnContainer.id = 'compass-download-btn-container';
-    var downloadBtn = document.createElement('button');
-    downloadBtn.textContent = '💾 Save as Image';
-    downloadBtn.style.padding = responsive.button.padding;
-    downloadBtn.style.backgroundColor = STYLES.accentColor;
-    downloadBtn.style.color = STYLES.backgroundColor;
-    downloadBtn.style.border = 'none';
-    downloadBtn.style.borderRadius = '4px';
-    downloadBtn.style.cursor = 'pointer';
-    downloadBtn.style.fontWeight = 'bold';
-    downloadBtn.style.fontSize = responsive.button.fontSize;
-
-    // Add hover effect
-    downloadBtn.addEventListener('mouseover', function () {
-      this.style.backgroundColor = '#e59200';
-    });
-    downloadBtn.addEventListener('mouseout', function () {
-      this.style.backgroundColor = STYLES.accentColor;
-    });
-
-    // Download handler
-    downloadBtn.addEventListener('click', function () {
-      // Hide the download button temporarily for the screenshot
-      downloadBtn.style.display = 'none';
-      html2canvas(container, {
-        backgroundColor: STYLES.backgroundColor,
-        scale: 2,
-        // Higher resolution
-        logging: false,
-        allowTaint: true,
-        useCORS: true
-      }).then(function (canvas) {
-        // Show the button again
-        downloadBtn.style.display = 'block';
-        var link = document.createElement('a');
-        var timestamp = new Date().toISOString().split('T')[0];
-        var pageUrl = window.location.pathname.split('/');
-        var parkrunnerId = pageUrl[2] || 'parkrunner';
-        link.download = "compass-challenge-".concat(parkrunnerId, "-").concat(timestamp, ".png");
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+      statsContainer.innerHTML = statsText;
+      container.appendChild(statsContainer);
+      const desktopBaseSize = 700;
+      const baseSize = responsive.isMobile ? Math.min(responsive.compass.baseSize, window.innerWidth - 40) : responsive.compass.baseSize;
+      const compassContainer = document.createElement("div");
+      compassContainer.style.position = "relative";
+      compassContainer.style.width = `${baseSize}px`;
+      compassContainer.style.height = `${baseSize}px`;
+      compassContainer.style.margin = "0 auto";
+      compassContainer.style.boxSizing = "content-box";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("height", "100%");
+      svg.setAttribute("viewBox", `0 0 ${desktopBaseSize} ${desktopBaseSize}`);
+      svg.style.position = "absolute";
+      svg.style.top = "0";
+      svg.style.left = "0";
+      const centerX = 350;
+      const centerY = 350;
+      const innerRadius = 30;
+      const outerRadius = 230;
+      const compassCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      compassCircle.setAttribute("cx", centerX);
+      compassCircle.setAttribute("cy", centerY);
+      compassCircle.setAttribute("r", outerRadius);
+      compassCircle.setAttribute("fill", "#334");
+      compassCircle.setAttribute("stroke", STYLES.accentColor);
+      compassCircle.setAttribute("stroke-width", "5");
+      svg.appendChild(compassCircle);
+      const directions = [
+        { name: "north", angle: 270, label: "N", data: data.directions.north },
+        { name: "east", angle: 0, label: "E", data: data.directions.east },
+        { name: "south", angle: 90, label: "S", data: data.directions.south },
+        { name: "west", angle: 180, label: "W", data: data.directions.west }
+      ];
+      directions.forEach((dir) => {
+        const angle = dir.angle * (Math.PI / 180);
+        const tipX = centerX + outerRadius * Math.cos(angle);
+        const tipY = centerY + outerRadius * Math.sin(angle);
+        const midDistance = outerRadius * 0.5;
+        const needleWidth = outerRadius * 0.12;
+        const midPointX = centerX + midDistance * Math.cos(angle);
+        const midPointY = centerY + midDistance * Math.sin(angle);
+        const perpAngle = angle + Math.PI / 2;
+        const widthX1 = midPointX + needleWidth * Math.cos(perpAngle);
+        const widthY1 = midPointY + needleWidth * Math.sin(perpAngle);
+        const widthX2 = midPointX - needleWidth * Math.cos(perpAngle);
+        const widthY2 = midPointY - needleWidth * Math.sin(perpAngle);
+        const needlePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const pathData = `M ${centerX} ${centerY} L ${widthX1} ${widthY1} L ${tipX} ${tipY} L ${widthX2} ${widthY2} Z`;
+        needlePath.setAttribute("d", pathData);
+        needlePath.setAttribute("fill", dir.data ? STYLES.completedColor : STYLES.pendingColor);
+        needlePath.setAttribute("stroke", "#000");
+        needlePath.setAttribute("stroke-width", "1");
+        needlePath.setAttribute("stroke-opacity", "0.3");
+        svg.appendChild(needlePath);
+        const labelDistance = outerRadius * 0.5;
+        const labelX = centerX + labelDistance * Math.cos(angle);
+        const labelY = centerY + labelDistance * Math.sin(angle);
+        const dirLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        dirLabel.setAttribute("x", labelX);
+        dirLabel.setAttribute("y", labelY);
+        dirLabel.setAttribute("text-anchor", "middle");
+        dirLabel.setAttribute("dominant-baseline", "middle");
+        dirLabel.setAttribute("fill", "#fff");
+        dirLabel.setAttribute("font-size", "28px");
+        dirLabel.setAttribute("font-weight", "bold");
+        dirLabel.setAttribute("stroke", "#000");
+        dirLabel.setAttribute("stroke-width", "1");
+        dirLabel.setAttribute("paint-order", "stroke");
+        dirLabel.textContent = dir.label;
+        svg.appendChild(dirLabel);
+        if (dir.data) {
+          const nameMatch = dir.data.eventName.match(/(.+?)(?:\s+parkrun)?$/i);
+          const displayName = nameMatch ? nameMatch[1] : dir.data.eventName;
+          const combinedText = `${displayName} - ${dir.data.date}`;
+          const pathId = `text-path-${dir.name}`;
+          const textPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          let pathD = "";
+          const adjustedOffset = outerRadius + 15;
+          const pathWidth = 170;
+          switch (dir.name) {
+            case "north":
+              pathD = `M ${centerX - pathWidth} ${centerY - adjustedOffset} A ${adjustedOffset} ${adjustedOffset} 0 0 1 ${centerX + pathWidth} ${centerY - adjustedOffset}`;
+              break;
+            case "east":
+              pathD = `M ${centerX + adjustedOffset} ${centerY - pathWidth} A ${adjustedOffset} ${adjustedOffset} 0 0 1 ${centerX + adjustedOffset} ${centerY + pathWidth}`;
+              break;
+            case "south":
+              pathD = `M ${centerX - pathWidth} ${centerY + adjustedOffset} A ${adjustedOffset} ${adjustedOffset} 0 0 0 ${centerX + pathWidth} ${centerY + adjustedOffset}`;
+              break;
+            case "west":
+              pathD = `M ${centerX - adjustedOffset} ${centerY + pathWidth} A ${adjustedOffset} ${adjustedOffset} 0 0 1 ${centerX - adjustedOffset} ${centerY - pathWidth}`;
+              break;
+            default:
+              console.warn(`Unknown direction: ${dir.name}`);
+              break;
+          }
+          textPath.setAttribute("id", pathId);
+          textPath.setAttribute("d", pathD);
+          textPath.setAttribute("fill", "none");
+          svg.appendChild(textPath);
+          const eventText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          eventText.setAttribute("fill", "#FFFFFF");
+          eventText.setAttribute("font-size", "14px");
+          eventText.setAttribute("font-weight", "bold");
+          const textPathElement = document.createElementNS("http://www.w3.org/2000/svg", "textPath");
+          textPathElement.setAttribute("href", `#${pathId}`);
+          textPathElement.setAttribute("startOffset", "50%");
+          textPathElement.setAttribute("text-anchor", "middle");
+          if (dir.name === "south") {
+            textPathElement.setAttribute("side", "left");
+          }
+          textPathElement.textContent = combinedText;
+          eventText.appendChild(textPathElement);
+          svg.appendChild(eventText);
+        }
       });
-    });
-    btnContainer.appendChild(downloadBtn);
-    container.appendChild(btnContainer);
-  }
-  function insertAfterTitle(element) {
-    var pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
+      const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      const filter = document.createElementNS("http://www.w3.org/2000/svg", "filter");
+      filter.setAttribute("id", "text-shadow");
+      filter.setAttribute("x", "-20%");
+      filter.setAttribute("y", "-20%");
+      filter.setAttribute("width", "140%");
+      filter.setAttribute("height", "140%");
+      const feDropShadow = document.createElementNS("http://www.w3.org/2000/svg", "feDropShadow");
+      feDropShadow.setAttribute("dx", "0");
+      feDropShadow.setAttribute("dy", "0");
+      feDropShadow.setAttribute("stdDeviation", "2");
+      feDropShadow.setAttribute("flood-color", "#000000");
+      feDropShadow.setAttribute("flood-opacity", "0.7");
+      filter.appendChild(feDropShadow);
+      defs.appendChild(filter);
+      svg.appendChild(defs);
+      const centerCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      centerCircle.setAttribute("cx", centerX);
+      centerCircle.setAttribute("cy", centerY);
+      centerCircle.setAttribute("r", innerRadius);
+      centerCircle.setAttribute("fill", STYLES.accentColor);
+      svg.appendChild(centerCircle);
+      const percentageText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      percentageText.setAttribute("x", centerX);
+      percentageText.setAttribute("y", centerY);
+      percentageText.setAttribute("text-anchor", "middle");
+      percentageText.setAttribute("dominant-baseline", "middle");
+      percentageText.setAttribute("fill", STYLES.backgroundColor);
+      percentageText.setAttribute("font-size", "24px");
+      percentageText.setAttribute("font-weight", "bold");
+      percentageText.textContent = `${Math.round(data.completedCount / 4 * 100)}%`;
+      svg.appendChild(percentageText);
+      compassContainer.appendChild(svg);
+      container.appendChild(compassContainer);
+      addDownloadButton(container);
+      return container;
+    }
+    function addDownloadButton(container) {
+      const responsive = getResponsiveConfig();
+      const btnContainer = document.createElement("div");
+      btnContainer.style.marginTop = responsive.button.marginTop;
+      btnContainer.id = "compass-download-btn-container";
+      const downloadBtn = document.createElement("button");
+      downloadBtn.textContent = "💾 Save as Image";
+      downloadBtn.style.padding = responsive.button.padding;
+      downloadBtn.style.backgroundColor = STYLES.accentColor;
+      downloadBtn.style.color = STYLES.backgroundColor;
+      downloadBtn.style.border = "none";
+      downloadBtn.style.borderRadius = "4px";
+      downloadBtn.style.cursor = "pointer";
+      downloadBtn.style.fontWeight = "bold";
+      downloadBtn.style.fontSize = responsive.button.fontSize;
+      downloadBtn.addEventListener("mouseover", function() {
+        this.style.backgroundColor = "#e59200";
+      });
+      downloadBtn.addEventListener("mouseout", function() {
+        this.style.backgroundColor = STYLES.accentColor;
+      });
+      downloadBtn.addEventListener("click", function() {
+        downloadBtn.style.display = "none";
+        html2canvas(container, {
+          backgroundColor: STYLES.backgroundColor,
+          scale: 2,
+          // Higher resolution
+          logging: false,
+          allowTaint: true,
+          useCORS: true
+        }).then((canvas) => {
+          downloadBtn.style.display = "block";
+          const link = document.createElement("a");
+          const timestamp = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+          const pageUrl = window.location.pathname.split("/");
+          const parkrunnerId = pageUrl[2] || "parkrunner";
+          link.download = `compass-challenge-${parkrunnerId}-${timestamp}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        });
+      });
+      btnContainer.appendChild(downloadBtn);
+      container.appendChild(btnContainer);
+    }
+    function initCompassChallenge() {
+      const resultsTable = document.querySelector("#results");
+      if (!resultsTable) {
+        console.log("Results table not found");
+        return;
       }
+      const table = findResultsTable();
+      const data = extractCompassData(table);
+      const compassContainer = createCompass(data);
+      attachPanel(compassContainer, {
+        id: "compass-challenge",
+        label: "Compass",
+        insertionPoint: document.querySelector("h2"),
+        storageKey: "parkrun-all-results-selected-panel"
+      });
     }
-  }
-  function initCompassChallenge() {
-    var resultsTable = document.querySelector('#results');
-    if (!resultsTable) {
-      console.log('Results table not found');
-      return;
-    }
-
-    // Extract data
-    var table = findResultsTable();
-    var data = extractCompassData(table);
-    var compassContainer = createCompass(data);
-    insertAfterTitle(compassContainer);
-  }
-
-  // Run the script
-  initCompassChallenge();
+    initCompassChallenge();
+  })();
 })();

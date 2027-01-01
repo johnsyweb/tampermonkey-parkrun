@@ -44,6 +44,7 @@
 (function () {
   'use strict';
 
+  const { attachPanel } = require('../lib/panel-host');
   const GRID_SIZE = 100;
 
   function getResponsiveConfig() {
@@ -358,17 +359,6 @@
     container.appendChild(btnContainer);
   }
 
-  function insertAfterTitle(element) {
-    const pageTitle = document.querySelector('h2');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    }
-  }
-
   function initPositionBingoChallenge() {
     const resultsTable = findResultsTable();
     if (!resultsTable) {
@@ -378,7 +368,12 @@
 
     const data = extractPositionBingoData(resultsTable);
     const positionBingoContainer = createPositionBingoContainer(data);
-    insertAfterTitle(positionBingoContainer);
+    attachPanel(positionBingoContainer, {
+      id: 'positionBingoContainer',
+      label: 'Position',
+      insertionPoint: document.querySelector('h2'),
+      storageKey: 'parkrun-all-results-selected-panel',
+    });
   }
 
   initPositionBingoChallenge();
