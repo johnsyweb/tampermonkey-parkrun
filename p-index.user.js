@@ -278,6 +278,18 @@
         }
         return heading;
       }
+      function findResultsInsertionPoint() {
+        return document.querySelector(".Results-header .statistics-card-grid") || document.querySelector(".Results-header h3") || document.querySelector("h1");
+      }
+      function findEventHistoryInsertionPoint() {
+        return document.querySelector(".Results-header h1") || document.querySelector("h1") || document.querySelector("h1, h2, h3");
+      }
+      function isSingleEventResultsPath(pathname) {
+        return /\/results\/(?:\d{4}-\d{2}-\d{2}|\d+)\/?$/.test(pathname);
+      }
+      function isEventHistoryPath(pathname) {
+        return /\/results\/eventhistory\/?$/.test(pathname);
+      }
       function attachPanel(element, { id, label, insertionPoint, storageKey }) {
         if (!element || !insertionPoint || !insertionPoint.parentNode) {
           return;
@@ -481,7 +493,11 @@
       }
       module.exports = {
         attachPanel,
-        findInsertionPoint
+        findEventHistoryInsertionPoint,
+        findInsertionPoint,
+        findResultsInsertionPoint,
+        isEventHistoryPath,
+        isSingleEventResultsPath
       };
     }
   });

@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Walker Analysis
-// @description  Summarises parkrun finishers at walking pace (10:00 per km or slower) against faster participants on dated results pages. A free userscript for parkrun.
+// @description  Summarises parkrun finishers at walking pace (10:00 per km or slower) against faster participants on single-event results pages. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/parkrun-walker-analysis.user.js
 // @grant        none
@@ -39,759 +39,950 @@
 // ==/UserScript==
 // DO NOT EDIT - generated from src/ by scripts/build-scripts.js
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var r, e, o = "function" == typeof Symbol ? Symbol : {}, n = o.iterator || "@@iterator", a = o.toStringTag || "@@toStringTag"; function i(o, n, a, i) { var u = n && n.prototype instanceof Generator ? n : Generator, f = Object.create(u.prototype); return _regeneratorDefine2(f, "_invoke", function (t, o, n) { var a, i, u, f = 0, p = n || [], y = !1, G = { p: 0, n: 0, v: r, a: l, f: l.bind(r, 4), d: function d(t, e) { return a = t, i = 0, u = r, G.n = e, c; } }; function l(t, o) { for (i = t, u = o, e = 0; !y && f && !n && e < p.length; e++) { var n, a = p[e], l = G.p, F = a[2]; t > 3 ? (n = F === o) && (u = a[(i = a[4]) ? 5 : (i = 3, 3)], a[4] = a[5] = r) : a[0] <= l && ((n = t < 2 && l < a[1]) ? (i = 0, G.v = o, G.n = a[1]) : l < F && (n = t < 3 || a[0] > o || o > F) && (a[4] = t, a[5] = o, G.n = F, i = 0)); } if (n || t > 1) return c; throw y = !0, o; } return function (n, p, F) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && l(p, F), i = p, u = F; (e = i < 2 ? r : u) || !y;) { a || (i ? (i > 1 && (G.n = i < 3 ? -1 : u), l(i, u)) : G.v = u); try { if (f = 2, a) { if (i || (n = "next"), e = a[n]) { if (!(e = e.call(a, u))) throw TypeError("iterator result is not an object"); if (!e.done) return e; u = e.value, i < 2 && (i = 0); } else 1 === i && (e = a.return) && e.call(a), i < 2 && (u = TypeError("The iterator does not provide a '" + n + "' method"), i = 1); a = r; } else if ((e = (y = G.n < 0) ? u : t.call(o, G)) !== c) break; } catch (t) { a = r, i = 1, u = t; } finally { f = 1; } } return { value: e, done: y }; }; }(o, a, i), !0), f; } var c = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} e = Object.getPrototypeOf; var u = [][n] ? e(e([][n]())) : (_regeneratorDefine2(e = {}, n, function () { return this; }), e), f = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(u); function p(r) { return Object.setPrototypeOf ? Object.setPrototypeOf(r, GeneratorFunctionPrototype) : (r.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(r, a, "GeneratorFunction")), r.prototype = Object.create(f), r; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(f, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, a, "GeneratorFunction"), _regeneratorDefine2(f), _regeneratorDefine2(f, a, "Generator"), _regeneratorDefine2(f, n, function () { return this; }), _regeneratorDefine2(f, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: p }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(r) { for (var t = 1; t < arguments.length; t++) { var o = null != arguments[t] ? arguments[t] : {}; t % 2 ? ownKeys(Object(o), !0).forEach(function (t) { _defineProperty(r, t, o[t]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(o)) : ownKeys(Object(o)).forEach(function (e) { Object.defineProperty(r, e, Object.getOwnPropertyDescriptor(o, e)); }); } return r; }
-function _defineProperty(r, t, o) { return (t = _toPropertyKey(t)) in r ? Object.defineProperty(r, t, { value: o, enumerable: !0, configurable: !0, writable: !0 }) : r[t] = o, r; }
-function _toPropertyKey(r) { var o = _toPrimitive(r, "string"); return "symbol" == _typeof(o) ? o : o + ""; }
-function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, u, i = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { i = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: i = !1 }; }, e: function e(r) { a = !0, u = r; }, f: function f() { try { i || null == _n.return || _n.return(); } finally { if (a) throw u; } } }; }
-function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
-
-var ChartRef = typeof window !== 'undefined' && window.Chart ? window.Chart : undefined;
-
-/** Descending thresholds for 5k finish and volunteer clubs (highest club first). */
-var MILESTONE_CLUB_THRESHOLDS = [1000, 900, 800, 700, 600, 500, 400, 300, 250, 200, 100, 50, 25, 10];
-
-/** Ascending club numbers for chart legend / sort order. */
-var MILESTONE_CLUB_ORDER = [].concat(MILESTONE_CLUB_THRESHOLDS).reverse();
-var milestoneColours = {
-  10: '#EBE9F0',
-  25: '#6D5698',
-  50: '#C81D31',
-  100: '#2E393B',
-  200: '#7FC7E7',
-  250: '#2C504A',
-  300: '#E2712D',
-  400: '#923047',
-  500: '#2E4DA7',
-  600: '#BDDD48',
-  700: '#262A4C',
-  800: '#BC57B6',
-  900: '#4F7528',
-  1000: '#FFE049',
-  'Volunteered once': '#90EE90',
-  'Volunteered multiple times': '#00CEAE',
-  'Has Volunteered': '#00CEAE',
-  'Yet to Volunteer': '#FFA300',
-  Unknown: '#A1B6B7'
-};
-function getMilestoneClub(count, prefix) {
-  var _iterator = _createForOfIteratorHelper(MILESTONE_CLUB_THRESHOLDS),
-    _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done;) {
-      var m = _step.value;
-      if (count >= m) {
-        return {
-          status: "".concat(prefix, " ").concat(m, " Club"),
-          milestone: m
-        };
-      }
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = (cb, mod) => function __require() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
     }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
-  }
-  return {
-    status: null,
-    milestone: 0
   };
-}
-function assignUnknownFinishTimes(finishers) {
-  function findPreviousKnownTime(finishers, startIndex) {
-    var previousFinisher = finishers.slice(0, startIndex).reverse().find(function (f) {
-      return f.timeStr && f.timeSec > 0;
-    });
-    return previousFinisher ? previousFinisher.timeSec : null;
-  }
-  function findNextKnownTime(finishers, startIndex) {
-    var nextFinisher = finishers.slice(startIndex + 1).find(function (f) {
-      return f.timeStr && f.timeSec > 0;
-    });
-    return nextFinisher ? nextFinisher.timeSec : null;
-  }
-  return finishers.map(function (finisher, index) {
-    if (finisher.timeStr && finisher.timeSec > 0) {
-      return finisher;
-    }
-    var prevTime = findPreviousKnownTime(finishers, index);
-    var nextTime = findNextKnownTime(finishers, index);
-    var estimatedTime = prevTime || nextTime || 0;
-    return _objectSpread(_objectSpread({}, finisher), {}, {
-      timeSec: estimatedTime,
-      estimatedTime: estimatedTime > 0
-    });
-  });
-}
-function getEventMetadata() {
-  var eventName = '';
-  var eventDate = '';
-  var eventNumber = '';
-  var h1 = typeof document !== 'undefined' ? document.querySelector('h1') : null;
-  if (h1) {
-    eventName = h1.textContent.trim();
-  } else if (typeof document !== 'undefined' && document.title) {
-    eventName = document.title.split('-')[0].trim();
-  }
-  var h3 = typeof document !== 'undefined' ? document.querySelector('h3') : null;
-  if (h3) {
-    var h3Text = h3.textContent;
-    var dateMatch = h3Text.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);
-    if (dateMatch) eventDate = dateMatch[1];
-    var numMatch = h3Text.match(/#(\d+)/);
-    if (numMatch) eventNumber = numMatch[1];
-  }
-  return {
-    eventName: eventName,
-    eventDate: eventDate,
-    eventNumber: eventNumber
-  };
-}
-function generateExportFilename(metadata, chartName) {
-  var eventPart = metadata.eventName ? metadata.eventName.replace(/[^a-z0-9]+/gi, '').toLowerCase() : 'event';
-  var datePart = metadata.eventDate ? metadata.eventDate.replace(/\//g, '_') : 'date';
-  var numPart = metadata.eventNumber ? metadata.eventNumber : 'num';
-  return "".concat(eventPart, "_").concat(datePart, "_").concat(numPart, "_").concat(chartName, ".png");
-}
-function computeWalkerThreshold(url) {
-  var DEFAULT = 5;
-  var JUNIOR = 2;
-  var courseLength = DEFAULT;
-  try {
-    if (typeof url === 'string' && url && url.toLowerCase().includes('-juniors')) {
-      courseLength = JUNIOR;
-    }
-  } catch (ignore) {
-    void ignore;
-  }
-  return courseLength * 10 * 60;
-}
-function parkrunWalkerAnalysisMain() {
-  'use strict';
 
-  var pathname = typeof window !== 'undefined' && window.location ? window.location.pathname : '';
-  if (!/\/results\/\d{4}-\d{2}-\d{2}\/?$/.test(pathname)) {
-    return;
-  }
-  function timeToSeconds(timeStr) {
-    if (!timeStr) return 0;
-    var parts = timeStr.split(':').map(Number);
-    if (parts.length === 2) return parts[0] * 60 + parts[1];
-    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-    return 0;
-  }
-  var rows = Array.from(document.querySelectorAll('tr.Results-table-row'));
-  if (!rows.length) return;
-  var finishers = rows.map(function (row, idx) {
-    var timeCell = row.querySelector('.Results-table-td--time .compact');
-    var timeStr = timeCell ? timeCell.textContent.trim() : '';
-    var timeSec = timeToSeconds(timeStr);
-    var gender = (row.getAttribute('data-gender') || '').trim();
-    var runs = parseInt(row.getAttribute('data-runs'), 10);
-    var vols = parseInt(row.getAttribute('data-vols'), 10);
-    var achievement = (row.getAttribute('data-achievement') || '').trim();
-    var parkrunExperience = 'Unknown';
-    if (!isNaN(runs) && runs > 0) {
-      if (runs === 1) {
-        parkrunExperience = 'First Timer (anywhere)';
-      } else if (achievement === 'First Timer!') {
-        parkrunExperience = 'First Timer (to this event)';
-      } else if (runs < 10) {
-        parkrunExperience = 'Multiple parkruns';
-      } else {
-        var club = getMilestoneClub(runs, 'parkrun');
-        parkrunExperience = club.status || 'Multiple parkruns';
-      }
-    }
-    var volunteerStatus = 'Unknown';
-    var volunteerMilestone = 0;
-    if (!isNaN(vols)) {
-      if (vols === 0) {
-        volunteerStatus = 'Yet to Volunteer';
-      } else if (vols === 1) {
-        volunteerStatus = 'Volunteered once';
-      } else if (vols > 1 && vols < 10) {
-        volunteerStatus = 'Volunteered multiple times';
-      } else {
-        var _club = getMilestoneClub(vols, 'Volunteer');
-        volunteerStatus = _club.status || 'Has Volunteered';
-        volunteerMilestone = _club.milestone;
-      }
-    }
-    var clubMatch = row.innerHTML.match(/milestone-v(\d+)/);
-    if (clubMatch) {
-      volunteerStatus = "Volunteer ".concat(clubMatch[1], " Club");
-      volunteerMilestone = parseInt(clubMatch[1], 10);
-    }
-    var ageGrade = '';
-    var ageGradeCell = row.querySelector('.Results-table-td--agegrade');
-    if (ageGradeCell) {
-      var ag = ageGradeCell.textContent.trim();
-      if (ag) ageGrade = ag.replace('%', '');
-    }
-    var ageGroup = 'Unknown';
-    var agRaw = row.getAttribute('data-agegroup') || '';
-    if (agRaw) {
-      ageGroup = agRaw.replace(/^[A-Z]+/, '');
-    } else {
-      var ageGroupCell = row.querySelector('.Results-table-td--agegroup');
-      if (ageGroupCell) {
-        var cellText = ageGroupCell.textContent.trim().replace(/^[A-Z]+/, '');
-        ageGroup = cellText || (timeStr ? 'Not specified' : 'Unknown');
-      } else if (timeStr) {
-        ageGroup = 'Not specified';
-      }
-    }
-    var normGender = gender.toLowerCase();
-    if (normGender === 'male' || normGender === 'm') {
-      normGender = 'Male';
-    } else if (normGender === 'female' || normGender === 'f') {
-      normGender = 'Female';
-    } else if (timeStr) {
-      normGender = 'Not specified';
-    } else {
-      normGender = 'Unknown';
-    }
-    return {
-      timeStr: timeStr,
-      timeSec: timeSec,
-      gender: normGender,
-      parkrunExperience: parkrunExperience,
-      volunteerStatus: volunteerStatus,
-      volunteerMilestone: volunteerMilestone,
-      ageGrade: ageGrade,
-      ageGroup: ageGroup,
-      _row: row,
-      _idx: idx
-    };
-  });
-  var finishersWithEstimatedTimes = assignUnknownFinishTimes(finishers);
-  function groupByMinute(breakdownKey) {
-    var bins = {};
-    var minMinute = Infinity,
-      maxMinute = 0;
-    finishersWithEstimatedTimes.forEach(function (f) {
-      if (f.timeSec === 0) return;
-      var min = Math.floor(f.timeSec / 60);
-      minMinute = Math.min(minMinute, min);
-      maxMinute = Math.max(maxMinute, min);
-      if (!bins[min]) bins[min] = {};
-      var key = f[breakdownKey] || 'Unknown';
-      bins[min][key] = (bins[min][key] || 0) + 1;
-    });
-    return {
-      bins: bins,
-      minMinute: minMinute,
-      maxMinute: maxMinute
-    };
-  }
-  var breakdowns = [{
-    key: 'parkrunExperience',
-    label: 'parkrun Experience'
-  }, {
-    key: 'volunteerStatus',
-    label: 'Volunteer Experience'
-  }, {
-    key: 'gender',
-    label: 'Gender'
-  }, {
-    key: 'ageGroup',
-    label: 'Age Group'
-  }];
-  var currentBreakdown = 'parkrunExperience';
-  var chartContainerId = 'finishersStackedChart';
-  var walkerChartInstance = null;
-  var controlDiv = document.getElementById('walkerAnalysisControls');
-  if (!controlDiv) {
-    controlDiv = document.createElement('div');
-    controlDiv.id = 'walkerAnalysisControls';
-    controlDiv.style.textAlign = 'center';
-    controlDiv.style.margin = '20px 0 10px 0';
-    controlDiv.style.color = '#e0e0e0';
-    controlDiv.style.background = '#2b223d';
-    controlDiv.style.padding = '10px';
-    controlDiv.style.borderRadius = '8px';
-    controlDiv.style.maxWidth = '900px';
-    controlDiv.style.marginLeft = 'auto';
-    controlDiv.style.marginRight = 'auto';
-  }
-  function buildTable(breakdownKey) {
-    var threshold = computeWalkerThreshold(typeof document !== 'undefined' && document.location ? document.location.href : '');
-    var walkers = finishersWithEstimatedTimes.filter(function (f) {
-      return f.timeSec >= threshold;
-    });
-    var runners = finishersWithEstimatedTimes.filter(function (f) {
-      return f.timeSec > 0 && f.timeSec < threshold;
-    });
-    var totalWalkers = walkers.length;
-    var totalRunners = runners.length;
-    var allValues = new Set();
-    walkers.forEach(function (f) {
-      return allValues.add(f[breakdownKey] || 'Unknown');
-    });
-    runners.forEach(function (f) {
-      return allValues.add(f[breakdownKey] || 'Unknown');
-    });
-    var valueList = Array.from(allValues);
-    if (breakdownKey === 'ageGroup') {
-      valueList = valueList.filter(function (v) {
-        return v && v !== 'Unknown' && v !== 'Not specified';
-      });
-      valueList.sort(function (a, b) {
-        var aLow = parseInt((a || '').split('-')[0], 10);
-        var bLow = parseInt((b || '').split('-')[0], 10);
-        if (isNaN(aLow)) return 1;
-        if (isNaN(bLow)) return -1;
-        return aLow - bLow;
-      });
-      if (allValues.has('Not specified')) valueList.push('Not specified');
-      if (allValues.has('Unknown')) valueList.push('Unknown');
-    } else if (breakdownKey === 'parkrunExperience') {
-      var experienceOrder = ['First Timer (anywhere)', 'First Timer (to this event)', 'Multiple parkruns'].concat(_toConsumableArray(MILESTONE_CLUB_ORDER.map(function (m) {
-        return "parkrun ".concat(m, " Club");
-      })));
-      var experienceIndex = function experienceIndex(v) {
-        var idx = experienceOrder.indexOf(v);
-        if (idx !== -1) return idx;
-        var m = v.match(/parkrun (\d+) Club/);
-        if (m) {
-          var num = parseInt(m[1], 10);
-          var milestoneIdx = MILESTONE_CLUB_ORDER.indexOf(num);
-          return milestoneIdx !== -1 ? 3 + milestoneIdx : 200 + num;
+  // lib/panel-host.js
+  var require_panel_host = __commonJS({
+    "lib/panel-host.js"(exports, module) {
+      var HOST_ID = "parkrun-panel-host";
+      var HOUSE_BACKGROUND = "#2b223d";
+      var HOUSE_ACCENT = "#FFA300";
+      var HOUSE_TEXT = "#e0e0e0";
+      function findInsertionPoint() {
+        const heading = document.querySelector("h2");
+        if (!heading) {
+          return null;
         }
-        if (v === 'Unknown') return 9999;
-        return 999;
-      };
-      valueList.sort(function (a, b) {
-        return experienceIndex(a) - experienceIndex(b);
-      });
-    } else if (breakdownKey === 'volunteerStatus') {
-      var milestoneOrder = ['Yet to Volunteer', 'Volunteered once', 'Volunteered multiple times'].concat(_toConsumableArray(MILESTONE_CLUB_ORDER.map(function (m) {
-        return "Volunteer ".concat(m, " Club");
-      })));
-      var milestoneIndex = function milestoneIndex(v) {
-        var idx = milestoneOrder.indexOf(v);
-        if (idx !== -1) return idx;
-        var m = v.match(/(\d+)/);
-        if (m) return 200 + parseInt(m[1], 10);
-        if (v === 'Has Volunteered') return 150;
-        if (v === 'Unknown') return 9999;
-        return 999;
-      };
-      valueList.sort(function (a, b) {
-        return milestoneIndex(a) - milestoneIndex(b);
-      });
-    } else {
-      valueList.sort();
-    }
-    var totalFinishers = totalWalkers + totalRunners;
-    var walkerPercent = totalFinishers ? (totalWalkers / totalFinishers * 100).toFixed(1) : '0.0';
-    var runnerPercent = totalFinishers ? (totalRunners / totalFinishers * 100).toFixed(1) : '0.0';
-    var html = "<div style=\"text-align:center;margin-bottom:0.5em;font-size:1.08em;\">\n      <strong>Walkers:</strong> ".concat(totalWalkers, " (").concat(walkerPercent, "%) &nbsp; | &nbsp; <strong>Runners:</strong> ").concat(totalRunners, " (").concat(runnerPercent, "%) &nbsp; | &nbsp; <strong>Total finishers:</strong> ").concat(totalFinishers, "\n    </div>");
-    html += "<table class=\"Results-table\" style=\"margin:1em auto;font-size:1.1em;\">\n      <thead><tr><th>".concat(breakdowns.find(function (b) {
-      return b.key === breakdownKey;
-    }).label, "</th><th>Walkers (n)</th><th>Walkers (%)</th><th>Runners (n)</th><th>Runners (%)</th><th>Total (n)</th><th>Total (%)</th></tr></thead><tbody>");
-    valueList.forEach(function (val) {
-      var w = walkers.filter(function (f) {
-        return (f[breakdownKey] || 'Unknown') === val;
-      }).length;
-      var r = runners.filter(function (f) {
-        return (f[breakdownKey] || 'Unknown') === val;
-      }).length;
-      var t = w + r;
-      html += "<tr><td>".concat(val, "</td><td style=\"text-align:right\">").concat(w, "</td><td style=\"text-align:right\">").concat(totalWalkers ? (w / totalWalkers * 100).toFixed(1) : '0.0', "%</td><td style=\"text-align:right\">").concat(r, "</td><td style=\"text-align:right\">").concat(totalRunners ? (r / totalRunners * 100).toFixed(1) : '0.0', "%</td><td style=\"text-align:right\">").concat(t, "</td><td style=\"text-align:right\">").concat(totalFinishers ? (t / totalFinishers * 100).toFixed(1) : '0.0', "%</td></tr>");
-    });
-    html += "<tr style=\"font-weight:bold;\"><td>Total</td><td style=\"text-align:right\">".concat(totalWalkers, "</td><td style=\"text-align:right\">100.0%</td><td style=\"text-align:right\">").concat(totalRunners, "</td><td style=\"text-align:right\">100.0%</td><td style=\"text-align:right\">").concat(totalFinishers, "</td><td style=\"text-align:right\">100.0%</td></tr>");
-    html += "</tbody></table>";
-    return html;
-  }
-  function updateBreakdownControls() {
-    controlDiv.innerHTML = 'Breakdown: ' + breakdowns.map(function (b) {
-      return "<button style=\"margin:0 8px;padding:6px 12px;border-radius:4px;border:none;background:".concat(currentBreakdown === b.key ? '#FFA300' : '#00CEAE', ";color:#2b223d;font-weight:bold;cursor:pointer;\" data-key=\"").concat(b.key, "\">").concat(b.label, "</button>");
-    }).join('');
-    controlDiv.querySelectorAll('button').forEach(function (btn) {
-      btn.onclick = function () {
-        setBreakdown(btn.getAttribute('data-key'));
-      };
-    });
-  }
-  function setBreakdown(breakdownKey) {
-    currentBreakdown = breakdownKey;
-    renderAll();
-  }
-  function renderAll() {
-    updateBreakdownControls();
-    var summaryDiv = document.getElementById('walkerRunnerSummaryTable');
-    if (!summaryDiv) {
-      summaryDiv = document.createElement('div');
-      summaryDiv.id = 'walkerRunnerSummaryTable';
-    }
-    summaryDiv.innerHTML = buildTable(currentBreakdown);
-    var walkerContainer = document.getElementById('walkerAnalysisContainer');
-    if (!walkerContainer) {
-      walkerContainer = document.createElement('div');
-      walkerContainer.id = 'walkerAnalysisContainer';
-      walkerContainer.style.width = '100%';
-      walkerContainer.style.maxWidth = '900px';
-      walkerContainer.style.margin = '20px auto';
-    }
-    walkerContainer.innerHTML = '';
-    var chartDiv = document.getElementById(chartContainerId);
-    if (!chartDiv) {
-      chartDiv = document.createElement('div');
-      chartDiv.id = chartContainerId;
-    }
-    walkerContainer.appendChild(chartDiv);
-    walkerContainer.appendChild(controlDiv);
-    walkerContainer.appendChild(summaryDiv);
-    var firstH3 = document.querySelector('h3');
-    if (firstH3 && firstH3.parentNode) {
-      if (walkerContainer.parentNode !== firstH3.parentNode || walkerContainer.previousSibling !== firstH3) {
-        if (firstH3.nextSibling) {
-          firstH3.parentNode.insertBefore(walkerContainer, firstH3.nextSibling);
-        } else {
-          firstH3.parentNode.appendChild(walkerContainer);
-        }
-      }
-    } else {
-      document.body.appendChild(walkerContainer);
-    }
-    renderStackedChart(currentBreakdown, breakdowns.find(function (b) {
-      return b.key === currentBreakdown;
-    }).label, chartContainerId);
-    insertControlsBelowChart();
-  }
-  function insertControlsBelowChart() {
-    var chartDiv = document.getElementById(chartContainerId);
-    if (chartDiv && chartDiv.parentNode) {
-      if (chartDiv.nextSibling) {
-        chartDiv.parentNode.insertBefore(controlDiv, chartDiv.nextSibling);
-      } else {
-        chartDiv.parentNode.appendChild(controlDiv);
-      }
-    } else {
-      document.body.appendChild(controlDiv);
-    }
-  }
-  function renderStackedChart(breakdownKey, breakdownLabel, containerId) {
-    var _groupByMinute = groupByMinute(breakdownKey),
-      bins = _groupByMinute.bins,
-      minMinute = _groupByMinute.minMinute,
-      maxMinute = _groupByMinute.maxMinute;
-    var minutes = [];
-    for (var m = minMinute; m <= maxMinute; m++) minutes.push(m);
-    var allKeys = new Set();
-    Object.values(bins).forEach(function (obj) {
-      return Object.keys(obj).forEach(function (k) {
-        return allKeys.add(k);
-      });
-    });
-    var keyList = Array.from(allKeys);
-    function sortKeyList(keys, breakdownType) {
-      if (breakdownType === 'ageGroup') {
-        var sorted = keys.filter(function (v) {
-          return v && v !== 'Unknown' && v !== 'Not specified';
-        });
-        sorted.sort(function (a, b) {
-          var aLow = parseInt((a || '').split('-')[0], 10);
-          var bLow = parseInt((b || '').split('-')[0], 10);
-          if (isNaN(aLow)) return 1;
-          if (isNaN(bLow)) return -1;
-          return aLow - bLow;
-        });
-        if (keys.includes('Not specified')) sorted.push('Not specified');
-        if (keys.includes('Unknown')) sorted.push('Unknown');
-        return sorted;
-      }
-      if (breakdownType === 'parkrunExperience') {
-        var experienceOrder = ['First Timer (anywhere)', 'First Timer (to this event)', 'Multiple parkruns'].concat(_toConsumableArray(MILESTONE_CLUB_ORDER.map(function (m) {
-          return "parkrun ".concat(m, " Club");
-        })));
-        var experienceIndex = function experienceIndex(v) {
-          var idx = experienceOrder.indexOf(v);
-          if (idx !== -1) return idx;
-          var m = v.match(/parkrun (\d+) Club/);
-          if (m) {
-            var num = parseInt(m[1], 10);
-            var milestoneIdx = MILESTONE_CLUB_ORDER.indexOf(num);
-            return milestoneIdx !== -1 ? 3 + milestoneIdx : 200 + num;
+        let sibling = heading.nextElementSibling;
+        while (sibling) {
+          if (sibling.tagName === "H3") {
+            return sibling;
           }
-          if (v === 'Unknown') return 9999;
-          return 999;
-        };
-        return keys.slice().sort(function (a, b) {
-          return experienceIndex(a) - experienceIndex(b);
+          sibling = sibling.nextElementSibling;
+        }
+        return heading;
+      }
+      function findResultsInsertionPoint() {
+        return document.querySelector(".Results-header .statistics-card-grid") || document.querySelector(".Results-header h3") || document.querySelector("h1");
+      }
+      function findEventHistoryInsertionPoint() {
+        return document.querySelector(".Results-header h1") || document.querySelector("h1") || document.querySelector("h1, h2, h3");
+      }
+      function isSingleEventResultsPath(pathname) {
+        return /\/results\/(?:\d{4}-\d{2}-\d{2}|\d+)\/?$/.test(pathname);
+      }
+      function isEventHistoryPath(pathname) {
+        return /\/results\/eventhistory\/?$/.test(pathname);
+      }
+      function attachPanel(element, { id, label, insertionPoint, storageKey }) {
+        if (!element || !insertionPoint || !insertionPoint.parentNode) {
+          return;
+        }
+        element.id = id;
+        element.dataset.parkrunPanel = id;
+        element.dataset.parkrunPanelLabel = label;
+        element.dataset.parkrunPanelStorage = storageKey;
+        if (!element.parentNode) {
+          insertionPoint.parentNode.insertBefore(element, insertionPoint.nextSibling);
+        }
+        refreshPanelHost(insertionPoint, storageKey);
+      }
+      function refreshPanelHost(insertionPoint, storageKey) {
+        const panels = markedPanels(storageKey);
+        if (!panels.length) {
+          return;
+        }
+        const host = ensureHost(insertionPoint, storageKey);
+        panels.forEach((panel) => host.appendChild(panel));
+        host.style.maxWidth = widestMaxWidth(panels);
+        renderHost(host, panels, storageKey);
+      }
+      function markedPanels(storageKey) {
+        return [...document.querySelectorAll("[data-parkrun-panel]")].filter((panel) => panel.dataset.parkrunPanelStorage === storageKey).sort(
+          (left, right) => left.dataset.parkrunPanelLabel.localeCompare(right.dataset.parkrunPanelLabel, void 0, {
+            sensitivity: "base"
+          })
+        );
+      }
+      function ensureHost(insertionPoint, storageKey) {
+        const existing = document.getElementById(HOST_ID);
+        if (existing) {
+          return existing;
+        }
+        const host = document.createElement("div");
+        host.id = HOST_ID;
+        host.dataset.parkrunPanelStorage = storageKey;
+        host.style.width = "100%";
+        host.style.marginLeft = "auto";
+        host.style.marginRight = "auto";
+        insertionPoint.parentNode.insertBefore(host, insertionPoint.nextSibling);
+        return host;
+      }
+      function widestMaxWidth(panels) {
+        const widths = panels.map((panel) => panel.style.maxWidth).filter((value) => value.endsWith("px")).map((value) => Number.parseInt(value, 10));
+        return widths.length ? `${Math.max(...widths)}px` : "none";
+      }
+      function renderHost(host, panels, storageKey) {
+        const selectedId = selectedPanelId(panels, storageKey);
+        syncTabList(host, panels, selectedId, storageKey);
+        panels.forEach((panel) => {
+          const selected = panel.id === selectedId;
+          setPanelVisible(panel, selected);
+          if (panels.length > 1) {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `${panel.id}-tab`);
+          } else {
+            panel.removeAttribute("role");
+            panel.removeAttribute("aria-labelledby");
+          }
+          if (selected) {
+            showPanel(panel);
+          }
         });
       }
-      if (breakdownType === 'volunteerStatus') {
-        var milestoneOrder = ['Yet to Volunteer', 'Volunteered once', 'Volunteered multiple times'].concat(_toConsumableArray(MILESTONE_CLUB_ORDER.map(function (m) {
-          return "Volunteer ".concat(m, " Club");
-        })));
-        var milestoneIndex = function milestoneIndex(v) {
-          var idx = milestoneOrder.indexOf(v);
-          if (idx !== -1) return idx;
-          var m = v.match(/(\d+)/);
-          if (m) return 200 + parseInt(m[1], 10);
-          if (v === 'Has Volunteered') return 150;
-          if (v === 'Unknown') return 9999;
-          return 999;
-        };
-        return keys.slice().sort(function (a, b) {
-          return milestoneIndex(a) - milestoneIndex(b);
+      function syncTabList(host, panels, selectedId, storageKey) {
+        const existing = host.querySelector('[role="tablist"]');
+        const currentIds = existing ? [...existing.querySelectorAll('[role="tab"]')].map((tab) => tab.getAttribute("aria-controls")) : [];
+        const nextIds = panels.map((panel) => panel.id);
+        const sameTabs = panels.length > 1 && currentIds.length === nextIds.length && currentIds.every((id, index) => id === nextIds[index]);
+        if (panels.length < 2) {
+          existing == null ? void 0 : existing.remove();
+          return;
+        }
+        if (!sameTabs) {
+          existing == null ? void 0 : existing.remove();
+          host.insertBefore(createTabList(panels, selectedId, storageKey), host.firstChild);
+          return;
+        }
+        [...existing.querySelectorAll('[role="tab"]')].forEach((tab) => {
+          const selected = tab.getAttribute("aria-controls") === selectedId;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          styleTab(tab, selected);
         });
       }
-      return keys.slice().sort();
-    }
-    keyList = sortKeyList(keyList, breakdownKey);
-    function getColour(key) {
-      if (breakdownKey === 'volunteerStatus') {
-        var match = key.match(/(\d+)/);
-        if (match) {
-          var _m = parseInt(match[1], 10);
-          return milestoneColours[_m] || '#cccccc';
+      function selectedPanelId(panels, storageKey) {
+        const storedId = localStorage.getItem(storageKey);
+        return panels.some((panel) => panel.id === storedId) ? storedId : panels[0].id;
+      }
+      function createTabList(panels, selectedId, storageKey) {
+        const tabList = document.createElement("div");
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute("aria-label", "Installed parkrun panels");
+        tabList.style.display = "flex";
+        tabList.style.flexWrap = "wrap";
+        tabList.style.gap = "8px";
+        tabList.style.justifyContent = "center";
+        tabList.style.margin = "12px auto";
+        panels.forEach((panel) => {
+          tabList.appendChild(createTab(panel, panel.id === selectedId, panels, storageKey));
+        });
+        tabList.addEventListener("keydown", (event) => {
+          onTabKey(event, tabList, panels, storageKey);
+        });
+        return tabList;
+      }
+      function createTab(panel, selected, panels, storageKey) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.id = `${panel.id}-tab`;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+        tab.textContent = panel.dataset.parkrunPanelLabel;
+        styleTab(tab, selected);
+        tab.addEventListener("click", () => {
+          var _a;
+          selectPanel(panels, panel.id, storageKey);
+          (_a = document.getElementById(tab.id)) == null ? void 0 : _a.focus();
+        });
+        tab.addEventListener("focus", () => {
+          tab.style.outline = `2px solid ${HOUSE_ACCENT}`;
+          tab.style.outlineOffset = "2px";
+        });
+        tab.addEventListener("blur", () => {
+          tab.style.outline = "none";
+        });
+        return tab;
+      }
+      function styleTab(tab, selected) {
+        tab.style.backgroundColor = selected ? HOUSE_ACCENT : HOUSE_BACKGROUND;
+        tab.style.color = selected ? HOUSE_BACKGROUND : HOUSE_TEXT;
+        tab.style.border = `1px solid ${HOUSE_ACCENT}`;
+        tab.style.borderRadius = "4px";
+        tab.style.padding = "6px 12px";
+        tab.style.cursor = "pointer";
+        tab.style.fontWeight = "bold";
+      }
+      function onTabKey(event, tabList, panels, storageKey) {
+        var _a;
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+        const currentIndex = tabs.indexOf(event.target);
+        if (currentIndex < 0) {
+          return;
         }
-        return milestoneColours[key] || '#cccccc';
-      }
-      if (breakdownKey === 'parkrunExperience') {
-        var _match = key.match(/(\d+)/);
-        if (_match) {
-          var _m2 = parseInt(_match[1], 10);
-          return milestoneColours[_m2] || '#cccccc';
+        const nextIndex = nextTabIndex(event.key, currentIndex, tabs.length);
+        if (nextIndex === null) {
+          return;
         }
-        var experienceColours = {
-          'First Timer (anywhere)': '#FFE049',
-          'First Timer (to this event)': '#FFA300',
-          'Multiple parkruns': '#00CEAE',
-          Unknown: '#A1B6B7'
-        };
-        return experienceColours[key] || '#cccccc';
+        event.preventDefault();
+        selectPanel(panels, panels[nextIndex].id, storageKey);
+        (_a = document.getElementById(`${panels[nextIndex].id}-tab`)) == null ? void 0 : _a.focus();
       }
-      if (breakdownKey === 'gender') {
-        var genderColours = {
-          Male: '#00CEAE',
-          Female: '#E21145',
-          'Not specified': '#FFE049',
-          Unknown: '#A1B6B7'
-        };
-        return genderColours[key] || '#FFA300';
-      }
-      if (breakdownKey === 'ageGroup') {
-        if (key === 'Not specified') return '#F2F2F2';
-        if (key === 'Unknown') return '#A1B6B7';
-        var _match2 = key.match(/^(\d+)-/);
-        if (_match2) {
-          var age = parseInt(_match2[1], 10);
-          var gradient = ['#DA70D6', '#9370DB', '#6495ED', '#4169E1', '#1E90FF', '#00BFFF', '#00CED1', '#20B2AA', '#3CB371', '#32CD32', '#9ACD32', '#FFD700', '#FFA500', '#FF8C00', '#FF6347', '#DC143C', '#DB7093'];
-          var index = Math.floor((age - 10) / 5);
-          return gradient[Math.min(index, gradient.length - 1)] || '#cccccc';
+      function nextTabIndex(key, currentIndex, count) {
+        if (key === "ArrowRight") {
+          return (currentIndex + 1) % count;
         }
-        return '#cccccc';
+        if (key === "ArrowLeft") {
+          return (currentIndex - 1 + count) % count;
+        }
+        if (key === "Home") {
+          return 0;
+        }
+        if (key === "End") {
+          return count - 1;
+        }
+        return null;
       }
-      return ['#FFA300', '#00CEAE', '#E21145', '#EBE9F0', '#FFE049', '#2C504A', '#6D5698', '#C81D31', '#A1B6B7'][keyList.indexOf(key) % 9];
-    }
-    var datasets = keyList.map(function (key) {
-      return {
-        label: key,
-        data: minutes.map(function (m) {
-          return bins[m] && bins[m][key] ? bins[m][key] : 0;
-        }),
-        backgroundColor: getColour(key),
-        stack: 'stack1'
+      function selectPanel(panels, panelId, storageKey) {
+        localStorage.setItem(storageKey, panelId);
+        const host = document.getElementById(HOST_ID);
+        if (host) {
+          renderHost(host, panels, storageKey);
+        }
+      }
+      function setPanelVisible(panel, visible) {
+        if (visible) {
+          panel.hidden = false;
+          panel.removeAttribute("aria-hidden");
+          panel.style.display = panel.dataset.parkrunPanelDisplay || "";
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(panel.dataset, "parkrunPanelDisplay")) {
+          panel.dataset.parkrunPanelDisplay = panel.style.display;
+        }
+        panel.hidden = true;
+        panel.setAttribute("aria-hidden", "true");
+        panel.style.display = "none";
+      }
+      function showPanel(panel) {
+        panel.querySelectorAll("canvas").forEach((canvas) => {
+          var _a, _b;
+          const chart = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas);
+          chart == null ? void 0 : chart.resize();
+          chart == null ? void 0 : chart.update("none");
+        });
+        panel.dispatchEvent(new Event("parkrun-panel-shown"));
+      }
+      module.exports = {
+        attachPanel,
+        findEventHistoryInsertionPoint,
+        findInsertionPoint,
+        findResultsInsertionPoint,
+        isEventHistoryPath,
+        isSingleEventResultsPath
       };
-    });
-    var labels = minutes.map(function (min) {
-      var h = Math.floor(min / 60);
-      var m = min % 60;
-      return "".concat(h, ":").concat(m.toString().padStart(2, '0'));
-    });
-    var chartDiv = document.getElementById(containerId);
-    if (!chartDiv) {
-      chartDiv = document.createElement('div');
-      chartDiv.id = containerId;
-    } else {
-      chartDiv.innerHTML = '';
     }
-    chartDiv.style.background = '#2b223d';
-    chartDiv.style.borderRadius = '8px';
-    chartDiv.style.margin = '20px auto';
-    chartDiv.style.padding = '15px';
-    chartDiv.style.maxWidth = '900px';
-    chartDiv.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-    var heading = document.createElement('h3');
-    heading.textContent = "Finishers per Minute by ".concat(breakdownLabel);
-    heading.style.textAlign = 'center';
-    heading.style.marginBottom = '15px';
-    heading.style.color = '#FFA300';
-    chartDiv.appendChild(heading);
-    var canvas = document.createElement('canvas');
-    chartDiv.appendChild(canvas);
-    var saveBtn = document.createElement('button');
-    saveBtn.textContent = '💾 Save as Image';
-    saveBtn.style.padding = '6px 12px';
-    saveBtn.style.backgroundColor = '#FFA300';
-    saveBtn.style.color = '#2b223d';
-    saveBtn.style.border = 'none';
-    saveBtn.style.borderRadius = '4px';
-    saveBtn.style.cursor = 'pointer';
-    saveBtn.style.fontWeight = 'bold';
-    saveBtn.style.display = 'inline-block';
-    saveBtn.style.margin = '10px auto 0 auto';
-    saveBtn.title = 'Download chart as PNG image';
-    saveBtn.addEventListener('mouseover', function () {
-      this.style.backgroundColor = '#e59200';
-    });
-    saveBtn.addEventListener('mouseout', function () {
-      this.style.backgroundColor = '#FFA300';
-    });
-    saveBtn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
-      var metadata, _heading, chartName, filename, chartCanvas, chartWidth, chartHeight, titleHeight, totalWidth, totalHeight, out, ctx, titleText, link;
-      return _regenerator().w(function (_context) {
-        while (1) switch (_context.n) {
-          case 0:
+  });
+
+  // src/parkrun-walker-analysis.user.js
+  var require_parkrun_walker_analysis_user = __commonJS({
+    "src/parkrun-walker-analysis.user.js"(exports, module) {
+      var ChartRef = typeof window !== "undefined" && window.Chart ? window.Chart : void 0;
+      var {
+        attachPanel,
+        findResultsInsertionPoint,
+        isSingleEventResultsPath
+      } = require_panel_host();
+      var MILESTONE_CLUB_THRESHOLDS = [
+        1e3,
+        900,
+        800,
+        700,
+        600,
+        500,
+        400,
+        300,
+        250,
+        200,
+        100,
+        50,
+        25,
+        10
+      ];
+      var MILESTONE_CLUB_ORDER = [...MILESTONE_CLUB_THRESHOLDS].reverse();
+      var milestoneColours = {
+        10: "#EBE9F0",
+        25: "#6D5698",
+        50: "#C81D31",
+        100: "#2E393B",
+        200: "#7FC7E7",
+        250: "#2C504A",
+        300: "#E2712D",
+        400: "#923047",
+        500: "#2E4DA7",
+        600: "#BDDD48",
+        700: "#262A4C",
+        800: "#BC57B6",
+        900: "#4F7528",
+        1e3: "#FFE049",
+        "Volunteered once": "#90EE90",
+        "Volunteered multiple times": "#00CEAE",
+        "Has Volunteered": "#00CEAE",
+        "Yet to Volunteer": "#FFA300",
+        Unknown: "#A1B6B7"
+      };
+      function getMilestoneClub(count, prefix) {
+        for (const m of MILESTONE_CLUB_THRESHOLDS) {
+          if (count >= m) {
+            return { status: `${prefix} ${m} Club`, milestone: m };
+          }
+        }
+        return { status: null, milestone: 0 };
+      }
+      function assignUnknownFinishTimes(finishers) {
+        function findPreviousKnownTime(finishers2, startIndex) {
+          const previousFinisher = finishers2.slice(0, startIndex).reverse().find((f) => f.timeStr && f.timeSec > 0);
+          return previousFinisher ? previousFinisher.timeSec : null;
+        }
+        function findNextKnownTime(finishers2, startIndex) {
+          const nextFinisher = finishers2.slice(startIndex + 1).find((f) => f.timeStr && f.timeSec > 0);
+          return nextFinisher ? nextFinisher.timeSec : null;
+        }
+        return finishers.map((finisher, index) => {
+          if (finisher.timeStr && finisher.timeSec > 0) {
+            return finisher;
+          }
+          const prevTime = findPreviousKnownTime(finishers, index);
+          const nextTime = findNextKnownTime(finishers, index);
+          const estimatedTime = prevTime || nextTime || 0;
+          return {
+            ...finisher,
+            timeSec: estimatedTime,
+            estimatedTime: estimatedTime > 0
+          };
+        });
+      }
+      function getEventMetadata() {
+        let eventName = "";
+        let eventDate = "";
+        let eventNumber = "";
+        const h1 = typeof document !== "undefined" ? document.querySelector("h1") : null;
+        if (h1) {
+          eventName = h1.textContent.trim();
+        } else if (typeof document !== "undefined" && document.title) {
+          eventName = document.title.split("-")[0].trim();
+        }
+        const h3 = typeof document !== "undefined" ? document.querySelector("h3") : null;
+        if (h3) {
+          const h3Text = h3.textContent;
+          const dateMatch = h3Text.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);
+          if (dateMatch) eventDate = dateMatch[1];
+          const numMatch = h3Text.match(/#(\d+)/);
+          if (numMatch) eventNumber = numMatch[1];
+        }
+        return { eventName, eventDate, eventNumber };
+      }
+      function generateExportFilename(metadata, chartName) {
+        let eventPart = metadata.eventName ? metadata.eventName.replace(/[^a-z0-9]+/gi, "").toLowerCase() : "event";
+        let datePart = metadata.eventDate ? metadata.eventDate.replace(/\//g, "_") : "date";
+        let numPart = metadata.eventNumber ? metadata.eventNumber : "num";
+        return `${eventPart}_${datePart}_${numPart}_${chartName}.png`;
+      }
+      function computeWalkerThreshold(url) {
+        const DEFAULT = 5;
+        const JUNIOR = 2;
+        let courseLength = DEFAULT;
+        try {
+          if (typeof url === "string" && url && url.toLowerCase().includes("-juniors")) {
+            courseLength = JUNIOR;
+          }
+        } catch (ignore) {
+          void ignore;
+        }
+        return courseLength * 10 * 60;
+      }
+      function parkrunWalkerAnalysisMain() {
+        "use strict";
+        const pathname = typeof window !== "undefined" && window.location ? window.location.pathname : "";
+        if (!isSingleEventResultsPath(pathname)) {
+          return;
+        }
+        function timeToSeconds(timeStr) {
+          if (!timeStr) return 0;
+          const parts = timeStr.split(":").map(Number);
+          if (parts.length === 2) return parts[0] * 60 + parts[1];
+          if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+          return 0;
+        }
+        const rows = Array.from(document.querySelectorAll("tr.Results-table-row"));
+        if (!rows.length) return;
+        const finishers = rows.map((row, idx) => {
+          const timeCell = row.querySelector(".Results-table-td--time .compact");
+          const timeStr = timeCell ? timeCell.textContent.trim() : "";
+          let timeSec = timeToSeconds(timeStr);
+          const gender = (row.getAttribute("data-gender") || "").trim();
+          const runs = parseInt(row.getAttribute("data-runs"), 10);
+          const vols = parseInt(row.getAttribute("data-vols"), 10);
+          const achievement = (row.getAttribute("data-achievement") || "").trim();
+          let parkrunExperience = "Unknown";
+          if (!isNaN(runs) && runs > 0) {
+            if (runs === 1) {
+              parkrunExperience = "First Timer (anywhere)";
+            } else if (achievement === "First Timer!") {
+              parkrunExperience = "First Timer (to this event)";
+            } else if (runs < 10) {
+              parkrunExperience = "Multiple parkruns";
+            } else {
+              const club = getMilestoneClub(runs, "parkrun");
+              parkrunExperience = club.status || "Multiple parkruns";
+            }
+          }
+          let volunteerStatus = "Unknown";
+          let volunteerMilestone = 0;
+          if (!isNaN(vols)) {
+            if (vols === 0) {
+              volunteerStatus = "Yet to Volunteer";
+            } else if (vols === 1) {
+              volunteerStatus = "Volunteered once";
+            } else if (vols > 1 && vols < 10) {
+              volunteerStatus = "Volunteered multiple times";
+            } else {
+              const club = getMilestoneClub(vols, "Volunteer");
+              volunteerStatus = club.status || "Has Volunteered";
+              volunteerMilestone = club.milestone;
+            }
+          }
+          const clubMatch = row.innerHTML.match(/milestone-v(\d+)/);
+          if (clubMatch) {
+            volunteerStatus = `Volunteer ${clubMatch[1]} Club`;
+            volunteerMilestone = parseInt(clubMatch[1], 10);
+          }
+          let ageGrade = "";
+          const ageGradeCell = row.querySelector(".Results-table-td--agegrade");
+          if (ageGradeCell) {
+            const ag = ageGradeCell.textContent.trim();
+            if (ag) ageGrade = ag.replace("%", "");
+          }
+          let ageGroup = "Unknown";
+          let agRaw = row.getAttribute("data-agegroup") || "";
+          if (agRaw) {
+            ageGroup = agRaw.replace(/^[A-Z]+/, "");
+          } else {
+            const ageGroupCell = row.querySelector(".Results-table-td--agegroup");
+            if (ageGroupCell) {
+              const cellText = ageGroupCell.textContent.trim().replace(/^[A-Z]+/, "");
+              ageGroup = cellText || (timeStr ? "Not specified" : "Unknown");
+            } else if (timeStr) {
+              ageGroup = "Not specified";
+            }
+          }
+          let normGender = gender.toLowerCase();
+          if (normGender === "male" || normGender === "m") {
+            normGender = "Male";
+          } else if (normGender === "female" || normGender === "f") {
+            normGender = "Female";
+          } else if (timeStr) {
+            normGender = "Not specified";
+          } else {
+            normGender = "Unknown";
+          }
+          return {
+            timeStr,
+            timeSec,
+            gender: normGender,
+            parkrunExperience,
+            volunteerStatus,
+            volunteerMilestone,
+            ageGrade,
+            ageGroup,
+            _row: row,
+            _idx: idx
+          };
+        });
+        const finishersWithEstimatedTimes = assignUnknownFinishTimes(finishers);
+        function groupByMinute(breakdownKey) {
+          const bins = {};
+          let minMinute = Infinity, maxMinute = 0;
+          finishersWithEstimatedTimes.forEach((f) => {
+            if (f.timeSec === 0) return;
+            const min = Math.floor(f.timeSec / 60);
+            minMinute = Math.min(minMinute, min);
+            maxMinute = Math.max(maxMinute, min);
+            if (!bins[min]) bins[min] = {};
+            const key = f[breakdownKey] || "Unknown";
+            bins[min][key] = (bins[min][key] || 0) + 1;
+          });
+          return { bins, minMinute, maxMinute };
+        }
+        const breakdowns = [
+          { key: "parkrunExperience", label: "parkrun Experience" },
+          { key: "volunteerStatus", label: "Volunteer Experience" },
+          { key: "gender", label: "Gender" },
+          { key: "ageGroup", label: "Age Group" }
+        ];
+        let currentBreakdown = "parkrunExperience";
+        let chartContainerId = "finishersStackedChart";
+        let walkerChartInstance = null;
+        let controlDiv = document.getElementById("walkerAnalysisControls");
+        if (!controlDiv) {
+          controlDiv = document.createElement("div");
+          controlDiv.id = "walkerAnalysisControls";
+          controlDiv.style.textAlign = "center";
+          controlDiv.style.margin = "20px 0 10px 0";
+          controlDiv.style.color = "#e0e0e0";
+          controlDiv.style.background = "#2b223d";
+          controlDiv.style.padding = "10px";
+          controlDiv.style.borderRadius = "8px";
+          controlDiv.style.maxWidth = "900px";
+          controlDiv.style.marginLeft = "auto";
+          controlDiv.style.marginRight = "auto";
+        }
+        function buildTable(breakdownKey) {
+          const threshold = computeWalkerThreshold(
+            typeof document !== "undefined" && document.location ? document.location.href : ""
+          );
+          const walkers = finishersWithEstimatedTimes.filter((f) => f.timeSec >= threshold);
+          const runners = finishersWithEstimatedTimes.filter(
+            (f) => f.timeSec > 0 && f.timeSec < threshold
+          );
+          const totalWalkers = walkers.length;
+          const totalRunners = runners.length;
+          const allValues = /* @__PURE__ */ new Set();
+          walkers.forEach((f) => allValues.add(f[breakdownKey] || "Unknown"));
+          runners.forEach((f) => allValues.add(f[breakdownKey] || "Unknown"));
+          let valueList = Array.from(allValues);
+          if (breakdownKey === "ageGroup") {
+            valueList = valueList.filter((v) => v && v !== "Unknown" && v !== "Not specified");
+            valueList.sort((a, b) => {
+              const aLow = parseInt((a || "").split("-")[0], 10);
+              const bLow = parseInt((b || "").split("-")[0], 10);
+              if (isNaN(aLow)) return 1;
+              if (isNaN(bLow)) return -1;
+              return aLow - bLow;
+            });
+            if (allValues.has("Not specified")) valueList.push("Not specified");
+            if (allValues.has("Unknown")) valueList.push("Unknown");
+          } else if (breakdownKey === "parkrunExperience") {
+            const experienceOrder = [
+              "First Timer (anywhere)",
+              "First Timer (to this event)",
+              "Multiple parkruns",
+              ...MILESTONE_CLUB_ORDER.map((m) => `parkrun ${m} Club`)
+            ];
+            const experienceIndex = (v) => {
+              const idx = experienceOrder.indexOf(v);
+              if (idx !== -1) return idx;
+              const m = v.match(/parkrun (\d+) Club/);
+              if (m) {
+                const num = parseInt(m[1], 10);
+                const milestoneIdx = MILESTONE_CLUB_ORDER.indexOf(num);
+                return milestoneIdx !== -1 ? 3 + milestoneIdx : 200 + num;
+              }
+              if (v === "Unknown") return 9999;
+              return 999;
+            };
+            valueList.sort((a, b) => experienceIndex(a) - experienceIndex(b));
+          } else if (breakdownKey === "volunteerStatus") {
+            const milestoneOrder = [
+              "Yet to Volunteer",
+              "Volunteered once",
+              "Volunteered multiple times",
+              ...MILESTONE_CLUB_ORDER.map((m) => `Volunteer ${m} Club`)
+            ];
+            const milestoneIndex = (v) => {
+              const idx = milestoneOrder.indexOf(v);
+              if (idx !== -1) return idx;
+              const m = v.match(/(\d+)/);
+              if (m) return 200 + parseInt(m[1], 10);
+              if (v === "Has Volunteered") return 150;
+              if (v === "Unknown") return 9999;
+              return 999;
+            };
+            valueList.sort((a, b) => milestoneIndex(a) - milestoneIndex(b));
+          } else {
+            valueList.sort();
+          }
+          const totalFinishers = totalWalkers + totalRunners;
+          const walkerPercent = totalFinishers ? (totalWalkers / totalFinishers * 100).toFixed(1) : "0.0";
+          const runnerPercent = totalFinishers ? (totalRunners / totalFinishers * 100).toFixed(1) : "0.0";
+          let html = `<div style="text-align:center;margin-bottom:0.5em;font-size:1.08em;">
+      <strong>Walkers:</strong> ${totalWalkers} (${walkerPercent}%) &nbsp; | &nbsp; <strong>Runners:</strong> ${totalRunners} (${runnerPercent}%) &nbsp; | &nbsp; <strong>Total finishers:</strong> ${totalFinishers}
+    </div>`;
+          html += `<table class="Results-table" style="margin:1em auto;font-size:1.1em;">
+      <thead><tr><th>${breakdowns.find((b) => b.key === breakdownKey).label}</th><th>Walkers (n)</th><th>Walkers (%)</th><th>Runners (n)</th><th>Runners (%)</th><th>Total (n)</th><th>Total (%)</th></tr></thead><tbody>`;
+          valueList.forEach((val) => {
+            const w = walkers.filter((f) => (f[breakdownKey] || "Unknown") === val).length;
+            const r = runners.filter((f) => (f[breakdownKey] || "Unknown") === val).length;
+            const t = w + r;
+            html += `<tr><td>${val}</td><td style="text-align:right">${w}</td><td style="text-align:right">${totalWalkers ? (w / totalWalkers * 100).toFixed(1) : "0.0"}%</td><td style="text-align:right">${r}</td><td style="text-align:right">${totalRunners ? (r / totalRunners * 100).toFixed(1) : "0.0"}%</td><td style="text-align:right">${t}</td><td style="text-align:right">${totalFinishers ? (t / totalFinishers * 100).toFixed(1) : "0.0"}%</td></tr>`;
+          });
+          html += `<tr style="font-weight:bold;"><td>Total</td><td style="text-align:right">${totalWalkers}</td><td style="text-align:right">100.0%</td><td style="text-align:right">${totalRunners}</td><td style="text-align:right">100.0%</td><td style="text-align:right">${totalFinishers}</td><td style="text-align:right">100.0%</td></tr>`;
+          html += `</tbody></table>`;
+          return html;
+        }
+        function updateBreakdownControls() {
+          controlDiv.innerHTML = "Breakdown: " + breakdowns.map(
+            (b) => `<button style="margin:0 8px;padding:6px 12px;border-radius:4px;border:none;background:${currentBreakdown === b.key ? "#FFA300" : "#00CEAE"};color:#2b223d;font-weight:bold;cursor:pointer;" data-key="${b.key}">${b.label}</button>`
+          ).join("");
+          controlDiv.querySelectorAll("button").forEach((btn) => {
+            btn.onclick = () => {
+              setBreakdown(btn.getAttribute("data-key"));
+            };
+          });
+        }
+        function setBreakdown(breakdownKey) {
+          currentBreakdown = breakdownKey;
+          renderAll();
+        }
+        function renderAll() {
+          updateBreakdownControls();
+          let summaryDiv = document.getElementById("walkerRunnerSummaryTable");
+          if (!summaryDiv) {
+            summaryDiv = document.createElement("div");
+            summaryDiv.id = "walkerRunnerSummaryTable";
+          }
+          summaryDiv.innerHTML = buildTable(currentBreakdown);
+          let walkerContainer = document.getElementById("walkerAnalysisContainer");
+          if (!walkerContainer) {
+            walkerContainer = document.createElement("div");
+            walkerContainer.id = "walkerAnalysisContainer";
+            walkerContainer.style.width = "100%";
+            walkerContainer.style.maxWidth = "900px";
+            walkerContainer.style.margin = "20px auto";
+          }
+          walkerContainer.innerHTML = "";
+          let chartDiv = document.getElementById(chartContainerId);
+          if (!chartDiv) {
+            chartDiv = document.createElement("div");
+            chartDiv.id = chartContainerId;
+          }
+          walkerContainer.appendChild(chartDiv);
+          walkerContainer.appendChild(controlDiv);
+          walkerContainer.appendChild(summaryDiv);
+          attachPanel(walkerContainer, {
+            id: "walkerAnalysisContainer",
+            label: "Walker Analysis",
+            insertionPoint: findResultsInsertionPoint(),
+            storageKey: "parkrun-results-selected-panel"
+          });
+          renderStackedChart(
+            currentBreakdown,
+            breakdowns.find((b) => b.key === currentBreakdown).label,
+            chartContainerId
+          );
+          insertControlsBelowChart();
+        }
+        function insertControlsBelowChart() {
+          let chartDiv = document.getElementById(chartContainerId);
+          if (chartDiv && chartDiv.parentNode) {
+            if (chartDiv.nextSibling) {
+              chartDiv.parentNode.insertBefore(controlDiv, chartDiv.nextSibling);
+            } else {
+              chartDiv.parentNode.appendChild(controlDiv);
+            }
+          } else {
+            document.body.appendChild(controlDiv);
+          }
+        }
+        function renderStackedChart(breakdownKey, breakdownLabel, containerId) {
+          const { bins, minMinute, maxMinute } = groupByMinute(breakdownKey);
+          const minutes = [];
+          for (let m = minMinute; m <= maxMinute; m++) minutes.push(m);
+          const allKeys = /* @__PURE__ */ new Set();
+          Object.values(bins).forEach((obj) => Object.keys(obj).forEach((k) => allKeys.add(k)));
+          let keyList = Array.from(allKeys);
+          function sortKeyList(keys, breakdownType) {
+            if (breakdownType === "ageGroup") {
+              const sorted = keys.filter((v) => v && v !== "Unknown" && v !== "Not specified");
+              sorted.sort((a, b) => {
+                const aLow = parseInt((a || "").split("-")[0], 10);
+                const bLow = parseInt((b || "").split("-")[0], 10);
+                if (isNaN(aLow)) return 1;
+                if (isNaN(bLow)) return -1;
+                return aLow - bLow;
+              });
+              if (keys.includes("Not specified")) sorted.push("Not specified");
+              if (keys.includes("Unknown")) sorted.push("Unknown");
+              return sorted;
+            }
+            if (breakdownType === "parkrunExperience") {
+              const experienceOrder = [
+                "First Timer (anywhere)",
+                "First Timer (to this event)",
+                "Multiple parkruns",
+                ...MILESTONE_CLUB_ORDER.map((m) => `parkrun ${m} Club`)
+              ];
+              const experienceIndex = (v) => {
+                const idx = experienceOrder.indexOf(v);
+                if (idx !== -1) return idx;
+                const m = v.match(/parkrun (\d+) Club/);
+                if (m) {
+                  const num = parseInt(m[1], 10);
+                  const milestoneIdx = MILESTONE_CLUB_ORDER.indexOf(num);
+                  return milestoneIdx !== -1 ? 3 + milestoneIdx : 200 + num;
+                }
+                if (v === "Unknown") return 9999;
+                return 999;
+              };
+              return keys.slice().sort((a, b) => experienceIndex(a) - experienceIndex(b));
+            }
+            if (breakdownType === "volunteerStatus") {
+              const milestoneOrder = [
+                "Yet to Volunteer",
+                "Volunteered once",
+                "Volunteered multiple times",
+                ...MILESTONE_CLUB_ORDER.map((m) => `Volunteer ${m} Club`)
+              ];
+              const milestoneIndex = (v) => {
+                const idx = milestoneOrder.indexOf(v);
+                if (idx !== -1) return idx;
+                const m = v.match(/(\d+)/);
+                if (m) return 200 + parseInt(m[1], 10);
+                if (v === "Has Volunteered") return 150;
+                if (v === "Unknown") return 9999;
+                return 999;
+              };
+              return keys.slice().sort((a, b) => milestoneIndex(a) - milestoneIndex(b));
+            }
+            return keys.slice().sort();
+          }
+          keyList = sortKeyList(keyList, breakdownKey);
+          function getColour(key) {
+            if (breakdownKey === "volunteerStatus") {
+              const match = key.match(/(\d+)/);
+              if (match) {
+                const m = parseInt(match[1], 10);
+                return milestoneColours[m] || "#cccccc";
+              }
+              return milestoneColours[key] || "#cccccc";
+            }
+            if (breakdownKey === "parkrunExperience") {
+              const match = key.match(/(\d+)/);
+              if (match) {
+                const m = parseInt(match[1], 10);
+                return milestoneColours[m] || "#cccccc";
+              }
+              const experienceColours = {
+                "First Timer (anywhere)": "#FFE049",
+                "First Timer (to this event)": "#FFA300",
+                "Multiple parkruns": "#00CEAE",
+                Unknown: "#A1B6B7"
+              };
+              return experienceColours[key] || "#cccccc";
+            }
+            if (breakdownKey === "gender") {
+              const genderColours = {
+                Male: "#00CEAE",
+                Female: "#E21145",
+                "Not specified": "#FFE049",
+                Unknown: "#A1B6B7"
+              };
+              return genderColours[key] || "#FFA300";
+            }
+            if (breakdownKey === "ageGroup") {
+              if (key === "Not specified") return "#F2F2F2";
+              if (key === "Unknown") return "#A1B6B7";
+              const match = key.match(/^(\d+)-/);
+              if (match) {
+                const age = parseInt(match[1], 10);
+                const gradient = [
+                  "#DA70D6",
+                  "#9370DB",
+                  "#6495ED",
+                  "#4169E1",
+                  "#1E90FF",
+                  "#00BFFF",
+                  "#00CED1",
+                  "#20B2AA",
+                  "#3CB371",
+                  "#32CD32",
+                  "#9ACD32",
+                  "#FFD700",
+                  "#FFA500",
+                  "#FF8C00",
+                  "#FF6347",
+                  "#DC143C",
+                  "#DB7093"
+                ];
+                const index = Math.floor((age - 10) / 5);
+                return gradient[Math.min(index, gradient.length - 1)] || "#cccccc";
+              }
+              return "#cccccc";
+            }
+            return [
+              "#FFA300",
+              "#00CEAE",
+              "#E21145",
+              "#EBE9F0",
+              "#FFE049",
+              "#2C504A",
+              "#6D5698",
+              "#C81D31",
+              "#A1B6B7"
+            ][keyList.indexOf(key) % 9];
+          }
+          const datasets = keyList.map((key) => ({
+            label: key,
+            data: minutes.map((m) => bins[m] && bins[m][key] ? bins[m][key] : 0),
+            backgroundColor: getColour(key),
+            stack: "stack1"
+          }));
+          let labels = minutes.map((min) => {
+            const h = Math.floor(min / 60);
+            const m = min % 60;
+            return `${h}:${m.toString().padStart(2, "0")}`;
+          });
+          let chartDiv = document.getElementById(containerId);
+          if (!chartDiv) {
+            chartDiv = document.createElement("div");
+            chartDiv.id = containerId;
+          } else {
+            chartDiv.innerHTML = "";
+          }
+          chartDiv.style.background = "#2b223d";
+          chartDiv.style.borderRadius = "8px";
+          chartDiv.style.margin = "20px auto";
+          chartDiv.style.padding = "15px";
+          chartDiv.style.maxWidth = "900px";
+          chartDiv.style.boxShadow = "0 2px 4px rgba(0,0,0,0.1)";
+          const heading = document.createElement("h3");
+          heading.textContent = `Finishers per Minute by ${breakdownLabel}`;
+          heading.style.textAlign = "center";
+          heading.style.marginBottom = "15px";
+          heading.style.color = "#FFA300";
+          chartDiv.appendChild(heading);
+          const canvas = document.createElement("canvas");
+          chartDiv.appendChild(canvas);
+          let saveBtn = document.createElement("button");
+          saveBtn.textContent = "💾 Save as Image";
+          saveBtn.style.padding = "6px 12px";
+          saveBtn.style.backgroundColor = "#FFA300";
+          saveBtn.style.color = "#2b223d";
+          saveBtn.style.border = "none";
+          saveBtn.style.borderRadius = "4px";
+          saveBtn.style.cursor = "pointer";
+          saveBtn.style.fontWeight = "bold";
+          saveBtn.style.display = "inline-block";
+          saveBtn.style.margin = "10px auto 0 auto";
+          saveBtn.title = "Download chart as PNG image";
+          saveBtn.addEventListener("mouseover", function() {
+            this.style.backgroundColor = "#e59200";
+          });
+          saveBtn.addEventListener("mouseout", function() {
+            this.style.backgroundColor = "#FFA300";
+          });
+          saveBtn.addEventListener("click", async function() {
             try {
-              metadata = getEventMetadata();
-              _heading = chartDiv.querySelector('h3');
-              chartName = _heading ? _heading.textContent.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase() : 'chart';
-              filename = generateExportFilename(metadata, chartName); // Add title and background to the chart canvas
-              chartCanvas = canvas;
-              chartWidth = chartCanvas.width;
-              chartHeight = chartCanvas.height;
-              titleHeight = 100;
-              totalWidth = chartWidth;
-              totalHeight = chartHeight + titleHeight;
-              out = document.createElement('canvas');
+              const metadata = getEventMetadata();
+              const heading2 = chartDiv.querySelector("h3");
+              let chartName = heading2 ? heading2.textContent.replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase() : "chart";
+              const filename = generateExportFilename(metadata, chartName);
+              const chartCanvas = canvas;
+              const chartWidth = chartCanvas.width;
+              const chartHeight = chartCanvas.height;
+              const titleHeight = 100;
+              const totalWidth = chartWidth;
+              const totalHeight = chartHeight + titleHeight;
+              const out = document.createElement("canvas");
               out.width = totalWidth;
               out.height = totalHeight;
-              ctx = out.getContext('2d'); // Background
-              ctx.fillStyle = '#2b223d';
+              const ctx = out.getContext("2d");
+              ctx.fillStyle = "#2b223d";
               ctx.fillRect(0, 0, totalWidth, totalHeight);
-
-              // Title
-              ctx.fillStyle = '#FFA300';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.font = 'bold 56px Arial';
-              titleText = _heading ? _heading.textContent : 'Finishers per Minute';
+              ctx.fillStyle = "#FFA300";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.font = "bold 56px Arial";
+              const titleText = heading2 ? heading2.textContent : "Finishers per Minute";
               ctx.fillText(titleText, totalWidth / 2, titleHeight / 2);
-
-              // Chart
               ctx.drawImage(chartCanvas, 0, titleHeight);
-              link = document.createElement('a');
+              const link = document.createElement("a");
               link.download = filename;
-              link.href = out.toDataURL('image/png');
+              link.href = out.toDataURL("image/png");
               link.click();
             } catch (err) {
-              alert('Failed to export image: ' + err);
+              alert("Failed to export image: " + err);
             }
-          case 1:
-            return _context.a(2);
-        }
-      }, _callee);
-    })));
-    var controlsFooter = chartDiv.querySelector('.walker-controls-footer');
-    if (!controlsFooter) {
-      controlsFooter = document.createElement('div');
-      controlsFooter.className = 'walker-controls-footer';
-      controlsFooter.style.display = 'flex';
-      controlsFooter.style.justifyContent = 'center';
-      controlsFooter.style.marginTop = '12px';
-      chartDiv.appendChild(controlsFooter);
-    }
-    controlsFooter.innerHTML = '';
-    controlsFooter.appendChild(saveBtn);
-    if (walkerChartInstance) {
-      walkerChartInstance.destroy();
-      walkerChartInstance = null;
-    }
-    setTimeout(function () {
-      if (!ChartRef) return;
-      walkerChartInstance = new ChartRef(canvas.getContext('2d'), {
-        type: 'bar',
-        data: {
-          labels: labels,
-          datasets: datasets
-        },
-        options: {
-          responsive: true,
-          layout: {
-            padding: {
-              left: 60,
-              right: 60,
-              top: 40,
-              bottom: 40
-            }
-          },
-          plugins: {
-            legend: {
-              labels: {
-                color: '#e0e0e0'
-              }
-            },
-            title: {
-              display: false
-            }
-          },
-          scales: {
-            x: {
-              stacked: true,
-              title: {
-                display: true,
-                text: 'Finish Time',
-                color: '#e0e0e0'
-              },
-              ticks: {
-                color: '#cccccc'
-              },
-              grid: {
-                color: 'rgba(200,200,200,0.2)'
-              }
-            },
-            y: {
-              stacked: true,
-              beginAtZero: true,
-              title: {
-                display: true,
-                text: 'Number of Finishers',
-                color: '#e0e0e0'
-              },
-              ticks: {
-                color: '#cccccc',
-                precision: 0
-              },
-              grid: {
-                color: 'rgba(200,200,200,0.2)'
-              }
-            }
+          });
+          let controlsFooter = chartDiv.querySelector(".walker-controls-footer");
+          if (!controlsFooter) {
+            controlsFooter = document.createElement("div");
+            controlsFooter.className = "walker-controls-footer";
+            controlsFooter.style.display = "flex";
+            controlsFooter.style.justifyContent = "center";
+            controlsFooter.style.marginTop = "12px";
+            chartDiv.appendChild(controlsFooter);
           }
+          controlsFooter.innerHTML = "";
+          controlsFooter.appendChild(saveBtn);
+          if (walkerChartInstance) {
+            walkerChartInstance.destroy();
+            walkerChartInstance = null;
+          }
+          setTimeout(() => {
+            if (!ChartRef) return;
+            walkerChartInstance = new ChartRef(canvas.getContext("2d"), {
+              type: "bar",
+              data: { labels, datasets },
+              options: {
+                responsive: true,
+                layout: {
+                  padding: {
+                    left: 60,
+                    right: 60,
+                    top: 40,
+                    bottom: 40
+                  }
+                },
+                plugins: {
+                  legend: { labels: { color: "#e0e0e0" } },
+                  title: { display: false }
+                },
+                scales: {
+                  x: {
+                    stacked: true,
+                    title: { display: true, text: "Finish Time", color: "#e0e0e0" },
+                    ticks: { color: "#cccccc" },
+                    grid: { color: "rgba(200,200,200,0.2)" }
+                  },
+                  y: {
+                    stacked: true,
+                    beginAtZero: true,
+                    title: { display: true, text: "Number of Finishers", color: "#e0e0e0" },
+                    ticks: { color: "#cccccc", precision: 0 },
+                    grid: { color: "rgba(200,200,200,0.2)" }
+                  }
+                }
+              }
+            });
+          }, 0);
         }
-      });
-    }, 0);
-  }
-  renderAll();
-}
-parkrunWalkerAnalysisMain();
-
-// Consolidated exports for Node/Jest tests
-if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
-  module.exports = {
-    assignUnknownFinishTimes: assignUnknownFinishTimes,
-    getEventMetadata: getEventMetadata,
-    generateExportFilename: generateExportFilename,
-    computeWalkerThreshold: computeWalkerThreshold,
-    getMilestoneClub: getMilestoneClub,
-    MILESTONE_CLUB_THRESHOLDS: MILESTONE_CLUB_THRESHOLDS,
-    MILESTONE_CLUB_ORDER: MILESTONE_CLUB_ORDER,
-    milestoneColours: milestoneColours
-  };
-}
+        renderAll();
+      }
+      parkrunWalkerAnalysisMain();
+      if (typeof module !== "undefined" && typeof module.exports !== "undefined") {
+        module.exports = {
+          assignUnknownFinishTimes,
+          getEventMetadata,
+          generateExportFilename,
+          computeWalkerThreshold,
+          getMilestoneClub,
+          MILESTONE_CLUB_THRESHOLDS,
+          MILESTONE_CLUB_ORDER,
+          milestoneColours
+        };
+      }
+    }
+  });
+  require_parkrun_walker_analysis_user();
+})();

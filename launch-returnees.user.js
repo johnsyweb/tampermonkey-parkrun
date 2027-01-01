@@ -37,325 +37,447 @@
 // ==/UserScript==
 // DO NOT EDIT - generated from src/ by scripts/build-scripts.js
 
-function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
-function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var r, e, o = "function" == typeof Symbol ? Symbol : {}, n = o.iterator || "@@iterator", a = o.toStringTag || "@@toStringTag"; function i(o, n, a, i) { var u = n && n.prototype instanceof Generator ? n : Generator, f = Object.create(u.prototype); return _regeneratorDefine2(f, "_invoke", function (t, o, n) { var a, i, u, f = 0, p = n || [], y = !1, G = { p: 0, n: 0, v: r, a: l, f: l.bind(r, 4), d: function d(t, e) { return a = t, i = 0, u = r, G.n = e, c; } }; function l(t, o) { for (i = t, u = o, e = 0; !y && f && !n && e < p.length; e++) { var n, a = p[e], l = G.p, F = a[2]; t > 3 ? (n = F === o) && (u = a[(i = a[4]) ? 5 : (i = 3, 3)], a[4] = a[5] = r) : a[0] <= l && ((n = t < 2 && l < a[1]) ? (i = 0, G.v = o, G.n = a[1]) : l < F && (n = t < 3 || a[0] > o || o > F) && (a[4] = t, a[5] = o, G.n = F, i = 0)); } if (n || t > 1) return c; throw y = !0, o; } return function (n, p, F) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && l(p, F), i = p, u = F; (e = i < 2 ? r : u) || !y;) { a || (i ? (i > 1 && (G.n = i < 3 ? -1 : u), l(i, u)) : G.v = u); try { if (f = 2, a) { if (i || (n = "next"), e = a[n]) { if (!(e = e.call(a, u))) throw TypeError("iterator result is not an object"); if (!e.done) return e; u = e.value, i < 2 && (i = 0); } else 1 === i && (e = a.return) && e.call(a), i < 2 && (u = TypeError("The iterator does not provide a '" + n + "' method"), i = 1); a = r; } else if ((e = (y = G.n < 0) ? u : t.call(o, G)) !== c) break; } catch (t) { a = r, i = 1, u = t; } finally { f = 1; } } return { value: e, done: y }; }; }(o, a, i), !0), f; } var c = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} e = Object.getPrototypeOf; var u = [][n] ? e(e([][n]())) : (_regeneratorDefine2(e = {}, n, function () { return this; }), e), f = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(u); function p(r) { return Object.setPrototypeOf ? Object.setPrototypeOf(r, GeneratorFunctionPrototype) : (r.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(r, a, "GeneratorFunction")), r.prototype = Object.create(f), r; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(f, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, a, "GeneratorFunction"), _regeneratorDefine2(f), _regeneratorDefine2(f, a, "Generator"), _regeneratorDefine2(f, n, function () { return this; }), _regeneratorDefine2(f, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: p }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = (cb, mod) => function __require() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
+  };
 
-
-_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
-  'use strict';
-
-  var STYLES, CACHE_TTL_MS, extractCurrentPageParticipants, fetchEventParticipants, _fetchEventParticipants, insertAfterTitle, createHeader, createNoReturneesMessage, createReturneeListItem, createReturneesList, createContainer, displayReturnees, isLaunchEvent, init, _init;
-  return _regenerator().w(function (_context3) {
-    while (1) switch (_context3.n) {
-      case 0:
-        _init = function _init3() {
-          _init = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-            var _overrides$pathname, _overrides$origin;
-            var overrides,
-              pathname,
-              origin,
-              locationMatch,
-              location,
-              launchEventUrl,
-              currentParticipants,
-              launchParticipants,
-              returnees,
-              _args2 = arguments;
-            return _regenerator().w(function (_context2) {
-              while (1) switch (_context2.n) {
-                case 0:
-                  overrides = _args2.length > 0 && _args2[0] !== undefined ? _args2[0] : {};
-                  pathname = (_overrides$pathname = overrides.pathname) !== null && _overrides$pathname !== void 0 ? _overrides$pathname : window.location.pathname;
-                  if (/\/results\/\d{4}-\d{2}-\d{2}\/?$/.test(pathname)) {
-                    _context2.n = 1;
-                    break;
-                  }
-                  return _context2.a(2);
-                case 1:
-                  if (!isLaunchEvent(document)) {
-                    _context2.n = 2;
-                    break;
-                  }
-                  return _context2.a(2);
-                case 2:
-                  origin = (_overrides$origin = overrides.origin) !== null && _overrides$origin !== void 0 ? _overrides$origin : window.location.origin;
-                  locationMatch = pathname.match(/\/([^/]+)\/results\/\d{4}-\d{2}-\d{2}/);
-                  location = locationMatch[1];
-                  launchEventUrl = "".concat(origin, "/").concat(location, "/results/1/");
-                  currentParticipants = extractCurrentPageParticipants();
-                  _context2.n = 3;
-                  return fetchEventParticipants(launchEventUrl);
-                case 3:
-                  launchParticipants = _context2.v;
-                  returnees = _toConsumableArray(currentParticipants.keys()).filter(function (id) {
-                    return launchParticipants.has(id);
-                  });
-                  displayReturnees(returnees, currentParticipants, launchParticipants, origin);
-                case 4:
-                  return _context2.a(2);
-              }
-            }, _callee2);
-          }));
-          return _init.apply(this, arguments);
-        };
-        init = function _init2() {
-          return _init.apply(this, arguments);
-        };
-        isLaunchEvent = function _isLaunchEvent(doc) {
-          var dateSpan = doc.querySelector('h3 span.format-date');
-          var heading = dateSpan === null || dateSpan === void 0 ? void 0 : dateSpan.closest('h3');
-          if (!heading) {
-            return false;
+  // lib/panel-host.js
+  var require_panel_host = __commonJS({
+    "lib/panel-host.js"(exports, module) {
+      var HOST_ID = "parkrun-panel-host";
+      var HOUSE_BACKGROUND = "#2b223d";
+      var HOUSE_ACCENT = "#FFA300";
+      var HOUSE_TEXT = "#e0e0e0";
+      function findInsertionPoint() {
+        const heading = document.querySelector("h2");
+        if (!heading) {
+          return null;
+        }
+        let sibling = heading.nextElementSibling;
+        while (sibling) {
+          if (sibling.tagName === "H3") {
+            return sibling;
           }
-          var spans = heading.querySelectorAll('span');
-          var lastSpan = spans[spans.length - 1];
-          return (lastSpan === null || lastSpan === void 0 ? void 0 : lastSpan.textContent.trim()) === '#1';
-        };
-        displayReturnees = function _displayReturnees(returnees, currentParticipants, launchParticipants, origin) {
-          var container = createContainer();
-          var heading = createHeader('Participants Who Attended the Launch Event');
-          container.appendChild(heading);
-          if (returnees.length === 0) {
-            var message = createNoReturneesMessage('No attendees from the launch event were present at the latest event.');
-            container.appendChild(message);
+          sibling = sibling.nextElementSibling;
+        }
+        return heading;
+      }
+      function findResultsInsertionPoint() {
+        return document.querySelector(".Results-header .statistics-card-grid") || document.querySelector(".Results-header h3") || document.querySelector("h1");
+      }
+      function findEventHistoryInsertionPoint() {
+        return document.querySelector(".Results-header h1") || document.querySelector("h1") || document.querySelector("h1, h2, h3");
+      }
+      function isSingleEventResultsPath(pathname) {
+        return /\/results\/(?:\d{4}-\d{2}-\d{2}|\d+)\/?$/.test(pathname);
+      }
+      function isEventHistoryPath(pathname) {
+        return /\/results\/eventhistory\/?$/.test(pathname);
+      }
+      function attachPanel(element, { id, label, insertionPoint, storageKey }) {
+        if (!element || !insertionPoint || !insertionPoint.parentNode) {
+          return;
+        }
+        element.id = id;
+        element.dataset.parkrunPanel = id;
+        element.dataset.parkrunPanelLabel = label;
+        element.dataset.parkrunPanelStorage = storageKey;
+        if (!element.parentNode) {
+          insertionPoint.parentNode.insertBefore(element, insertionPoint.nextSibling);
+        }
+        refreshPanelHost(insertionPoint, storageKey);
+      }
+      function refreshPanelHost(insertionPoint, storageKey) {
+        const panels = markedPanels(storageKey);
+        if (!panels.length) {
+          return;
+        }
+        const host = ensureHost(insertionPoint, storageKey);
+        panels.forEach((panel) => host.appendChild(panel));
+        host.style.maxWidth = widestMaxWidth(panels);
+        renderHost(host, panels, storageKey);
+      }
+      function markedPanels(storageKey) {
+        return [...document.querySelectorAll("[data-parkrun-panel]")].filter((panel) => panel.dataset.parkrunPanelStorage === storageKey).sort(
+          (left, right) => left.dataset.parkrunPanelLabel.localeCompare(right.dataset.parkrunPanelLabel, void 0, {
+            sensitivity: "base"
+          })
+        );
+      }
+      function ensureHost(insertionPoint, storageKey) {
+        const existing = document.getElementById(HOST_ID);
+        if (existing) {
+          return existing;
+        }
+        const host = document.createElement("div");
+        host.id = HOST_ID;
+        host.dataset.parkrunPanelStorage = storageKey;
+        host.style.width = "100%";
+        host.style.marginLeft = "auto";
+        host.style.marginRight = "auto";
+        insertionPoint.parentNode.insertBefore(host, insertionPoint.nextSibling);
+        return host;
+      }
+      function widestMaxWidth(panels) {
+        const widths = panels.map((panel) => panel.style.maxWidth).filter((value) => value.endsWith("px")).map((value) => Number.parseInt(value, 10));
+        return widths.length ? `${Math.max(...widths)}px` : "none";
+      }
+      function renderHost(host, panels, storageKey) {
+        const selectedId = selectedPanelId(panels, storageKey);
+        syncTabList(host, panels, selectedId, storageKey);
+        panels.forEach((panel) => {
+          const selected = panel.id === selectedId;
+          setPanelVisible(panel, selected);
+          if (panels.length > 1) {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `${panel.id}-tab`);
           } else {
-            var list = createReturneesList(returnees, currentParticipants, launchParticipants, origin);
-            container.appendChild(list);
+            panel.removeAttribute("role");
+            panel.removeAttribute("aria-labelledby");
           }
-          insertAfterTitle(container);
-        };
-        createContainer = function _createContainer() {
-          var container = document.createElement('div');
-          container.id = 'parkrun-launch-returnees';
-          container.style.width = '100%';
-          container.style.maxWidth = '800px';
-          container.style.margin = '20px auto';
-          container.style.padding = '15px';
-          container.style.backgroundColor = STYLES.backgroundColor;
-          container.style.borderRadius = '8px';
-          container.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-          container.style.color = STYLES.textColor;
-          return container;
-        };
-        createReturneesList = function _createReturneesList(returnees, currentParticipants, launchParticipants, origin) {
-          var listContainer = document.createElement('div');
-          listContainer.style.maxHeight = '400px';
-          listContainer.style.overflow = 'auto';
-          var list = document.createElement('ul');
-          list.style.listStyleType = 'none';
-          list.style.padding = '0';
-          list.style.margin = '0';
-          list.style.textAlign = 'center';
-          returnees.forEach(function (id) {
-            var listItem = createReturneeListItem(id, currentParticipants, launchParticipants, origin);
-            list.appendChild(listItem);
-          });
-          listContainer.appendChild(list);
-          return listContainer;
-        };
-        createReturneeListItem = function _createReturneeListIt(id, currentParticipants, launchParticipants, origin) {
-          var li = document.createElement('li');
-          var link = document.createElement('a');
-          link.href = "".concat(origin, "/parkrunner/").concat(id, "/");
-          link.target = '_blank';
-          var name = currentParticipants.get(id) || launchParticipants.get(id) || "Unknown parkrunner";
-          link.textContent = "".concat(name, " (A").concat(id, ")");
-          link.style.color = STYLES.linkColor;
-          link.style.textDecoration = 'none';
-          li.appendChild(link);
-          return li;
-        };
-        createNoReturneesMessage = function _createNoReturneesMes(message) {
-          var messageElement = document.createElement('p');
-          messageElement.textContent = message;
-          messageElement.style.textAlign = 'center';
-          messageElement.style.fontWeight = 'bold';
-          return messageElement;
-        };
-        createHeader = function _createHeader(text) {
-          var heading = document.createElement('h3');
-          heading.textContent = text;
-          heading.style.textAlign = 'center';
-          heading.style.marginBottom = '15px';
-          heading.style.color = STYLES.headerColor;
-          return heading;
-        };
-        insertAfterTitle = function _insertAfterTitle(element) {
-          var pageTitle = document.querySelector('h3');
-          if (pageTitle && pageTitle.parentNode) {
-            if (pageTitle.nextSibling) {
-              pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-            } else {
-              pageTitle.parentNode.appendChild(element);
-            }
-          } else {
-            document.body.insertBefore(element, document.body.firstChild);
+          if (selected) {
+            showPanel(panel);
           }
-        };
-        _fetchEventParticipants = function _fetchEventParticipan2() {
-          _fetchEventParticipants = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(url) {
-            var cacheKey, cachedData, _JSON$parse, data, timestamp, isFresh, response, html, parser, doc, links, participants, i, match, cacheData, _t;
-            return _regenerator().w(function (_context) {
-              while (1) switch (_context.p = _context.n) {
-                case 0:
-                  cacheKey = "parkrun-launch-returnees-".concat(url);
-                  _context.p = 1;
-                  // Check if we have cached data
-                  cachedData = localStorage.getItem(cacheKey);
-                  if (!cachedData) {
-                    _context.n = 2;
-                    break;
-                  }
-                  _JSON$parse = JSON.parse(cachedData), data = _JSON$parse.data, timestamp = _JSON$parse.timestamp;
-                  isFresh = Date.now() - timestamp < CACHE_TTL_MS;
-                  if (!isFresh) {
-                    _context.n = 2;
-                    break;
-                  }
-                  return _context.a(2, new Map(data));
-                case 2:
-                  _context.n = 3;
-                  return fetch(url);
-                case 3:
-                  response = _context.v;
-                  _context.n = 4;
-                  return response.text();
-                case 4:
-                  html = _context.v;
-                  parser = new DOMParser();
-                  doc = parser.parseFromString(html, 'text/html');
-                  links = doc.querySelectorAll('a[href*="/parkrunner/"]');
-                  participants = new Map();
-                  for (i = 0; i < links.length; i++) {
-                    match = links[i].href.match(/\/parkrunner\/(\d+)/);
-                    if (match) {
-                      participants.set(match[1], links[i].textContent.trim());
-                    }
-                  }
+        });
+      }
+      function syncTabList(host, panels, selectedId, storageKey) {
+        const existing = host.querySelector('[role="tablist"]');
+        const currentIds = existing ? [...existing.querySelectorAll('[role="tab"]')].map((tab) => tab.getAttribute("aria-controls")) : [];
+        const nextIds = panels.map((panel) => panel.id);
+        const sameTabs = panels.length > 1 && currentIds.length === nextIds.length && currentIds.every((id, index) => id === nextIds[index]);
+        if (panels.length < 2) {
+          existing == null ? void 0 : existing.remove();
+          return;
+        }
+        if (!sameTabs) {
+          existing == null ? void 0 : existing.remove();
+          host.insertBefore(createTabList(panels, selectedId, storageKey), host.firstChild);
+          return;
+        }
+        [...existing.querySelectorAll('[role="tab"]')].forEach((tab) => {
+          const selected = tab.getAttribute("aria-controls") === selectedId;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          styleTab(tab, selected);
+        });
+      }
+      function selectedPanelId(panels, storageKey) {
+        const storedId = localStorage.getItem(storageKey);
+        return panels.some((panel) => panel.id === storedId) ? storedId : panels[0].id;
+      }
+      function createTabList(panels, selectedId, storageKey) {
+        const tabList = document.createElement("div");
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute("aria-label", "Installed parkrun panels");
+        tabList.style.display = "flex";
+        tabList.style.flexWrap = "wrap";
+        tabList.style.gap = "8px";
+        tabList.style.justifyContent = "center";
+        tabList.style.margin = "12px auto";
+        panels.forEach((panel) => {
+          tabList.appendChild(createTab(panel, panel.id === selectedId, panels, storageKey));
+        });
+        tabList.addEventListener("keydown", (event) => {
+          onTabKey(event, tabList, panels, storageKey);
+        });
+        return tabList;
+      }
+      function createTab(panel, selected, panels, storageKey) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.id = `${panel.id}-tab`;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+        tab.textContent = panel.dataset.parkrunPanelLabel;
+        styleTab(tab, selected);
+        tab.addEventListener("click", () => {
+          var _a;
+          selectPanel(panels, panel.id, storageKey);
+          (_a = document.getElementById(tab.id)) == null ? void 0 : _a.focus();
+        });
+        tab.addEventListener("focus", () => {
+          tab.style.outline = `2px solid ${HOUSE_ACCENT}`;
+          tab.style.outlineOffset = "2px";
+        });
+        tab.addEventListener("blur", () => {
+          tab.style.outline = "none";
+        });
+        return tab;
+      }
+      function styleTab(tab, selected) {
+        tab.style.backgroundColor = selected ? HOUSE_ACCENT : HOUSE_BACKGROUND;
+        tab.style.color = selected ? HOUSE_BACKGROUND : HOUSE_TEXT;
+        tab.style.border = `1px solid ${HOUSE_ACCENT}`;
+        tab.style.borderRadius = "4px";
+        tab.style.padding = "6px 12px";
+        tab.style.cursor = "pointer";
+        tab.style.fontWeight = "bold";
+      }
+      function onTabKey(event, tabList, panels, storageKey) {
+        var _a;
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+        const currentIndex = tabs.indexOf(event.target);
+        if (currentIndex < 0) {
+          return;
+        }
+        const nextIndex = nextTabIndex(event.key, currentIndex, tabs.length);
+        if (nextIndex === null) {
+          return;
+        }
+        event.preventDefault();
+        selectPanel(panels, panels[nextIndex].id, storageKey);
+        (_a = document.getElementById(`${panels[nextIndex].id}-tab`)) == null ? void 0 : _a.focus();
+      }
+      function nextTabIndex(key, currentIndex, count) {
+        if (key === "ArrowRight") {
+          return (currentIndex + 1) % count;
+        }
+        if (key === "ArrowLeft") {
+          return (currentIndex - 1 + count) % count;
+        }
+        if (key === "Home") {
+          return 0;
+        }
+        if (key === "End") {
+          return count - 1;
+        }
+        return null;
+      }
+      function selectPanel(panels, panelId, storageKey) {
+        localStorage.setItem(storageKey, panelId);
+        const host = document.getElementById(HOST_ID);
+        if (host) {
+          renderHost(host, panels, storageKey);
+        }
+      }
+      function setPanelVisible(panel, visible) {
+        if (visible) {
+          panel.hidden = false;
+          panel.removeAttribute("aria-hidden");
+          panel.style.display = panel.dataset.parkrunPanelDisplay || "";
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(panel.dataset, "parkrunPanelDisplay")) {
+          panel.dataset.parkrunPanelDisplay = panel.style.display;
+        }
+        panel.hidden = true;
+        panel.setAttribute("aria-hidden", "true");
+        panel.style.display = "none";
+      }
+      function showPanel(panel) {
+        panel.querySelectorAll("canvas").forEach((canvas) => {
+          var _a, _b;
+          const chart = (_b = (_a = window.Chart) == null ? void 0 : _a.getChart) == null ? void 0 : _b.call(_a, canvas);
+          chart == null ? void 0 : chart.resize();
+          chart == null ? void 0 : chart.update("none");
+        });
+        panel.dispatchEvent(new Event("parkrun-panel-shown"));
+      }
+      module.exports = {
+        attachPanel,
+        findEventHistoryInsertionPoint,
+        findInsertionPoint,
+        findResultsInsertionPoint,
+        isEventHistoryPath,
+        isSingleEventResultsPath
+      };
+    }
+  });
 
-                  // Cache the data
-                  cacheData = {
-                    data: Array.from(participants.entries()),
-                    // Convert Map to array for serialization
-                    timestamp: Date.now()
-                  };
-                  localStorage.setItem(cacheKey, JSON.stringify(cacheData));
-                  return _context.a(2, participants);
-                case 5:
-                  _context.p = 5;
-                  _t = _context.v;
-                  console.error('Error fetching or parsing:', url, _t);
-                  return _context.a(2, new Map());
-              }
-            }, _callee, null, [[1, 5]]);
-          }));
-          return _fetchEventParticipants.apply(this, arguments);
+  // src/launch-returnees.user.js
+  var require_launch_returnees_user = __commonJS({
+    "src/launch-returnees.user.js"(exports, module) {
+      (async function() {
+        "use strict";
+        const {
+          attachPanel,
+          findResultsInsertionPoint,
+          isSingleEventResultsPath
+        } = require_panel_host();
+        if (document.getElementById("parkrun-launch-returnees")) {
+          return;
+        }
+        const STYLES = {
+          backgroundColor: "#2b223d",
+          headerColor: "#FFA300",
+          textColor: "#EEE",
+          linkColor: "#53BA9D"
         };
-        fetchEventParticipants = function _fetchEventParticipan(_x) {
-          return _fetchEventParticipants.apply(this, arguments);
-        };
-        extractCurrentPageParticipants = function _extractCurrentPagePa() {
-          var links = document.querySelectorAll('a[href*="/parkrunner/"]');
-          var participants = new Map();
-          for (var i = 0; i < links.length; i++) {
-            var match = links[i].href.match(/\/parkrunner\/(\d+)/);
+        const CACHE_TTL_MS = 24 * 60 * 60 * 1e3;
+        function extractCurrentPageParticipants() {
+          const links = document.querySelectorAll('a[href*="/parkrunner/"]');
+          const participants = /* @__PURE__ */ new Map();
+          for (let i = 0; i < links.length; i++) {
+            const match = links[i].href.match(/\/parkrunner\/(\d+)/);
             if (match) {
               participants.set(match[1], links[i].textContent.trim());
             }
           }
           return participants;
-        };
-        if (!document.getElementById('parkrun-launch-returnees')) {
-          _context3.n = 1;
-          break;
         }
-        return _context3.a(2);
-      case 1:
-        STYLES = {
-          backgroundColor: '#2b223d',
-          headerColor: '#FFA300',
-          textColor: '#EEE',
-          linkColor: '#53BA9D'
-        };
-        CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
-        /**
-         * Extracts parkrunner IDs and names from the current page
-         * @returns {Map} A map of parkrunner IDs to names
-         */
-        /**
-         * Fetches and parses participants from a specific event with caching
-         * @param {string} url - The URL of the event to fetch
-         * @returns {Promise<Map>} A promise that resolves to a map of parkrunner IDs to names
-         */
-        /**
-         * Inserts an element after the first h1 tag on the page
-         * @param {HTMLElement} element - The element to insert
-         */
-        /**
-         * Creates a header element with styled text
-         * @param {string} text - The text for the header
-         * @returns {HTMLElement} The created header element
-         */
-        /**
-         * Creates a message element for when no returnees are found
-         * @param {string} message - The message to display
-         * @returns {HTMLElement} The created message element
-         */
-        /**
-         * Creates a list item for a returnee
-         * @param {string} id - The parkrunner ID
-         * @param {Map} currentParticipants - Map of current participants
-         * @param {Map} launchParticipants - Map of launch participants
-         * @param {string} origin - The site origin URL
-         * @returns {HTMLLIElement} The created list item
-         */
-        /**
-         * Creates a list of returnees
-         * @param {Array} returnees - Array of returnee IDs
-         * @param {Map} currentParticipants - Map of current participants
-         * @param {Map} launchParticipants - Map of launch participants
-         * @param {string} origin - The site origin URL
-         * @returns {HTMLUListElement} The created list
-         */
-        /**
-         * Creates a container for the returnees display
-         * @returns {HTMLElement} The created container
-         */
-        /**
-         * Creates and displays UI showing launch returnees
-         * @param {Array} returnees - Array of parkrunner IDs who attended both events
-         * @param {Map} currentParticipants - Map of current event participants
-         * @param {Map} launchParticipants - Map of launch event participants
-         * @param {string} origin - The site origin URL
-         */
-        /**
-         * Determines if the latest results page is the launch event (#1)
-         * @param {Document} doc - The document to inspect
-         * @returns {boolean} True if the page indicates event #1
-         */
-        /**
-         * Main function to initialize the userscript
-         */
-        if (typeof module !== 'undefined' && module.exports) {
+        async function fetchEventParticipants(url) {
+          const cacheKey = `parkrun-launch-returnees-${url}`;
+          try {
+            const cachedData = localStorage.getItem(cacheKey);
+            if (cachedData) {
+              const { data, timestamp } = JSON.parse(cachedData);
+              const isFresh = Date.now() - timestamp < CACHE_TTL_MS;
+              if (isFresh) {
+                return new Map(data);
+              }
+            }
+            const response = await fetch(url);
+            const html = await response.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, "text/html");
+            const links = doc.querySelectorAll('a[href*="/parkrunner/"]');
+            const participants = /* @__PURE__ */ new Map();
+            for (let i = 0; i < links.length; i++) {
+              const match = links[i].href.match(/\/parkrunner\/(\d+)/);
+              if (match) {
+                participants.set(match[1], links[i].textContent.trim());
+              }
+            }
+            const cacheData = {
+              data: Array.from(participants.entries()),
+              // Convert Map to array for serialization
+              timestamp: Date.now()
+            };
+            localStorage.setItem(cacheKey, JSON.stringify(cacheData));
+            return participants;
+          } catch (error) {
+            console.error("Error fetching or parsing:", url, error);
+            return /* @__PURE__ */ new Map();
+          }
+        }
+        function placeReturneesPanel(element) {
+          attachPanel(element, {
+            id: "parkrun-launch-returnees",
+            label: "Launch Returnees",
+            insertionPoint: findResultsInsertionPoint(),
+            storageKey: "parkrun-results-selected-panel"
+          });
+        }
+        function createHeader(text) {
+          const heading = document.createElement("h3");
+          heading.textContent = text;
+          heading.style.textAlign = "center";
+          heading.style.marginBottom = "15px";
+          heading.style.color = STYLES.headerColor;
+          return heading;
+        }
+        function createNoReturneesMessage(message) {
+          const messageElement = document.createElement("p");
+          messageElement.textContent = message;
+          messageElement.style.textAlign = "center";
+          messageElement.style.fontWeight = "bold";
+          return messageElement;
+        }
+        function createReturneeListItem(id, currentParticipants, launchParticipants, origin) {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = `${origin}/parkrunner/${id}/`;
+          link.target = "_blank";
+          const name = currentParticipants.get(id) || launchParticipants.get(id) || `Unknown parkrunner`;
+          link.textContent = `${name} (A${id})`;
+          link.style.color = STYLES.linkColor;
+          link.style.textDecoration = "none";
+          li.appendChild(link);
+          return li;
+        }
+        function createReturneesList(returnees, currentParticipants, launchParticipants, origin) {
+          const listContainer = document.createElement("div");
+          listContainer.style.maxHeight = "400px";
+          listContainer.style.overflow = "auto";
+          const list = document.createElement("ul");
+          list.style.listStyleType = "none";
+          list.style.padding = "0";
+          list.style.margin = "0";
+          list.style.textAlign = "center";
+          returnees.forEach((id) => {
+            const listItem = createReturneeListItem(id, currentParticipants, launchParticipants, origin);
+            list.appendChild(listItem);
+          });
+          listContainer.appendChild(list);
+          return listContainer;
+        }
+        function createContainer() {
+          const container = document.createElement("div");
+          container.id = "parkrun-launch-returnees";
+          container.style.width = "100%";
+          container.style.maxWidth = "800px";
+          container.style.margin = "20px auto";
+          container.style.padding = "15px";
+          container.style.backgroundColor = STYLES.backgroundColor;
+          container.style.borderRadius = "8px";
+          container.style.boxShadow = "0 2px 4px rgba(0,0,0,0.1)";
+          container.style.color = STYLES.textColor;
+          return container;
+        }
+        function displayReturnees(returnees, currentParticipants, launchParticipants, origin) {
+          const container = createContainer();
+          const heading = createHeader("Participants Who Attended the Launch Event");
+          container.appendChild(heading);
+          if (returnees.length === 0) {
+            const message = createNoReturneesMessage(
+              "No attendees from the launch event were present at the latest event."
+            );
+            container.appendChild(message);
+          } else {
+            const list = createReturneesList(returnees, currentParticipants, launchParticipants, origin);
+            container.appendChild(list);
+          }
+          placeReturneesPanel(container);
+        }
+        function isLaunchEvent(doc) {
+          const dateSpan = doc.querySelector("h3 span.format-date");
+          const heading = dateSpan == null ? void 0 : dateSpan.closest("h3");
+          if (!heading) {
+            return false;
+          }
+          const spans = heading.querySelectorAll("span");
+          const lastSpan = spans[spans.length - 1];
+          return (lastSpan == null ? void 0 : lastSpan.textContent.trim()) === "#1";
+        }
+        async function init(overrides = {}) {
+          var _a, _b;
+          const pathname = (_a = overrides.pathname) != null ? _a : window.location.pathname;
+          if (!isSingleEventResultsPath(pathname)) {
+            return;
+          }
+          if (isLaunchEvent(document)) {
+            return;
+          }
+          const origin = (_b = overrides.origin) != null ? _b : window.location.origin;
+          const locationMatch = pathname.match(/\/([^/]+)\/results\/(?:\d{4}-\d{2}-\d{2}|\d+)/);
+          const location = locationMatch[1];
+          const launchEventUrl = `${origin}/${location}/results/1/`;
+          const currentParticipants = extractCurrentPageParticipants();
+          const launchParticipants = await fetchEventParticipants(launchEventUrl);
+          const returnees = [...currentParticipants.keys()].filter((id) => launchParticipants.has(id));
+          displayReturnees(returnees, currentParticipants, launchParticipants, origin);
+        }
+        if (typeof module !== "undefined" && module.exports && typeof globalThis !== "undefined" && globalThis.process && globalThis.process.versions && globalThis.process.versions.node) {
           module.exports = {
-            extractCurrentPageParticipants: extractCurrentPageParticipants,
-            fetchEventParticipants: fetchEventParticipants,
-            displayReturnees: displayReturnees,
-            isLaunchEvent: isLaunchEvent,
-            init: init
+            extractCurrentPageParticipants,
+            fetchEventParticipants,
+            displayReturnees,
+            isLaunchEvent,
+            init
           };
         } else {
           init();
         }
-      case 2:
-        return _context3.a(2);
+      })();
     }
-  }, _callee3);
-}))();
+  });
+  require_launch_returnees_user();
+})();
