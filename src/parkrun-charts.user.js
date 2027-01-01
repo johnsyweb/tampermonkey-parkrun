@@ -45,6 +45,14 @@
 (function () {
   'use strict';
 
+  const {
+    attachPanel,
+    findEventHistoryInsertionPoint,
+    findResultsInsertionPoint,
+    isEventHistoryPath,
+    isSingleEventResultsPath,
+  } = require('../lib/panel-host');
+
   const STYLES = {
     backgroundColor: '#2b223d',
     barColor: '#FFA300',
@@ -90,6 +98,31 @@
         pageTitle.parentNode.appendChild(element);
       }
     }
+  }
+
+  function placeChart(container) {
+    const pathname = window.location.pathname;
+    if (isEventHistoryPath(pathname)) {
+      attachPanel(container, {
+        id: 'parkrun-charts',
+        label: 'Charts',
+        insertionPoint: findEventHistoryInsertionPoint(),
+        storageKey: 'parkrun-event-history-selected-panel',
+      });
+      return;
+    }
+
+    if (isSingleEventResultsPath(pathname)) {
+      attachPanel(container, {
+        id: 'parkrun-charts',
+        label: 'Charts',
+        insertionPoint: findResultsInsertionPoint(),
+        storageKey: 'parkrun-results-selected-panel',
+      });
+      return;
+    }
+
+    insertAfterFirst(pathname.includes('/eventhistory/') ? 'h1' : 'h3', container);
   }
 
   function addChartDownloadButton(container) {
@@ -274,7 +307,7 @@
     }
 
     const { container, canvas } = createChartContainer(title, 'finishersChart');
-    insertAfterFirst('h3', container);
+    placeChart(container);
 
     addChartDownloadButton(container);
 
@@ -666,7 +699,7 @@
     canvas.height = 400;
     canvas.style.height = '400px';
     canvas.style.maxHeight = '400px';
-    insertAfterFirst('h1', container);
+    placeChart(container);
     const ctx = canvas.getContext('2d');
 
     const latestIndex = historyData.dates.length - 1;
@@ -836,7 +869,14 @@
     }
   }
 
-  if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
+  if (
+    typeof module !== 'undefined' &&
+    typeof module.exports !== 'undefined' &&
+    typeof globalThis !== 'undefined' &&
+    globalThis.process &&
+    globalThis.process.versions &&
+    globalThis.process.versions.node
+  ) {
     module.exports.sameOrderOfMagnitude = sameOrderOfMagnitude;
     module.exports.eventHistoryHasEnoughEventsForRollingAverage =
       eventHistoryHasEnoughEventsForRollingAverage;
