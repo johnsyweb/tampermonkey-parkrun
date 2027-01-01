@@ -1,0 +1,9 @@
+parkrun Daily Challenge tracks the unofficial Daily Challenge on a parkrunner’s all-results page (e.g. [parkrunner A469249](https://www.parkrun.com.au/parkrunner/469249/all/)).
+
+## Challenge rules
+
+A weekday counts when the parkrunner has a recorded finish on that day. Saturday is the usual 5k day. Other weekdays usually come from Christmas Day, New Year’s Day, and each country’s special day. Sunday can also come from a junior parkrun finish.
+
+Junior parkrun finishes are included when they appear on the all-results table. Junior parkrun is for eligible 4–14 year olds only. Volunteer-only days, Freedom parkruns, and (not)parkruns do not count.
+
+This is a lifetime collection: the seven weekdays can come from different weeks and years. Results are read oldest-first. The **first** finish for each weekday is kept.
