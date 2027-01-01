@@ -44,6 +44,8 @@
 (function () {
   'use strict';
 
+  const { attachPanel, findEventHistoryInsertionPoint } = require('../lib/panel-host');
+
   const STYLES = {
     backgroundColor: '#1c1b2a',
     barColor: '#f59e0b', // amber 500
@@ -71,15 +73,13 @@
     allParkruns: null,
   };
 
-  function insertAfterFirst(selector, element) {
-    const pageTitle = document.querySelector(selector);
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    }
+  function placeAnnualSummary(element) {
+    attachPanel(element, {
+      id: 'parkrun-annual-summary',
+      label: 'Annual Summary',
+      insertionPoint: findEventHistoryInsertionPoint(),
+      storageKey: 'parkrun-event-history-selected-panel',
+    });
   }
 
   async function fetchAllParkruns() {
@@ -1334,16 +1334,7 @@
       }
     }
 
-    // Insert into page
-    const eventHistoryChart = document.getElementById('eventHistoryChart');
-    if (eventHistoryChart && eventHistoryChart.parentElement) {
-      eventHistoryChart.parentElement.parentNode.insertBefore(
-        container,
-        eventHistoryChart.parentElement.nextSibling
-      );
-    } else {
-      insertAfterFirst('h1', container);
-    }
+    placeAnnualSummary(container);
   }
 
   function renderAnnualSummary() {

@@ -42,6 +42,8 @@
 // @version      0.3.6
 // ==/UserScript==
 
+const { attachPanel, findEventHistoryInsertionPoint } = require('../lib/panel-host');
+
 const BASELINE_EVENTS = 12;
 const GAP_THRESHOLD_DAYS = 7;
 
@@ -780,15 +782,13 @@ async function runNeighbourContacts({
     sortDirection: 'asc',
   };
 
-  function insertAfterFirst(selector, element) {
-    const pageTitle = document.querySelector(selector);
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    }
+  function placeHistoryPanel(element, id) {
+    attachPanel(element, {
+      id,
+      label: 'Cancellation Impact',
+      insertionPoint: findEventHistoryInsertionPoint(),
+      storageKey: 'parkrun-event-history-selected-panel',
+    });
   }
 
   async function fetchAllParkruns() {
@@ -1264,7 +1264,7 @@ async function runNeighbourContacts({
       msg.style.textAlign = 'center';
       msg.textContent = 'Loading nearby parkruns...';
       container.appendChild(msg);
-      insertAfterFirst('h1', container);
+      placeHistoryPanel(container, 'parkrun-cancellation-impact');
       return;
     }
 
@@ -1277,7 +1277,7 @@ async function runNeighbourContacts({
       msg.style.textAlign = 'center';
       msg.textContent = 'No nearby parkruns found within 50km.';
       container.appendChild(msg);
-      insertAfterFirst('h1', container);
+      placeHistoryPanel(container, 'parkrun-cancellation-impact');
       return;
     }
 
@@ -1291,7 +1291,7 @@ async function runNeighbourContacts({
     const { section: summarySection, startButton } = renderCancellationSummary(eventShortName);
     container.appendChild(summarySection);
 
-    insertAfterFirst('h1', container);
+    placeHistoryPanel(container, 'parkrun-cancellation-impact');
 
     // Setup analysis trigger
     startButton.addEventListener('click', () => {
@@ -3143,7 +3143,7 @@ async function runNeighbourContacts({
       ttlMs: CACHE_DURATION_MS,
       copyText: (text) => navigator.clipboard.writeText(text),
       wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-      insertPanel: (element) => insertAfterFirst('h1', element),
+      insertPanel: (element) => placeHistoryPanel(element, 'parkrun-notify-neighbours'),
     });
   }
 
