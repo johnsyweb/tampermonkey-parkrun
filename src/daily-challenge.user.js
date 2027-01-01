@@ -38,7 +38,7 @@
 // @screenshot-timeout   8000
 // @screenshot-viewport  1200x800
 // @updateURL    https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/daily-challenge.user.js
-// @version      0.1.0
+// @version      0.2.0
 // ==/UserScript==
 
 (function () {
