@@ -32,7 +32,7 @@
 // @run-at       document-end
 // @supportURL   https://github.com/johnsyweb/tampermonkey-parkrun/issues/
 // @tag          parkrun
-// @screenshot-url       https://www.parkrun.com.au/cruickshankpark/results/latestresults/
+// @screenshot-url       https://www.parkrun.com.au/cruickshankpark/results/2026-12-26/
 // @screenshot-selector  #parkrun-launch-returnees
 // @screenshot-timeout   8000
 // @screenshot-viewport  1200x800
@@ -42,6 +42,12 @@
 
 (async function () {
   'use strict';
+
+  const {
+    attachPanel,
+    findResultsInsertionPoint,
+    isSingleEventResultsPath,
+  } = require('../lib/panel-host');
 
   if (document.getElementById('parkrun-launch-returnees')) {
     return;
@@ -123,21 +129,13 @@
     }
   }
 
-  /**
-   * Inserts an element after the first h1 tag on the page
-   * @param {HTMLElement} element - The element to insert
-   */
-  function insertAfterTitle(element) {
-    const pageTitle = document.querySelector('h3');
-    if (pageTitle && pageTitle.parentNode) {
-      if (pageTitle.nextSibling) {
-        pageTitle.parentNode.insertBefore(element, pageTitle.nextSibling);
-      } else {
-        pageTitle.parentNode.appendChild(element);
-      }
-    } else {
-      document.body.insertBefore(element, document.body.firstChild);
-    }
+  function placeReturneesPanel(element) {
+    attachPanel(element, {
+      id: 'parkrun-launch-returnees',
+      label: 'Launch Returnees',
+      insertionPoint: findResultsInsertionPoint(),
+      storageKey: 'parkrun-results-selected-panel',
+    });
   }
 
   /**
@@ -260,7 +258,7 @@
       container.appendChild(list);
     }
 
-    insertAfterTitle(container);
+    placeReturneesPanel(container);
   }
 
   /**
@@ -285,7 +283,7 @@
    */
   async function init(overrides = {}) {
     const pathname = overrides.pathname ?? window.location.pathname;
-    if (!/\/results\/\d{4}-\d{2}-\d{2}\/?$/.test(pathname)) {
+    if (!isSingleEventResultsPath(pathname)) {
       return;
     }
 
@@ -294,7 +292,7 @@
     }
 
     const origin = overrides.origin ?? window.location.origin;
-    const locationMatch = pathname.match(/\/([^/]+)\/results\/\d{4}-\d{2}-\d{2}/);
+    const locationMatch = pathname.match(/\/([^/]+)\/results\/(?:\d{4}-\d{2}-\d{2}|\d+)/);
     const location = locationMatch[1];
     const launchEventUrl = `${origin}/${location}/results/1/`;
 
@@ -306,7 +304,14 @@
     displayReturnees(returnees, currentParticipants, launchParticipants, origin);
   }
 
-  if (typeof module !== 'undefined' && module.exports) {
+  if (
+    typeof module !== 'undefined' &&
+    module.exports &&
+    typeof globalThis !== 'undefined' &&
+    globalThis.process &&
+    globalThis.process.versions &&
+    globalThis.process.versions.node
+  ) {
     module.exports = {
       extractCurrentPageParticipants,
       fetchEventParticipants,

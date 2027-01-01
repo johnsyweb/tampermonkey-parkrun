@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         parkrun Walker Analysis
-// @description  Summarises parkrun finishers at walking pace (10:00 per km or slower) against faster participants on dated results pages. A free userscript for parkrun.
+// @description  Summarises parkrun finishers at walking pace (10:00 per km or slower) against faster participants on single-event results pages. A free userscript for parkrun.
 // @author       Pete Johns (@johnsyweb)
 // @downloadURL  https://raw.githubusercontent.com/johnsyweb/tampermonkey-parkrun/refs/heads/main/parkrun-walker-analysis.user.js
 // @grant        none
@@ -34,7 +34,7 @@
 // @run-at       document-end
 // @supportURL   https://github.com/johnsyweb/tampermonkey-parkrun/issues/
 // @tag          parkrun
-// @screenshot-url       https://www.parkrun.co.za/pigglywiggly/results/latestresults/
+// @screenshot-url       https://www.parkrun.co.za/pigglywiggly/results/2026-12-26/
 // @screenshot-selector  #walkerAnalysisContainer
 // @screenshot-timeout   8000
 // @screenshot-viewport  1200x800
@@ -43,6 +43,11 @@
 // ==/UserScript==
 
 const ChartRef = typeof window !== 'undefined' && window.Chart ? window.Chart : undefined;
+const {
+  attachPanel,
+  findResultsInsertionPoint,
+  isSingleEventResultsPath,
+} = require('../lib/panel-host');
 
 /** Descending thresholds for 5k finish and volunteer clubs (highest club first). */
 const MILESTONE_CLUB_THRESHOLDS = [
@@ -158,7 +163,7 @@ function computeWalkerThreshold(url) {
 function parkrunWalkerAnalysisMain() {
   'use strict';
   const pathname = typeof window !== 'undefined' && window.location ? window.location.pathname : '';
-  if (!/\/results\/\d{4}-\d{2}-\d{2}\/?$/.test(pathname)) {
+  if (!isSingleEventResultsPath(pathname)) {
     return;
   }
   function timeToSeconds(timeStr) {
@@ -437,21 +442,12 @@ function parkrunWalkerAnalysisMain() {
     walkerContainer.appendChild(chartDiv);
     walkerContainer.appendChild(controlDiv);
     walkerContainer.appendChild(summaryDiv);
-    const firstH3 = document.querySelector('h3');
-    if (firstH3 && firstH3.parentNode) {
-      if (
-        walkerContainer.parentNode !== firstH3.parentNode ||
-        walkerContainer.previousSibling !== firstH3
-      ) {
-        if (firstH3.nextSibling) {
-          firstH3.parentNode.insertBefore(walkerContainer, firstH3.nextSibling);
-        } else {
-          firstH3.parentNode.appendChild(walkerContainer);
-        }
-      }
-    } else {
-      document.body.appendChild(walkerContainer);
-    }
+    attachPanel(walkerContainer, {
+      id: 'walkerAnalysisContainer',
+      label: 'Walker Analysis',
+      insertionPoint: findResultsInsertionPoint(),
+      storageKey: 'parkrun-results-selected-panel',
+    });
 
     renderStackedChart(
       currentBreakdown,
