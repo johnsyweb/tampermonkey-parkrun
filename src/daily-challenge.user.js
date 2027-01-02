@@ -45,6 +45,7 @@
   'use strict';
 
   const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
+  const { markSaveChartControls, saveChartImage } = require('../lib/save-chart-image');
   const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const JS_WEEKDAYS = [
     'Sunday',
@@ -475,22 +476,15 @@
     downloadBtn.style.fontWeight = 'bold';
     downloadBtn.style.fontSize = mobile ? '0.9em' : '1em';
 
+    markSaveChartControls(btnContainer);
     downloadBtn.addEventListener('click', function () {
-      downloadBtn.style.display = 'none';
-      html2canvas(container, {
+      const timestamp = new Date().toISOString().split('T')[0];
+      const parkrunnerId = window.location.pathname.split('/')[2] || 'parkrunner';
+      saveChartImage({
+        container,
+        button: downloadBtn,
+        filename: `daily-challenge-${parkrunnerId}-${timestamp}.png`,
         backgroundColor: PANEL_COLOUR,
-        scale: 2,
-        logging: false,
-        allowTaint: true,
-        useCORS: true,
-      }).then((canvas) => {
-        downloadBtn.style.display = 'block';
-        const link = document.createElement('a');
-        const timestamp = new Date().toISOString().split('T')[0];
-        const parkrunnerId = window.location.pathname.split('/')[2] || 'parkrunner';
-        link.download = `daily-challenge-${parkrunnerId}-${timestamp}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
       });
     });
 

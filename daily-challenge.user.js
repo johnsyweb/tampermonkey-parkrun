@@ -293,12 +293,125 @@
     }
   });
 
+  // lib/save-chart-image.js
+  var require_save_chart_image = __commonJS({
+    "lib/save-chart-image.js"(exports, module) {
+      var SAVE_BUTTON_BUSY_LABEL = "Saving…";
+      var SAVE_BUTTON_BUSY_CLASS = "parkrun-save-chart-busy";
+      var SAVE_PROGRESS_STYLE_ID = "parkrun-save-chart-progress-style";
+      var SAVE_CONTROLS_DATASET_KEY = "saveChartControls";
+      function markSaveChartControls(element) {
+        element.dataset[SAVE_CONTROLS_DATASET_KEY] = "true";
+      }
+      function ensureSaveProgressStyles() {
+        if (document.getElementById(SAVE_PROGRESS_STYLE_ID)) {
+          return;
+        }
+        const style = document.createElement("style");
+        style.id = SAVE_PROGRESS_STYLE_ID;
+        style.textContent = `
+    @keyframes parkrun-save-chart-progress {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .${SAVE_BUTTON_BUSY_CLASS} {
+      position: relative;
+      overflow: hidden;
+    }
+    .${SAVE_BUTTON_BUSY_CLASS}::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(43, 34, 61, 0.35),
+        transparent
+      );
+      animation: parkrun-save-chart-progress 1s linear infinite;
+    }
+  `;
+        document.head.appendChild(style);
+      }
+      function idleSaveButtonLabel(button) {
+        if (!button.dataset.saveChartIdleLabel) {
+          button.dataset.saveChartIdleLabel = button.textContent;
+        }
+        return button.dataset.saveChartIdleLabel;
+      }
+      function setSaveButtonBusy(button, busy) {
+        ensureSaveProgressStyles();
+        const idleLabel = idleSaveButtonLabel(button);
+        button.setAttribute("aria-busy", busy ? "true" : "false");
+        button.classList.toggle(SAVE_BUTTON_BUSY_CLASS, busy);
+        button.textContent = busy ? SAVE_BUTTON_BUSY_LABEL : idleLabel;
+        button.style.cursor = busy ? "progress" : "pointer";
+      }
+      function shouldIgnoreCaptureElement(element, container) {
+        return !(container.contains(element) || element.contains(container));
+      }
+      function hideSaveControlsInClone(clonedContainer) {
+        clonedContainer.querySelectorAll("[data-save-chart-controls]").forEach((controls) => {
+          controls.hidden = true;
+        });
+      }
+      function waitForNextPaint() {
+        return new Promise((resolve) => {
+          let finished = false;
+          const finish = () => {
+            if (finished) {
+              return;
+            }
+            finished = true;
+            resolve();
+          };
+          requestAnimationFrame(() => {
+            requestAnimationFrame(finish);
+          });
+          setTimeout(finish, 32);
+        });
+      }
+      function downloadChartImage(renderedCanvas, filename) {
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = renderedCanvas.toDataURL("image/png");
+        link.click();
+      }
+      async function saveChartImage({ container, button, filename, backgroundColor }) {
+        if (button.getAttribute("aria-busy") === "true") {
+          return;
+        }
+        setSaveButtonBusy(button, true);
+        try {
+          await waitForNextPaint();
+          const renderedCanvas = await html2canvas(container, {
+            backgroundColor,
+            scale: 2,
+            logging: false,
+            allowTaint: true,
+            useCORS: true,
+            ignoreElements: (element) => shouldIgnoreCaptureElement(element, container),
+            onclone: (_clonedDocument, clonedContainer) => hideSaveControlsInClone(clonedContainer)
+          });
+          downloadChartImage(renderedCanvas, filename);
+        } finally {
+          setSaveButtonBusy(button, false);
+        }
+      }
+      module.exports = {
+        markSaveChartControls,
+        saveChartImage
+      };
+    }
+  });
+
   // src/daily-challenge.user.js
   var require_daily_challenge_user = __commonJS({
     "src/daily-challenge.user.js"(exports, module) {
       (function() {
         "use strict";
         const { attachPanel, findInsertionPoint } = require_panel_host();
+        const { markSaveChartControls, saveChartImage } = require_save_chart_image();
         const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
         const JS_WEEKDAYS = [
           "Sunday",
@@ -671,22 +784,15 @@
           downloadBtn.style.cursor = "pointer";
           downloadBtn.style.fontWeight = "bold";
           downloadBtn.style.fontSize = mobile ? "0.9em" : "1em";
+          markSaveChartControls(btnContainer);
           downloadBtn.addEventListener("click", function() {
-            downloadBtn.style.display = "none";
-            html2canvas(container, {
-              backgroundColor: PANEL_COLOUR,
-              scale: 2,
-              logging: false,
-              allowTaint: true,
-              useCORS: true
-            }).then((canvas) => {
-              downloadBtn.style.display = "block";
-              const link = document.createElement("a");
-              const timestamp = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-              const parkrunnerId = window.location.pathname.split("/")[2] || "parkrunner";
-              link.download = `daily-challenge-${parkrunnerId}-${timestamp}.png`;
-              link.href = canvas.toDataURL("image/png");
-              link.click();
+            const timestamp = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+            const parkrunnerId = window.location.pathname.split("/")[2] || "parkrunner";
+            saveChartImage({
+              container,
+              button: downloadBtn,
+              filename: `daily-challenge-${parkrunnerId}-${timestamp}.png`,
+              backgroundColor: PANEL_COLOUR
             });
           });
           btnContainer.appendChild(downloadBtn);

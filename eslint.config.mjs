@@ -8,6 +8,15 @@ export default defineConfig([
   { files: ['**/*.js'], languageOptions: { sourceType: 'commonjs' } },
   { files: ['**/*.{js,mjs,cjs}'], languageOptions: { globals: globals.browser } },
   {
+    files: ['lib/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        html2canvas: 'readonly',
+      },
+    },
+  },
+  {
     files: ['**/*.user.js'],
     languageOptions: {
       globals: {

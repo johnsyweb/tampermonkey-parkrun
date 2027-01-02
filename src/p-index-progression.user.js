@@ -53,6 +53,7 @@
     parseDateDdMmYyyy,
   } = require('../lib/p-index-core');
   const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
+  const { markSaveChartControls, saveChartImage } = require('../lib/save-chart-image');
 
   const THEME = {
     backgroundColor: '#2b223d',
@@ -179,31 +180,16 @@
     styleActionButton(downloadButton, responsive);
     controls.appendChild(downloadButton);
 
+    markSaveChartControls(controls);
     downloadButton.addEventListener('click', () => {
-      downloadButton.disabled = true;
-      downloadButton.textContent = 'Saving...';
-      controls.style.visibility = 'hidden';
-      html2canvas(card, {
+      const timestamp = new Date().toISOString().split('T')[0];
+      const parkrunnerId = window.location.pathname.split('/')[2] || 'parkrunner';
+      saveChartImage({
+        container: card,
+        button: downloadButton,
+        filename: `p-index-progression-${parkrunnerId}-${timestamp}.png`,
         backgroundColor: THEME.backgroundColor,
-        scale: 2,
-        logging: false,
-        allowTaint: true,
-        useCORS: true,
-      })
-        .then((renderedCanvas) => {
-          const link = document.createElement('a');
-          const timestamp = new Date().toISOString().split('T')[0];
-          const pageUrl = window.location.pathname.split('/');
-          const parkrunnerId = pageUrl[2] || 'parkrunner';
-          link.download = `p-index-progression-${parkrunnerId}-${timestamp}.png`;
-          link.href = renderedCanvas.toDataURL('image/png');
-          link.click();
-        })
-        .finally(() => {
-          controls.style.visibility = 'visible';
-          downloadButton.disabled = false;
-          downloadButton.textContent = '💾 Save chart image';
-        });
+      });
     });
 
     attachPanel(card, {

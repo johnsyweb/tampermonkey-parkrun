@@ -45,6 +45,7 @@
   'use strict';
 
   const { attachPanel, findInsertionPoint } = require('../lib/panel-host');
+  const { markSaveChartControls, saveChartImage } = require('../lib/save-chart-image');
   const GRID_SIZE = 100;
 
   function getResponsiveConfig() {
@@ -330,28 +331,15 @@
       this.style.backgroundColor = '#FFA300';
     });
 
-    // Download handler
+    markSaveChartControls(btnContainer);
     downloadBtn.addEventListener('click', function () {
-      // Hide the download button temporarily for the screenshot
-      downloadBtn.style.display = 'none';
-
-      html2canvas(container, {
+      const timestamp = new Date().toISOString().split('T')[0];
+      const parkrunnerId = window.location.pathname.split('/')[2] || 'parkrunner';
+      saveChartImage({
+        container,
+        button: downloadBtn,
+        filename: `position-bingo-${parkrunnerId}-${timestamp}.png`,
         backgroundColor: '#2b223d',
-        scale: 2, // Higher resolution
-        logging: false,
-        allowTaint: true,
-        useCORS: true,
-      }).then((canvas) => {
-        // Show the button again
-        downloadBtn.style.display = 'block';
-
-        const link = document.createElement('a');
-        const timestamp = new Date().toISOString().split('T')[0];
-        const pageUrl = window.location.pathname.split('/');
-        const parkrunnerId = pageUrl[2] || 'parkrunner';
-        link.download = `position-bingo-${parkrunnerId}-${timestamp}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
       });
     });
 
