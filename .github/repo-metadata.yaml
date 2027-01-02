@@ -1,0 +1,15 @@
+description: A collection of userscripts that enhance parkrun pages with additional statistics, visualisations, and challenges. These scripts work with parkrun event pages, parkrunner profile pages, and results pages, and can be used with any userscript manager
+homepage: 'https://www.johnsy.com/tampermonkey-parkrun/'
+topics:
+  - parkrun
+  - parkrun-alphabet-challenge
+  - parkrun-analysis
+  - parkrun-bingo
+  - parkrun-challenges
+  - parkrun-charts
+  - parkrun-compass
+  - parkrun-data-analysis
+  - parkrun-statistics
+  - parkrun-visualisations
+  - tampermonkey
+  - userscript
