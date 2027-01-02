@@ -52,6 +52,7 @@
     isEventHistoryPath,
     isSingleEventResultsPath,
   } = require('../lib/panel-host');
+  const { markSaveChartControls, saveChartImage } = require('../lib/save-chart-image');
 
   const STYLES = {
     backgroundColor: '#2b223d',
@@ -153,28 +154,18 @@
       this.style.backgroundColor = STYLES.barColor;
     });
 
+    markSaveChartControls(controlsContainer);
     downloadBtn.addEventListener('click', function () {
-      downloadBtn.style.display = 'none';
-
-      html2canvas(container, {
+      const timestamp = new Date().toISOString().split('T')[0];
+      const eventName = window.location.pathname.split('/')[1];
+      const chartType = container.classList.contains('eventHistoryChart-container')
+        ? 'event-history'
+        : 'finishers';
+      saveChartImage({
+        container,
+        button: downloadBtn,
+        filename: `${eventName}-${chartType}-${timestamp}.png`,
         backgroundColor: STYLES.backgroundColor,
-        scale: 2,
-        logging: false,
-        allowTaint: true,
-        useCORS: true,
-      }).then((canvas) => {
-        downloadBtn.style.display = 'block';
-
-        const link = document.createElement('a');
-        const timestamp = new Date().toISOString().split('T')[0];
-        const pageUrl = window.location.pathname.split('/');
-        const eventName = pageUrl[1];
-        const chartType = container.classList.contains('eventHistoryChart-container')
-          ? 'event-history'
-          : 'finishers';
-        link.download = `${eventName}-${chartType}-${timestamp}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
       });
     });
 

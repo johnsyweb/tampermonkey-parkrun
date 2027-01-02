@@ -10,6 +10,6 @@ Results are read oldest-first. The **first** qualifying finish for each directio
 
 An SVG compass with progress stats and a completion date when finished.
 
-**Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava.
+**Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava. While the image is prepared, the button stays visible and shows a progress animation.
 
 When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.

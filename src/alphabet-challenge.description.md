@@ -12,6 +12,6 @@ A 5×5 grid of letters with a progress summary (letters completed, parkruns so f
 
 Click a completed letter for a popup with the event and date. Click the overlay to close it.
 
-**Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava.
+**Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava. While the image is prepared, the button stays visible and shows a progress animation.
 
 When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.

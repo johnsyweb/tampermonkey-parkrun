@@ -18,6 +18,6 @@ A short note explains how the remaining weekdays are usually collected, includin
 
 Open a completed day for a popup of the first finishes for that weekday. The popup length follows the number of full Daily weeks, and extra finishes are counted as “and N more”.
 
-**Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava.
+**Save as Image** downloads a square tile sized for sharing on social media, including activity sites such as Strava. While the image is prepared, the button stays visible and shows a progress animation.
 
 When more than one of these all-results panels is installed, a tab strip shows one at a time, and the last selected tab is remembered.
